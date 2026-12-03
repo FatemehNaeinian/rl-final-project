@@ -63,10 +63,14 @@ def encode(ws: WorldState, last_throttle: float) -> np.ndarray:
 
 
 class StructuredObsWrapper(gym.Wrapper):
-    """Wraps a MetaDrive env from drive_compare.env.make_env."""
+    """Wraps a MetaDrive env from drive_compare.env.make_env.
 
-    def __init__(self, env):
+    route_lane: which lane the reference route follows ("start" or "middle"; see state.build_route).
+    """
+
+    def __init__(self, env, route_lane: str = "start"):
         super().__init__(env)
+        self.route_lane = route_lane
         self.observation_space = gym.spaces.Box(-OBS_CLIP, OBS_CLIP, shape=(OBS_DIM,), dtype=np.float32)
         self.action_space = gym.spaces.Box(-1.0, 1.0, shape=(2,), dtype=np.float32)
         self.route: Route | None = None
@@ -81,7 +85,7 @@ class StructuredObsWrapper(gym.Wrapper):
     def reset(self, *, seed=None, options=None):
         # MetaDrive's reset() takes only `seed`; accept the standard gymnasium signature and drop `options`
         _, info = self.env.reset(seed=seed)
-        self.route = build_route(self.env)
+        self.route = build_route(self.env, lane=self.route_lane)
         self.last_action = np.zeros(2)
         return self._observe(info)
 

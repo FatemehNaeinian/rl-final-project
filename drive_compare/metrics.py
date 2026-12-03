@@ -6,17 +6,21 @@ from shapely.geometry import Polygon
 
 from .state import WorldState
 
-OUTCOMES = ("success", "crash_vehicle", "crash_other", "out_of_road", "timeout")
+# Why the episode ended. Collisions are not terminal in our protocol (they are tracked separately by the
+# evaluator), so crash_* outcomes only appear if an environment is configured to end on a crash.
+OUTCOMES = ("success", "out_of_road", "timeout", "crash_vehicle", "crash_other")
 
 
 def classify_outcome(info: dict) -> str:
-    """Exactly one terminal outcome per episode, checked in priority order."""
+    """Exactly one terminal outcome per episode (from the last step's info), checked in priority order."""
     if info.get("arrive_dest"):
         return "success"
-    if info.get("crash_vehicle"):
-        return "crash_vehicle"
     if info.get("out_of_road") or info.get("crash_sidewalk"):
         return "out_of_road"
+    if info.get("max_step"):
+        return "timeout"
+    if info.get("crash_vehicle"):
+        return "crash_vehicle"
     if info.get("crash_object") or info.get("crash_building") or info.get("crash_human"):
         return "crash_other"
     return "timeout"

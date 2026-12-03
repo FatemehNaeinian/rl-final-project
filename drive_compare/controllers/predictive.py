@@ -40,7 +40,9 @@ FAR = 1e4  # where padded (absent) traffic vehicles are placed
 class CostWeights:
     horizon: int = 20  # steps of 0.1 s (2 s lookahead)
     target_speed: float = 8.0  # m/s on straight road
-    max_lat_accel: float = 3.0  # m/s^2: v_des <= sqrt(max_lat_accel / curvature)
+    # m/s^2: v_des <= sqrt(max_lat_accel / curvature). 1.5 rather than 3.0: on 100 dev seeds without traffic,
+    # 3.0 left the road on tight roundabout / T-junction entries (radius ~5 m) in 10-20% of episodes
+    max_lat_accel: float = 1.5
     w_lateral: float = 2.0
     w_heading: float = 2.0
     w_speed: float = 0.5
@@ -50,12 +52,16 @@ class CostWeights:
     w_throttle_rate: float = 0.5
     w_proximity: float = 200.0
     # "gaussian": w*exp(-q/2), never zero, so the planner reacts to traffic early (default).
-    # "hinge": w*max(0, 1-q)^2, zero outside the ellipse. Tested on 100 dev seeds per density with w=2000 and
-    # 5000: success fell from 1.00/0.97 to 0.78/0.57 (low/high), almost all crashes, because the cost gives no
-    # signal until a predicted overlap already exists. Kept only as a documented ablation.
+    # "hinge": w*max(0, 1-q)^2, zero outside the ellipse. Tested on the earlier single-intersection setup (100 dev
+    # seeds per density, w=2000 and 5000): success fell from 1.00/0.97 to 0.78/0.57 (low/high), almost all
+    # crashes, because the cost gives no signal until a predicted overlap already exists. Kept as an ablation.
     proximity: str = "gaussian"
-    w_road: float = 500.0
-    road_margin: float = 0.5  # m kept from the solid line / road edge (covers corners when the car yaws)
+    w_road: float = 2000.0
+    w_lag: float = 0.0  # along-track error to each reference point (0 = pure contouring)
+    curvature_correction: bool = False  # lateral error measured from the curved route, not its tangent line
+    # terminal cost l_f = w_terminal * (lateral + heading + speed terms) on the final predicted state
+    w_terminal: float = 2.0
+    road_margin: float = 0.8  # m kept from the solid line / road edge
     margin_long: float = 2.0  # m added to the ellipse's along-track semi-axis
     margin_lat: float = 0.8  # m added to the ellipse's cross-track semi-axis
     max_vehicles: int = 10  # traffic slots in the optimization (nearest first, padded with far-away dummies)
@@ -78,6 +84,17 @@ def build_reference(ws: WorldState, w: CostWeights, dt: float, v_plan=None):
     curv = np.abs(wrap_angle(ahead[:, 2] - pts[:, 2])) / 3.0
     v_des = np.minimum(w.target_speed, np.sqrt(w.max_lat_accel / np.maximum(curv, 1e-3)))
     return pts[:, :2], yaw, v_des
+
+
+def reference_curvature(ws: WorldState, w: CostWeights, dt: float, v_plan=None) -> np.ndarray:
+    """Signed route curvature (1/m, + = turning left) at the same reference points as build_reference."""
+    H = w.horizon
+    if v_plan is None:
+        v_plan = np.full(H, max(ws.v, w.target_speed))
+    dist = np.cumsum(np.maximum(np.asarray(v_plan[:H], dtype=float), 0.5) * dt)
+    a = ws.route.lookahead(ws.s, dist - 1.5)
+    b = ws.route.lookahead(ws.s, dist + 1.5)
+    return wrap_angle(b[:, 2] - a[:, 2]) / 3.0
 
 
 def road_band(ws: WorldState, w: CostWeights) -> tuple[float, float]:

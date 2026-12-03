@@ -7,4 +7,6 @@ results/trajectories/
 .pytest_cache/
 *.npz
 results/reproduction/logs/
-results/dev/*.log
+results/**/*.log
+results/test/logs/
+!results/**/*.times.npz

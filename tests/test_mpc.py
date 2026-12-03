@@ -8,7 +8,7 @@ import pytest
 
 from drive_compare.controllers.mpc import MPCController
 from drive_compare.metrics import clearance
-from drive_compare.state import Route, WorldState
+from drive_compare.state import Route, WorldState, wrap_angle
 from drive_compare.vehicle_model import load_params, step
 
 P = load_params()
@@ -28,7 +28,7 @@ def world(x, route, traffic=()):
     t = np.array(traffic, dtype=float).reshape(-1, 4)
     return WorldState(
         t=0.0, x=x[0], y=x[1], yaw=x[2], v=x[3], steer_prev=x[4], length=P.length, width=P.width, s=s,
-        lateral=lat, heading_error=x[2] - ryaw, route=route, traffic_xy=t[:, :2],
+        lateral=lat, heading_error=wrap_angle(x[2] - ryaw), route=route, traffic_xy=t[:, :2],
         traffic_vel=np.column_stack([t[:, 3] * np.cos(t[:, 2]), t[:, 3] * np.sin(t[:, 2])]),
         traffic_yaw=t[:, 2], traffic_speed=t[:, 3], traffic_length=np.full(len(t), 4.5),
         traffic_width=np.full(len(t), 1.85))
@@ -109,3 +109,24 @@ def test_smooth_model_matches_exact_model_away_from_kinks():
                          rng.uniform(2, 20, 200), rng.uniform(-1, 1, 200)])
     U = np.column_stack([rng.uniform(-1, 1, 200), rng.choice([-1, 1], 200) * rng.uniform(0.2, 1, 200)])
     np.testing.assert_allclose(step(P, X, U, smooth=0.02), step(P, X, U), atol=1e-3)
+
+
+def test_heading_wrap_at_pi():
+    """Driving west, the simulator may report the same heading as +pi or -pi on consecutive steps. The MPC must
+    treat both the same: its warm start once stayed 2*pi away, IPOPT failed, and the car steered off a straight
+    road (test seeds 80 and 95 without traffic)."""
+    s = np.arange(0.0, 200.0, 0.5)
+    route = Route(points=np.column_stack([-s, np.zeros_like(s), np.full_like(s, np.pi)]), s=s, lane_width=LANE_W,
+                  turn="straight", lat_min=-1.5 * LANE_W, lat_max=1.5 * LANE_W)
+    ctrl = MPCController()
+    x = np.array([0.0, 0.0, np.pi - 1e-3, 8.0, 0.0])
+    ctrl.reset(None, world(x, route))
+    steer = []
+    for k in range(40):
+        x = x.copy()
+        x[2] = x[2] % (2 * np.pi) - (2 * np.pi if k % 2 else 0.0)  # same heading, alternating representation
+        u = ctrl.act(None, world(x, route))
+        steer.append(u[0])
+        x = step(P, x, u)
+    assert np.max(np.abs(steer)) < 0.2, f"max |steer| {np.max(np.abs(steer)):.2f}"
+    assert abs(x[1]) < 0.3 and x[3] == pytest.approx(ctrl.w.target_speed, abs=0.5)

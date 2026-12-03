@@ -10,9 +10,10 @@ import os
 
 import numpy as np
 
+from ..state import wrap_angle
 from ..vehicle_model import NU, NX, load_params, step
 from .base import Controller
-from .predictive import CostWeights, build_reference, padded_traffic_prediction, road_band
+from .predictive import CostWeights, build_reference, padded_traffic_prediction, reference_curvature, road_band
 
 
 def _limit_solver_threads():
@@ -31,12 +32,17 @@ def _relu(z, eps):
 
 class MPCController(Controller):
     name = "mpc"
+    route_lane = "middle"  # dashed lines on both sides; the outer lanes border solid lines (see build_route)
 
-    def __init__(self, weights: CostWeights | None = None, max_iter: int = 60, max_time: float = 0.08,
+    def __init__(self, weights: CostWeights | None = None, max_iter: int = 60, max_time: float = 0.5,
                  time_limit: str = "wall", smooth: float = 0.02, warm_start_duals: bool = False,
                  ipopt_options: dict | None = None):
         """
-        max_time / time_limit: IPOPT time cap in seconds, measured as "wall" (wall-clock) or "cpu" time.
+        max_iter: IPOPT iteration cap per decision; with the default max_time it is the binding limit, so results
+            are reproducible (same seed -> same episode).
+        max_time / time_limit: IPOPT time cap in seconds, measured as "wall" (wall-clock) or "cpu" time. A safety
+            net only: a tight wall-clock cap (e.g. 0.08) made results depend on machine load. With 0.5, ~0.1% of
+            decisions exceeded the 100 ms control period on 400 dev episodes.
         smooth: smoothing width for the model's kinks (throttle/brake switch, speed clamp) and the road-edge
             penalty; 0 = exact non-smooth model. With 0.02, IPOPT converged on 99.6-99.9% of steps instead of
             92.6-94.9%, and the 95th-percentile decision time fell from ~43 ms to ~11 ms (20 dev seeds).
@@ -68,6 +74,7 @@ class MPCController(Controller):
         ref_xy = opti.parameter(2, H)
         ref_yaw = opti.parameter(1, H)
         v_des = opti.parameter(1, H)
+        kappa = opti.parameter(1, H)
         tr_x = opti.parameter(M, H)
         tr_y = opti.parameter(M, H)
         tr_c = opti.parameter(M)
@@ -85,7 +92,11 @@ class MPCController(Controller):
             # contouring-style lateral error w.r.t. the reference point
             dx, dy = xk[0] - ref_xy[0, k], xk[1] - ref_xy[1, k]
             e_lat = -ca.sin(ref_yaw[k]) * dx + ca.cos(ref_yaw[k]) * dy
-            cost += w.w_lateral * e_lat**2
+            e_lag = ca.cos(ref_yaw[k]) * dx + ca.sin(ref_yaw[k]) * dy
+            if w.curvature_correction:
+                # a point e_lag along the tangent is off the curved route by ~kappa * e_lag^2 / 2 (to the outside)
+                e_lat = e_lat - 0.5 * kappa[k] * e_lag**2
+            cost += w.w_lateral * e_lat**2 + w.w_lag * e_lag**2
             # road edges: lat_lo/lat_hi already include the half-width and margin; when the car is yawed by
             # `he` relative to the road, its front corner reaches a further (L/2)|sin he| sideways
             he = xk[2] - ref_yaw[k]
@@ -106,6 +117,10 @@ class MPCController(Controller):
                 cost += w.w_proximity * ca.sum1(_relu(1 - q, self.smooth)**2)
             else:
                 cost += w.w_proximity * ca.sum1(ca.exp(-0.5 * q))
+            if k == H - 1 and w.w_terminal > 0:
+                # terminal cost l_f on the final predicted state: extra weight on ending the plan on the route,
+                # aligned with it and at the desired speed
+                cost += w.w_terminal * (w.w_lateral * e_lat**2 + w.w_heading * he**2 + w.w_speed * (xk[3] - v_des[k])**2)
         opti.subject_to(opti.bounded(-1, U, 1))
         opti.minimize(cost)
         ipopt = {
@@ -121,7 +136,7 @@ class MPCController(Controller):
         opti.solver("ipopt", {"print_time": False, "expand": True}, ipopt)
         self.opti, self.X, self.U = opti, X, U
         self.par = dict(x0=x0, u_prev=u_prev, ref_xy=ref_xy, ref_yaw=ref_yaw, v_des=v_des, tr_x=tr_x, tr_y=tr_y,
-                        tr_c=tr_c, tr_s=tr_s, tr_a=tr_a, tr_b=tr_b, lat_lo=lat_lo, lat_hi=lat_hi)
+                        tr_c=tr_c, tr_s=tr_s, tr_a=tr_a, tr_b=tr_b, lat_lo=lat_lo, lat_hi=lat_hi, kappa=kappa)
 
     # ------------------------------------------------------------------ control loop
     def reset(self, env, ws):
@@ -143,6 +158,7 @@ class MPCController(Controller):
         opti.set_value(par["ref_xy"], ref_xy.T)
         opti.set_value(par["ref_yaw"], ref_yaw[None])
         opti.set_value(par["v_des"], v_des[None])
+        opti.set_value(par["kappa"], reference_curvature(ws, w, p.dt, self.v_plan)[None])
         opti.set_value(par["tr_x"], txy[:, :, 0].T)
         opti.set_value(par["tr_y"], txy[:, :, 1].T)
         lo, hi = road_band(ws, w)
@@ -155,6 +171,10 @@ class MPCController(Controller):
                 xs.append(step(p, xs[-1], self.U_guess[k]))
             self.X_guess = np.array(xs)
         X_init = self.X_guess.copy()
+        # the simulator reports yaw wrapped to [-pi, pi]: when it wraps (driving along +-pi), shift the warm start
+        # onto the same branch as x0. Otherwise it starts 2*pi away, IPOPT fails, and the following solves
+        # warm-started from that failure can settle on a wrong plan (seen as full steering on a straight road)
+        X_init[:, 2] += (x0[2] - X_init[0, 2]) - wrap_angle(x0[2] - X_init[0, 2])
         X_init[0] = x0
         opti.set_initial(self.X, X_init.T)
         opti.set_initial(self.U, self.U_guess.T)

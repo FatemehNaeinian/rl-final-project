@@ -1,0 +1,301 @@
+split,seed,blocks,n_blocks,route_length_m
+dev,200,curve + T-junction + on-ramp,3,446.3
+dev,201,T-junction + curve + on-ramp,3,318.6
+dev,202,T-junction + on-ramp + straight,3,327.9
+dev,203,T-junction + 4-way intersection + curve,3,383.1
+dev,204,off-ramp + straight + curve,3,328.5
+dev,205,straight + curve + curve,3,307.5
+dev,206,curve + curve + curve,3,525.5
+dev,207,4-way intersection + curve + straight,3,426.6
+dev,208,on-ramp + on-ramp + straight,3,400.7
+dev,209,4-way intersection + straight + curve,3,261.7
+dev,210,roundabout + off-ramp + roundabout,3,380.3
+dev,211,T-junction + curve + 4-way intersection,3,366.4
+dev,212,straight + T-junction + T-junction,3,268.1
+dev,213,curve + T-junction + 4-way intersection,3,374.8
+dev,214,curve + curve + curve,3,516.2
+dev,215,straight + straight + curve,3,345.9
+dev,216,curve + T-junction + on-ramp,3,487.6
+dev,217,T-junction + curve + off-ramp,3,294.5
+dev,218,T-junction + on-ramp + on-ramp,3,427.4
+dev,219,T-junction + curve + curve,3,387.4
+dev,220,4-way intersection + T-junction + roundabout,3,346.1
+dev,221,curve + 4-way intersection + straight,3,382.9
+dev,222,roundabout + 4-way intersection + off-ramp,3,347.8
+dev,223,curve + T-junction + curve,3,507.2
+dev,224,T-junction + T-junction + curve,3,266.9
+dev,225,off-ramp + on-ramp + curve,3,448.9
+dev,226,on-ramp + 4-way intersection + off-ramp,3,379.2
+dev,227,straight + off-ramp + curve,3,415.8
+dev,228,T-junction + curve + 4-way intersection,3,275.9
+dev,229,curve + on-ramp + curve,3,406.1
+dev,230,curve + curve + on-ramp,3,547.0
+dev,231,curve + curve + straight,3,505.8
+dev,232,curve + curve + curve,3,525.7
+dev,233,curve + curve + curve,3,428.3
+dev,234,roundabout + T-junction + curve,3,445.0
+dev,235,4-way intersection + straight + roundabout,3,310.8
+dev,236,straight + curve + curve,3,419.3
+dev,237,curve + 4-way intersection + curve,3,395.7
+dev,238,on-ramp + curve + 4-way intersection,3,379.7
+dev,239,curve + curve + roundabout,3,513.0
+dev,240,curve + straight + 4-way intersection,3,221.8
+dev,241,off-ramp + straight + off-ramp,3,368.8
+dev,242,curve + 4-way intersection + off-ramp,3,410.9
+dev,243,on-ramp + T-junction + off-ramp,3,386.3
+dev,244,straight + roundabout + 4-way intersection,3,292.1
+dev,245,curve + straight + 4-way intersection,3,278.5
+dev,246,4-way intersection + curve + 4-way intersection,3,255.9
+dev,247,straight + on-ramp + curve,3,414.0
+dev,248,on-ramp + straight + on-ramp,3,403.5
+dev,249,roundabout + T-junction + on-ramp,3,406.2
+dev,250,on-ramp + curve + roundabout,3,515.3
+dev,251,T-junction + roundabout + 4-way intersection,3,357.2
+dev,252,curve + on-ramp + 4-way intersection,3,488.9
+dev,253,roundabout + curve + curve,3,544.6
+dev,254,curve + 4-way intersection + on-ramp,3,456.1
+dev,255,T-junction + straight + off-ramp,3,257.8
+dev,256,straight + off-ramp + off-ramp,3,371.1
+dev,257,curve + off-ramp + off-ramp,3,513.0
+dev,258,roundabout + curve + T-junction,3,497.8
+dev,259,curve + T-junction + T-junction,3,319.6
+dev,260,roundabout + curve + curve,3,409.1
+dev,261,on-ramp + on-ramp + 4-way intersection,3,396.3
+dev,262,off-ramp + T-junction + 4-way intersection,3,327.1
+dev,263,straight + T-junction + curve,3,300.0
+dev,264,straight + 4-way intersection + T-junction,3,253.9
+dev,265,curve + on-ramp + curve,3,388.9
+dev,266,T-junction + curve + T-junction,3,282.1
+dev,267,on-ramp + roundabout + curve,3,392.4
+dev,268,curve + roundabout + 4-way intersection,3,422.9
+dev,269,curve + 4-way intersection + off-ramp,3,420.2
+dev,270,T-junction + off-ramp + off-ramp,3,380.8
+dev,271,roundabout + curve + 4-way intersection,3,460.4
+dev,272,straight + straight + roundabout,3,394.6
+dev,273,curve + straight + T-junction,3,259.8
+dev,274,4-way intersection + curve + curve,3,442.6
+dev,275,straight + T-junction + T-junction,3,249.4
+dev,276,T-junction + 4-way intersection + curve,3,251.6
+dev,277,on-ramp + curve + roundabout,3,552.7
+dev,278,curve + T-junction + straight,3,332.6
+dev,279,T-junction + straight + straight,3,235.3
+dev,280,4-way intersection + curve + roundabout,3,524.8
+dev,281,roundabout + 4-way intersection + T-junction,3,392.9
+dev,282,straight + 4-way intersection + off-ramp,3,308.3
+dev,283,4-way intersection + straight + curve,3,264.5
+dev,284,roundabout + roundabout + straight,3,424.5
+dev,285,4-way intersection + straight + curve,3,273.9
+dev,286,off-ramp + on-ramp + off-ramp,3,412.8
+dev,287,4-way intersection + on-ramp + curve,3,353.0
+dev,288,roundabout + T-junction + roundabout,3,420.1
+dev,289,on-ramp + curve + straight,3,344.4
+dev,290,curve + straight + on-ramp,3,431.4
+dev,291,curve + off-ramp + roundabout,3,493.1
+dev,292,straight + T-junction + curve,3,386.4
+dev,293,curve + 4-way intersection + curve,3,291.7
+dev,294,curve + straight + roundabout,3,417.7
+dev,295,off-ramp + off-ramp + curve,3,376.8
+dev,296,off-ramp + straight + straight,3,271.5
+dev,297,curve + on-ramp + straight,3,331.5
+dev,298,off-ramp + curve + curve,3,425.1
+dev,299,straight + T-junction + curve,3,236.4
+test,2000,on-ramp + T-junction + curve,3,365.5
+test,2001,curve + curve + curve,3,491.6
+test,2002,curve + T-junction + on-ramp,3,327.2
+test,2003,roundabout + roundabout + on-ramp,3,485.0
+test,2004,roundabout + roundabout + curve,3,426.0
+test,2005,roundabout + T-junction + curve,3,450.1
+test,2006,curve + roundabout + T-junction,3,478.7
+test,2007,T-junction + off-ramp + curve,3,336.4
+test,2008,on-ramp + straight + 4-way intersection,3,317.9
+test,2009,on-ramp + off-ramp + curve,3,438.8
+test,2010,curve + roundabout + T-junction,3,497.2
+test,2011,off-ramp + T-junction + curve,3,408.8
+test,2012,curve + roundabout + roundabout,3,347.9
+test,2013,T-junction + T-junction + curve,3,253.5
+test,2014,4-way intersection + off-ramp + T-junction,3,320.7
+test,2015,straight + curve + on-ramp,3,339.3
+test,2016,T-junction + 4-way intersection + roundabout,3,287.4
+test,2017,off-ramp + 4-way intersection + T-junction,3,316.2
+test,2018,curve + curve + off-ramp,3,488.8
+test,2019,straight + curve + off-ramp,3,463.7
+test,2020,4-way intersection + curve + 4-way intersection,3,395.1
+test,2021,4-way intersection + roundabout + T-junction,3,260.4
+test,2022,on-ramp + curve + 4-way intersection,3,433.9
+test,2023,roundabout + curve + roundabout,3,438.9
+test,2024,on-ramp + curve + straight,3,457.0
+test,2025,curve + curve + 4-way intersection,3,442.4
+test,2026,curve + straight + T-junction,3,419.5
+test,2027,curve + off-ramp + roundabout,3,431.3
+test,2028,on-ramp + curve + curve,3,430.3
+test,2029,off-ramp + 4-way intersection + on-ramp,3,352.7
+test,2030,4-way intersection + straight + 4-way intersection,3,224.9
+test,2031,4-way intersection + roundabout + straight,3,284.0
+test,2032,straight + T-junction + roundabout,3,280.7
+test,2033,curve + roundabout + curve,3,393.9
+test,2034,on-ramp + curve + 4-way intersection,3,444.3
+test,2035,T-junction + off-ramp + T-junction,3,312.5
+test,2036,curve + curve + 4-way intersection,3,304.1
+test,2037,straight + 4-way intersection + curve,3,326.4
+test,2038,off-ramp + straight + T-junction,3,308.3
+test,2039,roundabout + 4-way intersection + 4-way intersection,3,297.2
+test,2040,on-ramp + roundabout + T-junction,3,360.4
+test,2041,curve + curve + 4-way intersection,3,571.5
+test,2042,roundabout + off-ramp + curve,3,442.7
+test,2043,roundabout + straight + straight,3,307.8
+test,2044,4-way intersection + T-junction + curve,3,293.1
+test,2045,4-way intersection + T-junction + curve,3,386.3
+test,2046,4-way intersection + straight + roundabout,3,307.8
+test,2047,4-way intersection + off-ramp + curve,3,322.0
+test,2048,T-junction + straight + curve,3,268.6
+test,2049,on-ramp + T-junction + T-junction,3,322.5
+test,2050,straight + T-junction + curve,3,386.7
+test,2051,4-way intersection + roundabout + curve,3,449.3
+test,2052,curve + T-junction + 4-way intersection,3,350.7
+test,2053,curve + curve + curve,3,312.6
+test,2054,roundabout + curve + off-ramp,3,556.1
+test,2055,4-way intersection + curve + 4-way intersection,3,421.7
+test,2056,straight + T-junction + off-ramp,3,283.2
+test,2057,4-way intersection + roundabout + curve,3,407.3
+test,2058,curve + straight + T-junction,3,271.3
+test,2059,curve + T-junction + straight,3,270.1
+test,2060,curve + 4-way intersection + straight,3,398.2
+test,2061,straight + straight + 4-way intersection,3,237.0
+test,2062,T-junction + curve + on-ramp,3,343.5
+test,2063,curve + roundabout + curve,3,308.4
+test,2064,curve + T-junction + curve,3,481.1
+test,2065,off-ramp + curve + curve,3,405.2
+test,2066,roundabout + curve + curve,3,466.3
+test,2067,curve + T-junction + on-ramp,3,308.7
+test,2068,curve + off-ramp + T-junction,3,337.1
+test,2069,straight + curve + straight,3,262.9
+test,2070,on-ramp + on-ramp + curve,3,405.5
+test,2071,curve + on-ramp + on-ramp,3,375.4
+test,2072,on-ramp + on-ramp + curve,3,426.1
+test,2073,off-ramp + roundabout + on-ramp,3,405.2
+test,2074,curve + curve + curve,3,290.4
+test,2075,curve + on-ramp + T-junction,3,394.4
+test,2076,straight + T-junction + 4-way intersection,3,237.9
+test,2077,straight + straight + curve,3,267.8
+test,2078,curve + on-ramp + on-ramp,3,412.6
+test,2079,on-ramp + on-ramp + curve,3,396.1
+test,2080,curve + roundabout + on-ramp,3,325.0
+test,2081,curve + 4-way intersection + roundabout,3,436.8
+test,2082,on-ramp + straight + off-ramp,3,389.3
+test,2083,T-junction + curve + 4-way intersection,3,418.2
+test,2084,on-ramp + roundabout + straight,3,330.9
+test,2085,curve + 4-way intersection + curve,3,320.2
+test,2086,on-ramp + 4-way intersection + on-ramp,3,369.9
+test,2087,off-ramp + roundabout + 4-way intersection,3,347.9
+test,2088,curve + on-ramp + off-ramp,3,395.9
+test,2089,T-junction + straight + on-ramp,3,297.9
+test,2090,roundabout + on-ramp + straight,3,400.6
+test,2091,4-way intersection + roundabout + 4-way intersection,3,331.8
+test,2092,curve + 4-way intersection + on-ramp,3,331.7
+test,2093,4-way intersection + curve + curve,3,517.3
+test,2094,curve + curve + curve,3,532.7
+test,2095,on-ramp + 4-way intersection + T-junction,3,334.9
+test,2096,off-ramp + straight + on-ramp,3,381.2
+test,2097,straight + 4-way intersection + curve,3,393.7
+test,2098,curve + roundabout + off-ramp,3,548.2
+test,2099,curve + curve + straight,3,466.9
+val,800,curve + straight + straight,3,305.7
+val,801,4-way intersection + curve + curve,3,279.4
+val,802,curve + 4-way intersection + 4-way intersection,3,286.8
+val,803,curve + 4-way intersection + straight,3,416.7
+val,804,on-ramp + 4-way intersection + T-junction,3,336.3
+val,805,4-way intersection + T-junction + T-junction,3,246.1
+val,806,on-ramp + curve + 4-way intersection,3,457.5
+val,807,roundabout + straight + T-junction,3,346.4
+val,808,on-ramp + off-ramp + curve,3,390.6
+val,809,roundabout + on-ramp + on-ramp,3,538.8
+val,810,4-way intersection + on-ramp + curve,3,332.4
+val,811,on-ramp + curve + T-junction,3,469.7
+val,812,curve + curve + straight,3,294.4
+val,813,curve + roundabout + straight,3,428.9
+val,814,4-way intersection + curve + curve,3,274.5
+val,815,4-way intersection + straight + curve,3,257.7
+val,816,straight + on-ramp + curve,3,324.3
+val,817,straight + off-ramp + T-junction,3,294.1
+val,818,roundabout + curve + on-ramp,3,479.4
+val,819,off-ramp + on-ramp + on-ramp,3,468.8
+val,820,curve + 4-way intersection + T-junction,3,401.4
+val,821,on-ramp + straight + curve,3,421.6
+val,822,roundabout + curve + 4-way intersection,3,403.7
+val,823,curve + T-junction + T-junction,3,280.1
+val,824,4-way intersection + T-junction + off-ramp,3,328.7
+val,825,curve + roundabout + T-junction,3,329.6
+val,826,roundabout + 4-way intersection + T-junction,3,276.6
+val,827,curve + straight + curve,3,210.3
+val,828,4-way intersection + off-ramp + straight,3,282.6
+val,829,T-junction + roundabout + 4-way intersection,3,269.8
+val,830,off-ramp + curve + roundabout,3,457.0
+val,831,straight + 4-way intersection + T-junction,3,257.2
+val,832,off-ramp + T-junction + curve,3,321.4
+val,833,curve + 4-way intersection + off-ramp,3,418.5
+val,834,T-junction + 4-way intersection + curve,3,247.3
+val,835,off-ramp + 4-way intersection + straight,3,286.0
+val,836,straight + curve + 4-way intersection,3,391.8
+val,837,on-ramp + straight + T-junction,3,337.9
+val,838,off-ramp + 4-way intersection + 4-way intersection,3,297.6
+val,839,curve + curve + curve,3,397.7
+val,840,4-way intersection + off-ramp + on-ramp,3,389.8
+val,841,T-junction + off-ramp + T-junction,3,317.4
+val,842,T-junction + off-ramp + 4-way intersection,3,291.3
+val,843,off-ramp + 4-way intersection + curve,3,302.6
+val,844,off-ramp + curve + curve,3,492.3
+val,845,4-way intersection + off-ramp + curve,3,319.3
+val,846,4-way intersection + 4-way intersection + curve,3,383.2
+val,847,curve + off-ramp + on-ramp,3,386.1
+val,848,curve + curve + roundabout,3,530.8
+val,849,curve + straight + curve,3,366.5
+val,850,on-ramp + 4-way intersection + curve,3,481.7
+val,851,curve + curve + 4-way intersection,3,349.7
+val,852,T-junction + straight + 4-way intersection,3,254.2
+val,853,T-junction + T-junction + on-ramp,3,337.4
+val,854,4-way intersection + on-ramp + straight,3,320.8
+val,855,curve + 4-way intersection + T-junction,3,355.0
+val,856,straight + straight + 4-way intersection,3,238.5
+val,857,straight + T-junction + 4-way intersection,3,250.4
+val,858,off-ramp + straight + curve,3,350.0
+val,859,curve + on-ramp + straight,3,374.0
+val,860,T-junction + curve + straight,3,259.6
+val,861,roundabout + roundabout + T-junction,3,381.1
+val,862,curve + T-junction + on-ramp,3,358.3
+val,863,off-ramp + curve + 4-way intersection,3,316.5
+val,864,4-way intersection + 4-way intersection + on-ramp,3,347.2
+val,865,straight + curve + curve,3,359.7
+val,866,curve + curve + on-ramp,3,407.6
+val,867,T-junction + T-junction + curve,3,385.1
+val,868,roundabout + curve + curve,3,568.2
+val,869,curve + 4-way intersection + curve,3,382.2
+val,870,curve + straight + curve,3,419.3
+val,871,4-way intersection + T-junction + curve,3,288.6
+val,872,straight + roundabout + roundabout,3,340.9
+val,873,roundabout + T-junction + on-ramp,3,372.2
+val,874,straight + curve + T-junction,3,310.7
+val,875,straight + off-ramp + curve,3,401.4
+val,876,straight + 4-way intersection + roundabout,3,302.7
+val,877,4-way intersection + roundabout + straight,3,307.1
+val,878,T-junction + T-junction + off-ramp,3,305.1
+val,879,4-way intersection + curve + straight,3,330.7
+val,880,curve + roundabout + curve,3,572.6
+val,881,4-way intersection + T-junction + 4-way intersection,3,251.4
+val,882,curve + roundabout + 4-way intersection,3,364.6
+val,883,curve + curve + T-junction,3,506.1
+val,884,roundabout + off-ramp + curve,3,351.1
+val,885,4-way intersection + curve + curve,3,509.5
+val,886,T-junction + T-junction + curve,3,335.0
+val,887,roundabout + straight + off-ramp,3,461.9
+val,888,4-way intersection + curve + on-ramp,3,506.4
+val,889,off-ramp + T-junction + roundabout,3,345.5
+val,890,roundabout + curve + straight,3,332.1
+val,891,curve + on-ramp + off-ramp,3,356.7
+val,892,on-ramp + straight + on-ramp,3,400.5
+val,893,T-junction + off-ramp + 4-way intersection,3,317.4
+val,894,off-ramp + roundabout + curve,3,430.5
+val,895,roundabout + curve + off-ramp,3,477.1
+val,896,roundabout + 4-way intersection + T-junction,3,354.5
+val,897,curve + 4-way intersection + T-junction,3,259.8
+val,898,off-ramp + T-junction + off-ramp,3,330.5
+val,899,T-junction + 4-way intersection + T-junction,3,240.6

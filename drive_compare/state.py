@@ -110,19 +110,23 @@ class WorldState:
         return self.route.length - self.s
 
 
-def build_route(env) -> Route:
-    """Centreline of the ego's starting lane index, followed through every road on the planned route.
+def build_route(env, lane: str = "start") -> Route:
+    """Centreline of one lane index, followed through every road on the planned route.
 
-    MetaDrive counts arrival on any lane of the final road, so keeping the starting lane index is a valid
-    route; controllers are still free to deviate from it (e.g. to avoid a stopped car).
+    lane="start":  the lane index the ego spawned in.
+    lane="middle": the middle lane (num_lanes // 2). Its lines are dashed on both sides, and touching a dashed
+                   line does not end a MetaDrive episode, whereas the outer lanes border solid lines / the road
+                   edge, which are tight on sharp roundabout and junction entries.
+    MetaDrive counts arrival on any lane of the final road, so either is a valid route; controllers are still
+    free to deviate from it (e.g. to avoid a stopped car).
     """
     vehicle = env.agent
     nav = vehicle.navigation
     graph = env.current_map.road_network.graph
-    lane_idx = vehicle.lane_index[2]
     pts = []
     widths = []
     num_lanes = min(len(graph[a][b]) for a, b in zip(nav.checkpoints[:-1], nav.checkpoints[1:]))
+    lane_idx = vehicle.lane_index[2] if lane == "start" else num_lanes // 2
     for a, b in zip(nav.checkpoints[:-1], nav.checkpoints[1:]):
         lanes = graph[a][b]
         lane = lanes[min(lane_idx, len(lanes) - 1)]

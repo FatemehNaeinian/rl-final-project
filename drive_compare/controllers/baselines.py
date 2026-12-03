@@ -45,6 +45,7 @@ class ExpertController(Controller):
 
 class TrackerController(Controller):
     name = "tracker"
+    route_lane = "middle"  # in its spawn lane it left the road on 4 of 20 dev routes (tight corners)
 
     def __init__(self, target_speed: float = 8.0, lookahead_time: float = 1.0, min_lookahead: float = 4.0):
         self.p = load_params()

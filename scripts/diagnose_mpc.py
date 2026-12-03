@@ -3,8 +3,8 @@
 Per step it records IPOPT's return status, iteration count and wall time, and stores the planned ego
 trajectory so it can be compared with what actually happened (closed-loop prediction error at 0.5/1/2 s).
 
-Usage:  python scripts/diagnose_mpc.py --density high --n 20 [--split dev] [--smooth 0.02 --time-limit wall
-        --warm-start-duals]
+Usage:  python scripts/diagnose_mpc.py --density high --n 20 [--split dev] [--smooth 0 --time-limit cpu
+        --warm-start-duals]          (defaults = the evaluated controller)
 """
 import argparse
 import collections
@@ -40,19 +40,20 @@ def main():
     ap.add_argument("--density", default="high")
     ap.add_argument("--split", default="dev")
     ap.add_argument("--n", type=int, default=20)
-    ap.add_argument("--smooth", type=float, default=0.0)
-    ap.add_argument("--time-limit", choices=["cpu", "wall"], default="cpu")
+    ap.add_argument("--smooth", type=float, default=0.02)
+    ap.add_argument("--time-limit", choices=["cpu", "wall"], default="wall")
     ap.add_argument("--warm-start-duals", action="store_true")
     ap.add_argument("--label", default="")
     args = ap.parse_args()
 
     ctrl = InstrumentedMPC(smooth=args.smooth, time_limit=args.time_limit, warm_start_duals=args.warm_start_duals)
-    env = StructuredObsWrapper(make_env(args.density, args.split))
     status, iters, times, outcomes = collections.Counter(), [], [], collections.Counter()
     pred_err = {5: [], 10: [], 20: []}
     stopped_steps = stopped_non_success = 0
-    try:
-        for seed in split_seeds(args.split, args.n):
+    for seed in split_seeds(args.split, args.n):
+        # fresh env per episode and the MPC's own route lane, as in drive_compare.evaluate
+        env = StructuredObsWrapper(make_env(args.density, args.split), route_lane=ctrl.route_lane)
+        try:
             obs, info = env.reset(seed=seed)
             ws = info["world_state"]
             ctrl.reset(env, ws)
@@ -77,8 +78,8 @@ def main():
                     if t + h - 1 < len(actual):
                         p, a = rec["plan"][h - 1], actual[t + h - 1]
                         pred_err[h].append((np.hypot(*(p[:2] - a[:2])), abs(wrap_angle(p[2] - a[2]))))
-    finally:
-        env.close()
+        finally:
+            env.close()
 
     n = sum(status.values())
     conv = status["Solve_Succeeded"] + status["Solved_To_Acceptable_Level"]

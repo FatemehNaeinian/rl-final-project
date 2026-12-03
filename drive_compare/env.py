@@ -1,10 +1,19 @@
-"""Shared MetaDrive environment configuration for the MPC and the baselines.
+"""MetaDrive environment configuration shared by every controller (the team protocol of 2026-12-02).
 
 Every controller (MPC and the baselines) must build its environment through `make_env` so that the
 map, traffic, termination rules, control period and seed splits are identical.
 
-Scenario: MetaDrive's 4-way intersection block ("X"). The seed decides which exit the route takes
-and how traffic is spawned; with `random_traffic=False` the same seed gives the same initial traffic.
+Scenario: MetaDriveEnv's procedurally generated maps (3 random blocks: curves, intersections, roundabouts,
+ramps, ...; 3 lanes of 3.5 m, MetaDrive's defaults), with no accident obstacles, so moving vehicles are the main
+extra challenge. The seed decides the map, the route and how traffic is spawned; with `random_traffic=False` the
+same seed gives the same map and initial traffic for every controller (matched scenarios). MetaDrive is pinned to
+commit fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1 (0.4.3).
+
+Termination, keeping MetaDrive's own rules:
+  collisions="end" (default, the primary protocol): MetaDrive's defaults. The episode ends at the destination, on
+      leaving the road (including touching a solid line), on any collision, or at the 1000-step limit.
+  collisions="continue" (secondary analysis): a collision with a vehicle or object is recorded but does not end
+      the episode, so reaching the destination and reaching it collision-free can differ.
 """
 from __future__ import annotations
 
@@ -17,18 +26,25 @@ PHYSICS_DT = 0.02
 DECISION_REPEAT = 5
 DT = PHYSICS_DT * DECISION_REPEAT  # 0.1 s per env.step(): the real-time budget for one decision
 
-# ---- traffic settings compared in the report --------------------------------------------------------------
-# On the "X" map, density 0.1 spawns ~3 vehicles and 0.3 spawns ~9.
-DENSITIES = {"low": 0.1, "high": 0.3}
+# ---- traffic densities (0 = route-following control experiment without traffic) -------------------------------
+DENSITIES = {"zero": 0.0, "low": 0.05, "medium": 0.10, "high": 0.20}
 
-# ---- seed splits (disjoint) ---------------------------------------------------------------------------------
+# ---- seed splits (team protocol) ----------------------------------------------------------------------------
 # MetaDrive only accepts seeds inside [start_seed, start_seed + num_scenarios), so each split has its own range.
 SPLITS = {
-    "test": (0, 200),  # held-out evaluation; the report uses the first 50 (more if time allows)
-    "dev": (200, 300),  # tuning MPC cost weights
+    "train": (0, 800),  # PPO training
+    "val": (800, 900),  # validation: PPO checkpoints, MPC/MPPI tuning
+    "bench": (1000, 1100),  # earlier development benchmark and diagnostics
+    "test": (2000, 2100),  # final held-out evaluation; never used for tuning
+    # used for the MPC before the team protocol (both inside the PPO training range, which does not matter for an
+    # untrained controller): MPC tuning, and the first held-out evaluation
+    "dev": (200, 300),
+    "test_prev": (0, 100),
 }
 
-HORIZON = 600  # steps (60 s); routes are ~110-125 m, so this only cuts off stuck episodes
+COLLISION_RULES = ("end", "continue")
+
+HORIZON = 1000  # steps per episode (100 s), MetaDriveEnv's default
 
 
 def quiet_metadrive_config(**overrides) -> dict:
@@ -42,28 +58,31 @@ def quiet_metadrive_config(**overrides) -> dict:
     return cfg
 
 
-def env_config(density: float | str = "low", split: str = "test", **overrides) -> dict:
+def env_config(density: float | str = "medium", split: str = "test", collisions: str = "end", **overrides) -> dict:
     if isinstance(density, str):
         density = DENSITIES[density]
+    if collisions not in COLLISION_RULES:
+        raise ValueError(f"collisions must be one of {COLLISION_RULES}, got {collisions!r}")
     start, end = SPLITS[split]
     cfg = quiet_metadrive_config(
-        map="X",
+        map=3,  # MetaDriveEnv default: 3 procedurally generated blocks
+        accident_prob=0.0,  # no artificially generated accident obstacles
         traffic_density=density,
         random_traffic=False,
         start_seed=start,
         num_scenarios=end - start,
         horizon=HORIZON,
-        crash_vehicle_done=True,
-        crash_object_done=True,
-        out_of_road_done=True,
     )
+    if collisions == "continue":  # secondary analysis; "end" keeps MetaDrive's defaults
+        cfg.update(crash_vehicle_done=False, crash_object_done=False)
     cfg.update(overrides)
     return cfg
 
 
-def make_env(density: float | str = "low", split: str = "test", **overrides) -> MetaDriveEnv:
-    """Raw MetaDrive env. Wrap with `drive_compare.obs.StructuredObsWrapper` for the shared observation."""
-    return MetaDriveEnv(env_config(density, split, **overrides))
+def make_env(density: float | str = "medium", split: str = "test", collisions: str = "end",
+             **overrides) -> MetaDriveEnv:
+    """Raw MetaDrive env. Wrap with `drive_compare.obs.StructuredObsWrapper` for the controller interface."""
+    return MetaDriveEnv(env_config(density, split, collisions, **overrides))
 
 
 def split_seeds(split: str, n: int | None = None) -> list[int]:

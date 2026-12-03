@@ -13,6 +13,9 @@ class Controller:
     """
 
     name = "base"
+    # lane the reference route follows (see drive_compare.state.build_route); the evaluator builds the route
+    # with it
+    route_lane = "start"
 
     def reset(self, env, ws: WorldState) -> None:
         """`env` is the StructuredObsWrapper; most controllers only need `ws`."""
