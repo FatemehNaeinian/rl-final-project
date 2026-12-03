@@ -1,33 +1,31 @@
-# Comparing PPO, MPC, and MPPI for Autonomous Driving in Traffic
+# MPPI for driving in dynamic traffic
 
-ROB-GY 6323 (Reinforcement Learning and Optimal Control for Autonomous Systems I), Project 9.
-Sai Sriya Tulluri, Grishma Balgi, Stavan Christian, Fatemeh Naeinian.
+**Preliminary MPPI release · Grishma Balgi.** Validation is complete. The held-out evaluation is running. This branch implements the team's written three-block protocol on MetaDrive 0.4.3. The four-way intersection experiment described on the main branch uses a different scenario, so its numbers are not directly comparable.
 
-We compare proximal policy optimization (PPO), model predictive control (MPC), and model predictive path
-integral control (MPPI) for a car driving through a MetaDrive four-way intersection with moving traffic, at two
-traffic densities. The question is how the three methods trade off driving performance, safety, and computation
-time.
+## Validation
 
-**This `main` branch only contains this file.** Each method lives on its own branch:
+The experiment compared two cruise-speed targets on the same ten validation routes at moving-traffic densities 0.05, 0.10 and 0.20. Another ten zero-traffic episodes per speed served as road-following controls.
 
-| Branch | Contents | Owner | Status |
-|---|---|---|---|
-| [`fatemeh`](../../tree/fatemeh) | **MPC** (CasADi + IPOPT), plus the scenario setup, identified vehicle model, traffic prediction, evaluation pipeline, and reference baselines it is evaluated against | Fatemeh Naeinian | Working; evaluated on development seeds, held-out test evaluation pending |
-| *to be added* | **PPO** | | |
-| *to be added* | **MPPI** | | |
+| Target speed | Collision-free goals | Collision episodes | Stalls | Mean time among collision-free goals |
+| --- | --- | --- | --- | --- |
+| 5.0 m/s | 19/30 | 0 | 0 | 79.1 s |
+| 6.5 m/s | 28/30 | 0 | 0 | 72.8 s |
 
-Each branch has its own `README.md` with setup instructions, commands, and results.
+The frozen target is **6.5 m/s**. Its two moving-traffic failures were one road departure and one timeout. Times in the table average the successful cases for each speed. The evaluated routes vary in length. See [all 80 validation episodes](validation/episodes.csv), the [predeclared settings](validation/plan.json) and the [freeze record](validation/frozen.json).
 
-## Getting a branch
+## Run from PowerShell
 
-```bash
-git clone -b fatemeh https://github.com/FatemehNaeinian/rl-final-project.git   # one branch
-# or, in an existing clone:
-git fetch origin && git switch fatemeh
+Use 64-bit Python 3.11. The install needs internet access for the pinned simulator and its assets.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m metadrive.pull_asset
+.\.venv\Scripts\python.exe project9_benchmark.py --validation-only --workers 2
 ```
 
-## Adding your branch
+To reproduce the full evaluation, omit `--validation-only`. To verify a complete evaluation and generate the tables and figure, run `.\.venv\Scripts\python.exe project9_report.py`. All evaluation is headless.
 
-1. Create your branch (e.g. `git switch -c <name>`), commit your work, and push it:
-   `git push -u origin <name>`.
-2. Add a row for it in the table above: edit this file on the `main` branch and commit.
+## Integration
+
+The adapter is [TeamMPPI](project9_policy.py). Initialize it after reset and pass the two normalized controls from `policy.act()` to the shared environment's `step`. The controller uses privileged current vehicle estimates within 60 m, native route information, and a bicycle rollout model. [Model, cost weights, state access, metrics and reproduction details](METHOD.md).
