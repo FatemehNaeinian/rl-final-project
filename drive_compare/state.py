@@ -95,6 +95,17 @@ class WorldState:
     traffic_speed: np.ndarray = field(default_factory=lambda: np.zeros(0))
     traffic_length: np.ndarray = field(default_factory=lambda: np.zeros(0))
     traffic_width: np.ndarray = field(default_factory=lambda: np.zeros(0))
+    # optional required stop (red light, stop sign, ...) as an arc length on `route`, same frame as `s`; None = none.
+    # MetaDriveEnv has no such rules, so the procedural-map evaluation never sets it.
+    stop_s: float | None = None
+    # optional per-actor safety margins (m), overriding CostWeights.margin_long / margin_lat for each traffic entry
+    # (the city benchmark gives pedestrians smaller ones); None = the CostWeights margins for every actor
+    traffic_margin_long: np.ndarray | None = None
+    traffic_margin_lat: np.ndarray | None = None
+    # optional per-actor proximity cost, used only by an MPCController built with actor_costs=True: weight, and 1 for
+    # a hinge (zero outside the safety ellipse) or 0 for the Gaussian; None = w_proximity and the Gaussian for all
+    traffic_weight: np.ndarray | None = None
+    traffic_hinge: np.ndarray | None = None
 
     @property
     def ego_state(self) -> np.ndarray:

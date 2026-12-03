@@ -1,0 +1,68 @@
+{
+  "seed": 0,
+  "map_seed": 0,
+  "route_seed": 1,
+  "traffic_seed": 4,
+  "signature": "e61978789ceb843a",
+  "map_signature": "888d40f17e23a06b",
+  "initial_traffic_signature": "2ddab59e24d29993",
+  "layout": "district",
+  "controller": "drive_compare.city:act",
+  "controller_config": null,
+  "step_limit": 8123,
+  "stall_seconds": 180.0,
+  "traffic_profile": {
+    "uneven": true,
+    "cars": 11,
+    "ambulances": 3,
+    "buses": 2,
+    "crossings": 5
+  },
+  "success": true,
+  "failure": null,
+  "steps": 3457,
+  "simulation_s": 345.70000000000005,
+  "completion": 0.9911602209944751,
+  "crash": false,
+  "out_of_road": false,
+  "crash_vehicle": false,
+  "crash_human": false,
+  "controller_mean_ms": 9.364249999129793,
+  "controller_p95_ms": 14.091717172414064,
+  "min_gap_estimate": 1.0162449396049447,
+  "rule_steps": {
+    "STOP SIGN": 296,
+    "JUNCTION QUEUE": 1289,
+    "RED LIGHT": 173,
+    "PEDESTRIANS": 138
+  },
+  "detours": [],
+  "initial_actors": {
+    "car": 11,
+    "parked_car": 1,
+    "cut_in": 1,
+    "pedestrian": 24,
+    "school_bus": 2,
+    "ambulance": 3
+  },
+  "actors_remaining": {
+    "car": 0,
+    "parked_car": 1,
+    "cut_in": 1,
+    "pedestrian": 24,
+    "school_bus": 0,
+    "ambulance": 0,
+    "barricade": 0
+  },
+  "actor_motion_steps": {
+    "pedestrian": 17009,
+    "ambulance": 1484,
+    "school_bus": 1526,
+    "car": 11235,
+    "cut_in": 180
+  },
+  "bus_boarding_stops": 2,
+  "ambulance_signal_exception_steps": 451,
+  "failure_snapshot": null,
+  "limitations": "Stylized scripted/reactive traffic; privileged current actor states, no sensor occlusion; decorative buildings; explicit simulation priority rules; no safety guarantee."
+}

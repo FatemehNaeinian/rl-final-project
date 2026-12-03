@@ -12,7 +12,7 @@ pipeline.
 python -m venv .venv && source .venv/bin/activate        # Python 3.10–3.12
 pip install metadrive-simulator                          # or: pip install -e <path to a metadrive clone>
 pip install -e ".[dev]"
-pytest -q tests/                                         # 18 tests, ~15 s
+pytest -q tests/                                         # 21 tests, ~20 s
 ```
 
 Everything runs headless; never set `use_render=True` on a server with no display.
@@ -29,6 +29,7 @@ Everything runs headless; never set `use_render=True` on a server with no displa
 | `drive_compare/metrics.py` | Outcome classification, box-to-box clearance, Wilson CIs, exact McNemar test |
 | `drive_compare/evaluate.py` | Runs a controller over seeds × densities → per-episode CSV, summary table, paired tests |
 | `drive_compare/controllers/mpc.py` | **The MPC** |
+| `drive_compare/city.py` | Adapter that runs the MPC in the team's city benchmark (`--controller drive_compare.city:act`) |
 | `drive_compare/controllers/predictive.py` | MPC cost weights (`CostWeights`, the tuned defaults) and helpers: reference, road band, padded traffic prediction |
 | `drive_compare/controllers/baselines.py` | Baselines: `idm` (main baseline), `expert`, `tracker` |
 | `scripts/sysid.py` | Re-fits `vehicle_params.json` from simulator data |
@@ -45,6 +46,7 @@ Everything runs headless; never set `use_render=True` on a server with no displa
 | `results/val/{end,continue}/` | Validation seeds 800–899 (configuration check, no retuning) |
 | `results/dev/report_protocol/` | MPC development runs on seeds 200–299 (see its README) |
 | `results/maps_evaluated.csv` | The 300 evaluated maps: test, validation and development seeds with their blocks and route length |
+| `results/city_practice/` | City benchmark practice runs, MPC and the team's MPPI (`summary.csv` + one result JSON per run) |
 | `results/test_prev/` | Preliminary held-out evaluation on seeds 0–99 (collisions not terminal), incl. pre-bug-fix results |
 
 ## Evaluation protocol
@@ -126,6 +128,45 @@ over successes. `results/test/end/{mpc,idm}.csv`.
 - **IDM's "out of road" without traffic (15%)** is solid-line touching: in all 15 it was still in its lane (white
   edge line ×10, yellow centre line ×5, 11 in roundabouts); with solid-line contact allowed
   (`on_continuous_line_done=False`) all 15 reach the destination.
+
+## Team city benchmark
+
+The team's shared city (`Team_City_Map`: a MetaDrive district with traffic lights, stop signs, junction queues,
+pedestrians, school buses and ambulances) calls a controller as `act(state)`. Our MPC plugs in through
+`drive_compare/city.py`, after `pip install -e .` of this repo:
+
+```bash
+cd Team_City_Map
+python team_city.py --seed 0 --uneven --stall-seconds 180 --controller drive_compare.city:act --output results/mpc/seed0
+```
+
+Same vehicle model, horizon, weights and solver as above. The city-specific handling was chosen on the README's
+practice seeds only (never on the comparison scenario, route 0 / traffic 0); each item fixed a stall or a collision
+seen there (details in `drive_compare/city.py`):
+
+- **Stop lines** (red light, stop sign, queue, pedestrians, school bus) become an optional stop position
+  (`WorldState.stop_s`): the desired speed tapers to zero so the car rests 2 m before the line.
+- **Single 3.7 m lanes** where only leaving every lane counts as out of road: the body may cross the line by
+  0.25 m (road margin −0.25 m) instead of keeping 0.8 m from it.
+- **Safety regions** sized with the relative heading (the ego's extent projected on each actor's axes).
+- **Pedestrians and slow (< 1 m/s) vehicles** get a hinge cost, zero outside a squarer (power-4) region,
+  instead of the Gaussian, whose long tail made the MPC stop short of anything that does not move away.
+  Pedestrian margins are 1.0 m ahead and behind and 0.8 m to the side; moving cars keep the Gaussian.
+
+These are optional inputs (`MPCController(actor_costs=True)`, `WorldState.stop_s` / per-actor fields); unset, the
+controller is exactly the one evaluated on the procedural maps. That was re-checked on test episodes.
+
+Practice runs (`--uneven --stall-seconds 180`; `results/city_practice/`):
+
+| scenarios | controller | routes completed | collisions | time per route | decision time (mean) |
+|---|---|---|---|---|---|
+| 6 used for tuning | **MPC** | **6 / 6** | 0 | 236–366 s | 9.9 ms |
+| 6 used for tuning | team MPPI | 6 / 6 | 0 | 442–581 s | 40.6 ms |
+| 6 unseen | **MPC** | **6 / 6** | 0 | 195–383 s | 9.7 ms |
+| 6 unseen | team MPPI | 6 / 6 | 0 | 406–603 s | 40.2 ms |
+
+The comparison scenario (seed 0) has not been run with these settings; it is kept for the team's final city
+comparison.
 
 ## The MPC
 

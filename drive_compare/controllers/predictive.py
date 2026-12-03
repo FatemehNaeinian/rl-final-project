@@ -65,6 +65,10 @@ class CostWeights:
     margin_long: float = 2.0  # m added to the ellipse's along-track semi-axis
     margin_lat: float = 0.8  # m added to the ellipse's cross-track semi-axis
     max_vehicles: int = 10  # traffic slots in the optimization (nearest first, padded with far-away dummies)
+    # required stop (WorldState.stop_s): the desired speed tapers to zero, braking at stop_decel, so that the car's
+    # centre comes to rest stop_standoff metres before the stop line
+    stop_decel: float = 1.5
+    stop_standoff: float = 2.0
 
 
 def build_reference(ws: WorldState, w: CostWeights, dt: float, v_plan=None):
@@ -83,6 +87,9 @@ def build_reference(ws: WorldState, w: CostWeights, dt: float, v_plan=None):
     ahead = ws.route.lookahead(ws.s, dist + 3.0)
     curv = np.abs(wrap_angle(ahead[:, 2] - pts[:, 2])) / 3.0
     v_des = np.minimum(w.target_speed, np.sqrt(w.max_lat_accel / np.maximum(curv, 1e-3)))
+    if ws.stop_s is not None:
+        remaining = ws.stop_s - w.stop_standoff - (ws.s + dist)  # distance from each reference point to its rest spot
+        v_des = np.minimum(v_des, np.sqrt(2.0 * w.stop_decel * np.maximum(remaining, 0.0)))
     return pts[:, :2], yaw, v_des
 
 
@@ -118,7 +125,23 @@ def padded_traffic_prediction(ws: WorldState, w: CostWeights, dt: float):
         n = len(order)
         xy[:, :n] = pred["xy"][:, order]
         cy[:n], sy[:n] = np.cos(ws.traffic_yaw[order]), np.sin(ws.traffic_yaw[order])
-        a[:n] = (ws.traffic_length[order] + ws.length) / 2 + w.margin_long
-        b[:n] = (ws.traffic_width[order] + ws.width) / 2 + w.margin_lat
+        m_long = w.margin_long if ws.traffic_margin_long is None else np.asarray(ws.traffic_margin_long)[order]
+        m_lat = w.margin_lat if ws.traffic_margin_lat is None else np.asarray(ws.traffic_margin_lat)[order]
+        a[:n] = (ws.traffic_length[order] + ws.length) / 2 + m_long
+        b[:n] = (ws.traffic_width[order] + ws.width) / 2 + m_lat
     return xy, cy, sy, a, b
 
+
+
+def padded_actor_costs(ws: WorldState, w: CostWeights):
+    """Per-slot proximity weight and hinge flag (M,), in padded_traffic_prediction's nearest-first order."""
+    M = w.max_vehicles
+    weight, hinge = np.full(M, float(w.w_proximity)), np.zeros(M)
+    if ws.num_traffic:
+        order = np.argsort(np.linalg.norm(ws.traffic_xy - [ws.x, ws.y], axis=1))[:M]
+        n = len(order)
+        if ws.traffic_weight is not None:
+            weight[:n] = np.asarray(ws.traffic_weight, dtype=float)[order]
+        if ws.traffic_hinge is not None:
+            hinge[:n] = np.asarray(ws.traffic_hinge, dtype=float)[order]
+    return weight, hinge

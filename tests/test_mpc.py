@@ -130,3 +130,59 @@ def test_heading_wrap_at_pi():
         x = step(P, x, u)
     assert np.max(np.abs(steer)) < 0.2, f"max |steer| {np.max(np.abs(steer)):.2f}"
     assert abs(x[1]) < 0.3 and x[3] == pytest.approx(ctrl.w.target_speed, abs=0.5)
+
+
+def test_stops_before_stop_line():
+    """A required stop (WorldState.stop_s, used by the city benchmark) 30 m ahead at 8 m/s: the car comes to rest
+    about stop_standoff before the line and never crosses it."""
+    route = straight_route()
+    ctrl = MPCController()
+    x = np.array([0.0, 0.0, 0.0, 8.0, 0.0])
+    stop_s = 30.0
+    xs = []
+    for k in range(100):
+        ws = world(x, route)
+        ws.stop_s = stop_s
+        if k == 0:
+            ctrl.reset(None, ws)
+        x = step(P, x, ctrl.act(None, ws))
+        xs.append(x[0])
+    assert max(xs) < stop_s, f"crossed the stop line: {max(xs):.2f} m"
+    assert x[3] < 0.3 and x[0] > stop_s - ctrl.w.stop_standoff - 1.5, f"rest at {x[0]:.2f} m, speed {x[3]:.2f}"
+
+
+def _city_pedestrian_run(ped, steps=220):
+    """City setting (drive_compare.city): single 3.7 m lane, pedestrians with the hinge cost."""
+    from drive_compare.city import CITY_WEIGHTS, PEDESTRIAN_COST
+    from drive_compare.controllers.predictive import CostWeights
+    s = np.arange(0.0, 200.0, 0.65)
+    route = Route(points=np.column_stack([s, np.zeros_like(s), np.zeros_like(s)]), s=s, lane_width=3.7,
+                  turn="straight", lat_min=-1.85, lat_max=1.85)
+    ctrl = MPCController(CostWeights(target_speed=4.0, **CITY_WEIGHTS), actor_costs=True)
+    x, p, clear = np.array([0.0, 0.0, 0.0, 4.0, 0.0]), list(ped), []
+    for k in range(steps):
+        ws = world(x, route, [tuple(p)])
+        ws.traffic_length[:] = 0.7
+        ws.traffic_width[:] = 0.7
+        ws.traffic_weight = np.array([PEDESTRIAN_COST["weight"]])
+        ws.traffic_hinge = np.array([1.0])
+        ws.traffic_margin_long = np.array([PEDESTRIAN_COST["margin_long"]])
+        ws.traffic_margin_lat = np.array([PEDESTRIAN_COST["margin_lat"]])
+        if k == 0:
+            ctrl.reset(None, ws)
+        clear.append(clearance(ws))
+        x = step(P, x, ctrl.act(None, ws))
+        p[0] += p[3] * np.cos(p[2]) * P.dt
+        p[1] += p[3] * np.sin(p[2]) * P.dt
+    return x, min(clear)
+
+
+def test_passes_pedestrian_standing_at_lane_edge():
+    """With the Gaussian car cost the MPC stopped short of a standing pedestrian forever; the hinge lets it pass."""
+    x, clear = _city_pedestrian_run((25.0, 1.7, 0.0, 0.0))
+    assert x[0] > 35.0 and clear > 0.3, f"x {x[0]:.1f} m, clearance {clear:.2f} m"
+
+
+def test_yields_to_pedestrian_crossing():
+    x, clear = _city_pedestrian_run((25.0, -8.1, np.pi / 2, 1.3))  # in the car's path when it arrives
+    assert clear > 0.2, f"clearance {clear:.2f} m"

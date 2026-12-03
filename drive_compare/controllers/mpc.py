@@ -13,7 +13,8 @@ import numpy as np
 from ..state import wrap_angle
 from ..vehicle_model import NU, NX, load_params, step
 from .base import Controller
-from .predictive import CostWeights, build_reference, padded_traffic_prediction, reference_curvature, road_band
+from .predictive import (CostWeights, build_reference, padded_actor_costs, padded_traffic_prediction,
+                         reference_curvature, road_band)
 
 
 def _limit_solver_threads():
@@ -36,7 +37,7 @@ class MPCController(Controller):
 
     def __init__(self, weights: CostWeights | None = None, max_iter: int = 60, max_time: float = 0.5,
                  time_limit: str = "wall", smooth: float = 0.02, warm_start_duals: bool = False,
-                 ipopt_options: dict | None = None):
+                 ipopt_options: dict | None = None, actor_costs: bool = False):
         """
         max_iter: IPOPT iteration cap per decision; with the default max_time it is the binding limit, so results
             are reproducible (same seed -> same episode).
@@ -47,6 +48,8 @@ class MPCController(Controller):
             penalty; 0 = exact non-smooth model. With 0.02, IPOPT converged on 99.6-99.9% of steps instead of
             92.6-94.9%, and the 95th-percentile decision time fell from ~43 ms to ~11 ms (20 dev seeds).
         warm_start_duals: also warm-start IPOPT's constraint multipliers (tested: no benefit; off).
+        actor_costs: give each traffic entry its own proximity weight and shape (WorldState.traffic_weight /
+            traffic_hinge; used by the city benchmark for pedestrians). Off = the problem used on the procedural maps.
         """
         self.p = load_params()
         self.w = weights or CostWeights()
@@ -56,6 +59,7 @@ class MPCController(Controller):
         self.smooth = smooth
         self.warm_start_duals = warm_start_duals
         self.ipopt_options = ipopt_options or {}
+        self.actor_costs = actor_costs
         self._lam_g = None
         _limit_solver_threads()
         self._build()
@@ -78,6 +82,8 @@ class MPCController(Controller):
         tr_x = opti.parameter(M, H)
         tr_y = opti.parameter(M, H)
         tr_c = opti.parameter(M)
+        tr_w = opti.parameter(M) if self.actor_costs else None  # per-actor proximity weight
+        tr_h = opti.parameter(M) if self.actor_costs else None  # per-actor shape: 1 hinge, 0 Gaussian
         tr_s = opti.parameter(M)
         tr_a = opti.parameter(M)
         tr_b = opti.parameter(M)
@@ -113,7 +119,12 @@ class MPCController(Controller):
             lon = (tr_c * rx + tr_s * ry) / tr_a
             lat = (-tr_s * rx + tr_c * ry) / tr_b
             q = lon**2 + lat**2  # < 1 inside the safety ellipse
-            if w.proximity == "hinge":
+            if self.actor_costs:
+                # hinge actors use a squarer region (power 4): an ellipse inscribed in the car + actor rectangle cuts
+                # deep inside its corners, so an actor off the car's front corner could be 0.4 m away at zero cost
+                q4 = lon**4 + lat**4
+                cost += ca.sum1(tr_w * (tr_h * _relu(1 - q4, self.smooth)**2 + (1 - tr_h) * ca.exp(-0.5 * q)))
+            elif w.proximity == "hinge":
                 cost += w.w_proximity * ca.sum1(_relu(1 - q, self.smooth)**2)
             else:
                 cost += w.w_proximity * ca.sum1(ca.exp(-0.5 * q))
@@ -137,6 +148,8 @@ class MPCController(Controller):
         self.opti, self.X, self.U = opti, X, U
         self.par = dict(x0=x0, u_prev=u_prev, ref_xy=ref_xy, ref_yaw=ref_yaw, v_des=v_des, tr_x=tr_x, tr_y=tr_y,
                         tr_c=tr_c, tr_s=tr_s, tr_a=tr_a, tr_b=tr_b, lat_lo=lat_lo, lat_hi=lat_hi, kappa=kappa)
+        if self.actor_costs:
+            self.par.update(tr_w=tr_w, tr_h=tr_h)
 
     # ------------------------------------------------------------------ control loop
     def reset(self, env, ws):
@@ -164,6 +177,10 @@ class MPCController(Controller):
         lo, hi = road_band(ws, w)
         for name, val in (("tr_c", tc), ("tr_s", ts), ("tr_a", ta), ("tr_b", tb), ("lat_lo", lo), ("lat_hi", hi)):
             opti.set_value(par[name], val)
+        if self.actor_costs:
+            weight, hinge = padded_actor_costs(ws, w)
+            opti.set_value(par["tr_w"], weight)
+            opti.set_value(par["tr_h"], hinge)
         # warm start: previous solution shifted by one step (or a rollout of the guess at the start)
         if self.X_guess is None:
             xs = [x0]
