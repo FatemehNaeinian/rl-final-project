@@ -14,8 +14,7 @@ time.
 |---|---|---|---|
 | [`fatemeh`](../../tree/fatemeh) | **MPC** (CasADi + IPOPT), plus the scenario setup, identified vehicle model, traffic prediction, evaluation pipeline, and reference baselines it is evaluated against | Fatemeh Naeinian | Working; evaluated on development seeds, held-out test evaluation pending |
 | *to be added* | **PPO** | | |
-| *to be added* | **MPPI** | | |
-
+| [`grishma-mppi`](https://github.com/FatemehNaeinian/rl-final-project/tree/grishma-mppi) | **MPPI** with a kinematic bicycle model, route tracking, and collision avoidance in moving traffic | Grishma Balgi | Validation complete. At 6.5 m/s, the controller reached the goal collision-free in 28 of 30 moving-traffic validation episodes. Held-out evaluation in progress. |
 Each branch has its own `README.md` with setup instructions, commands, and results.
 
 ## Getting a branch
