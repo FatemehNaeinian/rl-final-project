@@ -1,0 +1,21 @@
+run:
+  id: ppo_smoke_cpu
+  output_root: outputs
+  seed: 17
+  device: cpu
+environment:
+  split: train
+  n_envs: 2
+reward:
+  beta_c: 0.0
+ppo:
+  n_steps: 64
+  batch_size: 128
+  n_epochs: 2
+training:
+  total_timesteps: 512
+  checkpoint_interval: 512
+  early_validation_interval: 1000000
+  full_validation_interval: 1000000
+  early_validation_seeds: [800]
+  full_validation_seeds: [800]

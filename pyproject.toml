@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project9-ppo"
+version = "0.1.0"
+description = "Reproducible PPO experiments for the Project 9 MetaDrive benchmark"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["ppo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integration: requires a headless MetaDrive engine",
+  "slow: performs real PPO rollouts or updates",
+]

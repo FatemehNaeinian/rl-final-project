@@ -1,0 +1,14 @@
+# Four independent SB3 jobs. Run only from a shell where CUDA-enabled PyTorch is verified.
+jobs:
+  - run_id: ppo_native_seed101_gpu0
+    config: configs/ppo_baseline_gpu_seed101.yaml
+    cuda_visible_device: 0
+  - run_id: ppo_safety_beta1_seed101_gpu1
+    config: configs/ppo_safety_beta1_gpu_seed101.yaml
+    cuda_visible_device: 1
+  - run_id: ppo_native_seed202_gpu2
+    config: configs/ppo_baseline_gpu_seed202.yaml
+    cuda_visible_device: 2
+  - run_id: ppo_safety_beta1_seed202_gpu3
+    config: configs/ppo_safety_beta1_gpu_seed202.yaml
+    cuda_visible_device: 3

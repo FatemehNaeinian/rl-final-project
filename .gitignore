@@ -1,0 +1,21 @@
+# Python and Conda
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Generated PPO artifacts
+outputs/
+runs/
+checkpoints/
+tb/
+*.zip
+*.tfevents.*
+*.mp4
+*.npz
+
+# Local dependency and editor artifacts
+environment.cpu.lock.yml
+environment.cuda.lock.yml
+.vscode/

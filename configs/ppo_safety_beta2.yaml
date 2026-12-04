@@ -1,0 +1,15 @@
+run:
+  id: ppo_safety_beta2_seed101
+  output_root: outputs
+  seed: 101
+  device: cpu
+environment:
+  split: train
+  n_envs: 4
+reward:
+  beta_c: 2.0
+training:
+  total_timesteps: 1000000
+  checkpoint_interval: 50000
+  early_validation_interval: 50000
+  full_validation_interval: 250000

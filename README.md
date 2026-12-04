@@ -13,7 +13,7 @@ We compare **Proximal Policy Optimization (PPO)**, **nonlinear Model Predictive 
 |---|---|---|
 | [`fatemeh`](../../tree/fatemeh) | **MPC** — Fatemeh Naeinian | Implemented; development, validation, and 100-seed-per-density held-out MPC/IDM evaluations are committed. A separate city-benchmark adapter exists but is **not** the primary three-block experiment. |
 | [`grishma-mppi`](../../tree/grishma-mppi) | **MPPI** — Grishma Balgi | Implemented; paired validation and frozen 6.5 m/s target speed are committed. Full three-block held-out results are **not yet present in this branch**. |
-| PPO branch **TBD** | **PPO** — team implementation | Training/integration planned; MetaDrive's released pretrained PPO expert can be evaluated separately as a fixed reference. |
+| PPO branch `stavan-ppo` (pending push) | **PPO** — team implementation | Reproducible SB3 implementation, CPU smoke/update/checkpoint/resume tests, and a bounded CPU pilot are complete on this branch. Full training, fresh final evaluation, and GPU execution remain pending; MetaDrive's released pretrained PPO expert is a fixed reference only. |
 | `main` | Shared project overview and experimental protocol | This README. Controllers remain on method branches until integration. |
 
 See the method branches' `README.md` / `REPORT_NOTES.md` / `METHOD.md` for implementation-specific details. Do not treat the older single-intersection results or MPPI's legacy `shared_benchmark.json` (`SCXO`, 2,000 steps) as the primary three-block benchmark.

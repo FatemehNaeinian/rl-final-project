@@ -1,0 +1,3 @@
+run: {id: ppo_native_seed101_gpu0, output_root: outputs, seed: 101, device: cuda}
+environment: {split: train, n_envs: 4}
+reward: {beta_c: 0.0}
