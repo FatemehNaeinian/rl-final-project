@@ -4,6 +4,8 @@ Grishma Balgi’s controller uses a simple kinematic bicycle predictor, an 8 m/s
 
 ## Frozen controller and shared map
 
+**Presentation videos** · Validation seed 800, traffic density 0.10, 42.7 seconds to a collision-free goal. [Bird’s-eye view](videos/mppi_s800_d0.10_bird.mp4) · [Ego view](videos/mppi_s800_d0.10_ego.mp4). Both views replay the same saved controls at 10 frames per simulated second. The [replay script](render_validation_video.py) checks the reset fingerprint, ego trajectory, collision and road-departure flags, and terminal outcome against the episode record. To render an episode, install `imageio-ffmpeg` alongside the project requirements and run `python render_validation_video.py 800 0.10 videos`.
+
 | Component | Implementation used for validation |
 | --- | --- |
 | Frozen settings | [8 m/s, 20 steps, 128 samples](full_validation/frozen.json) |
