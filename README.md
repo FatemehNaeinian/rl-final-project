@@ -41,11 +41,13 @@ Everything runs headless; never set `use_render=True` on a server with no displa
 | `tests/` | Shared-interface tests and MPC behaviour tests |
 | `scripts/run_parallel.py` | Runs controllers × densities × collision rules in parallel and merges the results |
 | `scripts/make_videos.py` | Representative episode videos (GIF) in `videos/` |
+| `scripts/make_eval_videos.py` | One MP4 per evaluation episode: 3D chase camera behind the ego + top-down bird's-eye view, side by side, checked against the published result |
+| `videos/validation/` | **Every validation episode (seeds 800–899 × 4 densities, 400 videos):** `d<density>/mpc_s<seed>.mp4`; `index.csv` lists outcome, length and the match with the frozen configuration's validation run (`results/sweeps/val/end/mpc_v8.0_h20/mpc.csv`; all 400 match) |
 | `scripts/list_maps.py` | Lists a split's maps (blocks, route length) and draws them as a grid (`figures/test_maps.png`) |
 | `MPC_CONFIGURATION.md` | **The MPC's full specification for the report:** dynamics, parameters and their source, cost weights, solver, tuned vs default parameters, sweeps, validation |
 | `results/sweeps/` | Dec 4 target-speed / horizon sweep (development seeds) and the frozen configuration's validation run |
 | `results/test/{end,continue}/` | Final evaluation, test seeds 2000–2099: `{mpc,idm}.csv` + per-step decision times (`.times.npz`) |
-| `results/val/{end,continue}/` | Validation seeds 800–899 (configuration check, no retuning) |
+| `results/val/{end,continue}/` | Validation seeds 800–899, Dec 2 run (before the active-vehicles-only change; the frozen configuration's run is in `results/sweeps/val/`) |
 | `results/dev/report_protocol/` | MPC development runs on seeds 200–299 (see its README) |
 | `results/maps_evaluated.csv` | The 300 evaluated maps: test, validation and development seeds with their blocks and route length |
 | `results/city_practice/` | City benchmark practice runs, MPC and the team's MPPI (`summary.csv` + one result JSON per run) |
@@ -288,6 +290,7 @@ python scripts/diagnose_mpc.py --density high --n 20
 python scripts/make_figures.py
 python scripts/plot_results.py
 python scripts/make_videos.py
+python scripts/make_eval_videos.py   # all validation episodes -> videos/validation/ (about 10 min, 12 workers, GPU)
 ```
 
 ## Code we build on (cite in the report)
