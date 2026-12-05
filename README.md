@@ -33,7 +33,7 @@ Everything runs headless; never set `use_render=True` on a server with no displa
 | `drive_compare/controllers/predictive.py` | MPC cost weights (`CostWeights`, the tuned defaults) and helpers: reference, road band, padded traffic prediction |
 | `drive_compare/controllers/baselines.py` | Baselines: `idm` (main baseline), `expert`, `tracker` |
 | `scripts/sysid.py` | Re-fits `vehicle_params.json` from simulator data |
-| `scripts/validate_model.py` | Open-loop multi-step model error |
+| `scripts/validate_model.py` | Open-loop model error against MetaDrive at 0.5 / 1 / 2 / 4 s, with a no-steering-delay ablation (`results/model_validation.csv`) |
 | `scripts/diagnose_mpc.py` | MPC solver status, iterations, decision time, closed-loop prediction error |
 | `scripts/reproduce_expert.py` | Reproduces the documented performance of MetaDrive's pretrained expert |
 | `scripts/make_figures.py` | Top-down example figures in `figures/` |
@@ -42,6 +42,8 @@ Everything runs headless; never set `use_render=True` on a server with no displa
 | `scripts/run_parallel.py` | Runs controllers × densities × collision rules in parallel and merges the results |
 | `scripts/make_videos.py` | Representative episode videos (GIF) in `videos/` |
 | `scripts/list_maps.py` | Lists a split's maps (blocks, route length) and draws them as a grid (`figures/test_maps.png`) |
+| `MPC_CONFIGURATION.md` | **The MPC's full specification for the report:** dynamics, parameters and their source, cost weights, solver, tuned vs default parameters, sweeps, validation |
+| `results/sweeps/` | Dec 4 target-speed / horizon sweep (development seeds) and the frozen configuration's validation run |
 | `results/test/{end,continue}/` | Final evaluation, test seeds 2000–2099: `{mpc,idm}.csv` + per-step decision times (`.times.npz`) |
 | `results/val/{end,continue}/` | Validation seeds 800–899 (configuration check, no retuning) |
 | `results/dev/report_protocol/` | MPC development runs on seeds 200–299 (see its README) |

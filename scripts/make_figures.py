@@ -46,9 +46,9 @@ def to_pixels(xy, cam, scaling=SCALING, screen=SCREEN):
     return np.column_stack([screen / 2 + (xy[:, 0] - cam[0]) * scaling, screen / 2 - (xy[:, 1] - cam[1]) * scaling])
 
 
-def run(controller, density, seed, route_lane=None, max_steps=1000):
+def run(controller, density, seed, route_lane=None, max_steps=1000, split="dev"):
     """Run one episode, rendering every step with the camera on the ego."""
-    env = StructuredObsWrapper(make_env(density, "dev"), route_lane=route_lane or controller.route_lane)
+    env = StructuredObsWrapper(make_env(density, split), route_lane=route_lane or controller.route_lane)
     frames, ego, speeds, first_collision = [], [], [], None
     try:
         obs, info = env.reset(seed=seed)

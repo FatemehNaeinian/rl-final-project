@@ -29,19 +29,23 @@ def main():
     ap.add_argument("--chunks", type=int, default=1, help="split each density's seeds over this many processes")
     ap.add_argument("--jobs", type=int, default=8, help="processes running at once")
     ap.add_argument("--out", default="results")
+    ap.add_argument("--set", nargs="+", default=[], metavar="KEY=VALUE", help="MPC CostWeights overrides (see evaluate)")
+    ap.add_argument("--tag", help="name of this configuration: results go to <split>/<rule>/<tag>/, method = <tag>")
     args = ap.parse_args()
 
     seeds = split_seeds(args.split)
     parts = np.array_split(seeds, args.chunks)
     root = pathlib.Path(args.out) / args.split
+    sub = pathlib.Path(args.tag) if args.tag else pathlib.Path()
+    extra = (["--set", *args.set] if args.set else []) + (["--label", args.tag] if args.tag else [])
     tasks = []
     for ctrl, rule, dens, (c, part) in itertools.product(args.controllers, args.rules, args.densities, enumerate(parts)):
-        out = root / rule / "parts" / f"{ctrl}_{dens}_{c}.csv"
-        log = root / rule / "logs" / f"{ctrl}_{dens}_{c}.log"
+        out = root / rule / sub / "parts" / f"{ctrl}_{dens}_{c}.csv"
+        log = root / rule / sub / "logs" / f"{ctrl}_{dens}_{c}.log"
         out.parent.mkdir(parents=True, exist_ok=True)
         log.parent.mkdir(parents=True, exist_ok=True)
         cmd = [sys.executable, "-m", "drive_compare.evaluate", "--controller", ctrl, "--split", args.split,
-               "--collisions", rule, "--densities", dens, "--out", str(out), "--seeds", *map(str, part)]
+               "--collisions", rule, "--densities", dens, "--out", str(out), "--seeds", *map(str, part), *extra]
         tasks.append((cmd, log))
 
     running, failed = [], []
@@ -61,13 +65,13 @@ def main():
         sys.exit(f"{len(failed)} evaluation processes failed, e.g. {' '.join(failed[0])}")
 
     for ctrl, rule in itertools.product(args.controllers, args.rules):
-        csvs = sorted((root / rule / "parts").glob(f"{ctrl}_*.csv"))
+        csvs = sorted((root / rule / sub / "parts").glob(f"{ctrl}_*.csv"))
         df = pd.concat([pd.read_csv(p) for p in csvs], ignore_index=True)
         times = {}
         for p in csvs:
             with np.load(times_path(p)) as z:
                 times.update({k: z[k] for k in z.files})
-        out = root / rule / f"{ctrl}.csv"
+        out = root / rule / sub / f"{ctrl}.csv"
         df.sort_values(["density", "seed"]).to_csv(out, index=False)
         np.savez_compressed(times_path(out), **times)
         for p in csvs:
@@ -78,7 +82,7 @@ def main():
         pd.set_option("display.max_columns", 40)
         print(summarize(df, times).to_string(index=False))
     for rule in args.rules:
-        (root / rule / "parts").rmdir()
+        (root / rule / sub / "parts").rmdir()
 
 
 if __name__ == "__main__":

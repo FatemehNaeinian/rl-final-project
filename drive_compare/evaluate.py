@@ -120,12 +120,14 @@ def run_episode(env, controller, seed: int, save_traj: bool = False):
 
 
 def evaluate(controller_name: str, densities, split: str, n: int, controller_kwargs=None, save_traj_dir=None,
-             seeds=None, collisions: str = "end"):
-    """seeds: explicit seed list (must lie in the split); default the split's first n.
+             seeds=None, collisions: str = "end", label: str | None = None):
+    """seeds: explicit seed list (must lie in the split); default the split's first n. label: the `method` name in
+    the results (default the controller name), e.g. to tell configurations of one controller apart.
 
     Returns (per-episode DataFrame, {"method|collisions|density|seed": per-step decision times in ms}).
     """
     rows, times = [], {}
+    label = label or controller_name
     for density in densities:
         controller = make_controller(controller_name, **(controller_kwargs or {}))
         for seed in (seeds if seeds is not None else split_seeds(split, n)):
@@ -134,9 +136,9 @@ def evaluate(controller_name: str, densities, split: str, n: int, controller_kwa
             env = StructuredObsWrapper(make_env(density, split, collisions), route_lane=controller.route_lane)
             try:
                 row, traj, dts = run_episode(env, controller, seed, save_traj=save_traj_dir is not None)
-                row.update(method=controller_name, density=density, split=split, collisions=collisions)
+                row.update(method=label, density=density, split=split, collisions=collisions)
                 rows.append(row)
-                times[f"{controller_name}|{collisions}|{density}|{seed}"] = dts.astype(np.float32)
+                times[f"{label}|{collisions}|{density}|{seed}"] = dts.astype(np.float32)
                 if traj is not None:
                     out = pathlib.Path(save_traj_dir) / f"{controller_name}_{collisions}_d{density}_s{seed}.npz"
                     out.parent.mkdir(parents=True, exist_ok=True)
@@ -202,6 +204,8 @@ def summarize(df: pd.DataFrame, times: dict | None = None) -> pd.DataFrame:
             rec["nearby_vehicles_mean"] = round(float(g["nearby_vehicles_mean"].mean()), 2)
         rec["route_completion"] = round(float(g["route_completion"].mean()), 3)
         rec["travel_time_s"] = round(float(g["travel_time"].mean()), 2)
+        if "path_length" in g:  # actual average driving speed: distance driven / time driven
+            rec["avg_speed_mps"] = round(float((g["path_length"] / (g["steps"] * DT)).mean()), 2)
         rec["min_clearance_median_m"] = round(float(g["min_clearance"].replace(np.inf, np.nan).median()), 2)
         # decision time, pooled over all decisions when the per-step times are available
         pooled = [times[f"{method}|{rule}|{density}|{s}"] for s in g["seed"]
@@ -257,6 +261,9 @@ def main():
     ap.add_argument("--seeds", type=int, nargs="+", help="explicit seeds instead of the first --n of the split")
     ap.add_argument("--out", help="CSV path (default results/<split>/<collisions>/<controller>.csv)")
     ap.add_argument("--save-traj", metavar="DIR", help="also save per-episode trajectories (.npz) here")
+    ap.add_argument("--set", nargs="+", metavar="KEY=VALUE", default=[],
+                    help="MPC CostWeights overrides for a sensitivity run, e.g. target_speed=6.5 horizon=15")
+    ap.add_argument("--label", help="method name in the results (default: the controller name)")
     ap.add_argument("--summarize", nargs="+", metavar="CSV", help="only summarize existing result CSVs")
     args = ap.parse_args()
 
@@ -269,8 +276,17 @@ def main():
         if not args.controller:
             ap.error("--controller is required unless --summarize is given")
         densities = [d if d in DENSITIES else float(d) for d in args.densities]
-        df, times = evaluate(args.controller, densities, args.split, args.n, {}, args.save_traj, args.seeds,
-                             args.collisions)
+        kwargs = {}
+        if args.set:
+            if args.controller != "mpc":
+                ap.error("--set only applies to --controller mpc")
+            from .controllers.predictive import CostWeights
+            fields = CostWeights.__dataclass_fields__
+            overrides = {k: fields[k].type == "int" and int(v) or float(v) if fields[k].type in ("int", "float") else v
+                         for k, v in (kv.split("=", 1) for kv in args.set)}
+            kwargs = dict(weights=CostWeights(**overrides))
+        df, times = evaluate(args.controller, densities, args.split, args.n, kwargs, args.save_traj, args.seeds,
+                             args.collisions, args.label)
         out = pathlib.Path(args.out or f"results/{args.split}/{args.collisions}/{args.controller}.csv")
         out.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(out, index=False)

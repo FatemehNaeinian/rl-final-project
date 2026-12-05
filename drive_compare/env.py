@@ -64,16 +64,26 @@ def env_config(density: float | str = "medium", split: str = "test", collisions:
     if collisions not in COLLISION_RULES:
         raise ValueError(f"collisions must be one of {COLLISION_RULES}, got {collisions!r}")
     start, end = SPLITS[split]
+    # every setting the team protocol fixes is written out (values = MetaDrive 0.4.3's defaults where one exists)
     cfg = quiet_metadrive_config(
-        map=3,  # MetaDriveEnv default: 3 procedurally generated blocks
+        map=3,  # 3 procedurally generated blocks
+        map_config=dict(lane_num=3, lane_width=3.5),
         accident_prob=0.0,  # no artificially generated accident obstacles
         traffic_density=density,
+        traffic_mode="trigger",
         random_traffic=False,
         start_seed=start,
         num_scenarios=end - start,
         horizon=HORIZON,
+        vehicle_config=dict(vehicle_model="default"),  # its engine/brake forces are drawn per scenario seed
+        # termination: MetaDrive's own rules
+        out_of_road_done=True,
+        on_continuous_line_done=True,
+        out_of_route_done=False,
+        crash_vehicle_done=True,
+        crash_object_done=True,
     )
-    if collisions == "continue":  # secondary analysis; "end" keeps MetaDrive's defaults
+    if collisions == "continue":  # secondary analysis: collisions recorded, not terminal
         cfg.update(crash_vehicle_done=False, crash_object_done=False)
     cfg.update(overrides)
     return cfg

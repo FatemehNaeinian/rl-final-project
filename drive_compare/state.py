@@ -162,8 +162,14 @@ def build_route(env, lane: str = "start") -> Route:
 
 
 def _other_vehicles(env):
+    """Currently active traffic vehicles (team protocol). In Trigger mode MetaDrive also places the vehicles of road
+    blocks the ego has not reached yet; they stay parked until triggered and are not observable here (~1% of the
+    vehicles within 50 m were such pending vehicles before this filter)."""
     from metadrive.component.vehicle.base_vehicle import BaseVehicle
     ego = env.agent
+    manager = getattr(env.engine, "traffic_manager", None)
+    if manager is not None and hasattr(manager, "traffic_vehicles"):
+        return [o for o in manager.traffic_vehicles if o is not ego]
     return [o for o in env.engine.get_objects().values() if isinstance(o, BaseVehicle) and o is not ego]
 
 

@@ -76,7 +76,7 @@ def test_team_protocol_config():
     cfg = env_config("high", "test")
     assert cfg["traffic_density"] == 0.20 and cfg["map"] == 3 and cfg["horizon"] == 1000
     assert (cfg["start_seed"], cfg["num_scenarios"]) == (2000, 100)
-    assert "crash_vehicle_done" not in cfg  # primary protocol: MetaDrive's default, a collision ends the episode
+    assert cfg["crash_vehicle_done"] is True and cfg["map_config"] == dict(lane_num=3, lane_width=3.5)  # explicit
     cont = env_config("high", "test", "continue")  # secondary analysis
     assert cont["crash_vehicle_done"] is False and cont["crash_object_done"] is False
     for other in ("train", "val", "bench", "dev"):

@@ -6,6 +6,7 @@ only; primary protocol (a collision ends the episode).
   videos/idm_vs_mpc.gif       IDM (left) and MPC (right) on the same seed and traffic at density 0.20 (dev seed 251)
 
 Usage:  python scripts/make_videos.py [--out videos] [--size 420]
+        python scripts/make_videos.py --episode mpc:val:800:medium idm:val:800:medium   # any controller, same seed
 """
 import argparse
 import multiprocessing
@@ -92,16 +93,31 @@ def video_idm_vs_mpc(out, size):
 
 VIDEOS = [video_mpc_dense, video_mpc_no_traffic, video_idm_vs_mpc]
 
+DENSITY_LABEL = {"zero": "0", "low": "0.05", "medium": "0.10", "high": "0.20"}
+
+
+def video_episode(out, size, spec):
+    """spec = controller:split:seed:density, e.g. mpc:val:800:medium (MetaDrive's termination rules)."""
+    ctrl, split, seed, density = spec.split(":")
+    ep = run(make_controller(ctrl), density, int(seed), split=split)
+    label = f"{ctrl.upper()}, {split} seed {seed}, density {DENSITY_LABEL.get(density, density)}"
+    save_gif(annotate(ep, label, size), out / f"{ctrl}_{split}_{seed}_{density}.gif")
+
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos")
     ap.add_argument("--size", type=int, default=420)
+    ap.add_argument("--episode", nargs="+", metavar="CTRL:SPLIT:SEED:DENSITY",
+                    help="render these episodes instead of the default set, e.g. mpc:val:800:medium")
     args = ap.parse_args()
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     ctx = multiprocessing.get_context("spawn")  # MetaDrive allows one engine per process
-    procs = [ctx.Process(target=f, args=(out, args.size)) for f in VIDEOS]
+    if args.episode:
+        procs = [ctx.Process(target=video_episode, args=(out, args.size, spec)) for spec in args.episode]
+    else:
+        procs = [ctx.Process(target=f, args=(out, args.size)) for f in VIDEOS]
     for p in procs:
         p.start()
     for p in procs:

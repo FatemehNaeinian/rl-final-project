@@ -1,0 +1,9 @@
+model,horizon,samples,position_m_median,position_m_p90,heading_deg_median,heading_deg_p90,speed_mps_median,speed_mps_p90
+identified,0.5 s,4380,0.096,0.241,1.06,3.24,0.083,0.191
+identified,1 s,4380,0.188,0.437,1.56,4.47,0.121,0.28
+identified,2 s,4380,0.464,0.959,2.25,5.97,0.178,0.396
+identified,4 s,4380,1.338,2.56,3.25,8.15,0.249,0.586
+no delay,0.5 s,4380,0.12,0.291,2.17,5.6,0.083,0.191
+no delay,1 s,4380,0.252,0.588,2.48,6.4,0.121,0.28
+no delay,2 s,4380,0.59,1.308,2.95,7.43,0.178,0.396
+no delay,4 s,4380,1.527,3.112,3.79,9.6,0.249,0.586
