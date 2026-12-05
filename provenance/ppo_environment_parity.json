@@ -1,0 +1,127 @@
+{
+  "ppo_revision": "b28a451ce3435235928e26e1afa1fc312d8ce91b",
+  "mpc_reference": "8367d53cfb1b1fa082aaaf79b6f885344e56502b",
+  "scope": "Fresh resets of native MetaDrive with published PPO project_env_config and contract checks. PPO train split contains seed 200. No policy actions.",
+  "comparisons": [
+    {
+      "seed": 200,
+      "density": 0,
+      "ppo_signature": {
+        "sampled_lane_geometry_sha256": "cbb0d1a34222b7be9d7faf68a9255ee14c447e22fd8fcd415e0f6e64523b61c0",
+        "initial_traffic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "initial_spawned_vehicles": 0,
+        "ego_state": [
+          5.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "route_checkpoints": [
+          ">",
+          ">>",
+          ">>>",
+          "1C0_0_",
+          "1C0_1_",
+          "2T2_0_",
+          "2T2_1_",
+          "3r0_0_",
+          "3r0_1_",
+          "3r0_2_"
+        ]
+      },
+      "observation_length": 275,
+      "matches_mppi": true,
+      "matches_mpc": true
+    },
+    {
+      "seed": 200,
+      "density": 0.05,
+      "ppo_signature": {
+        "sampled_lane_geometry_sha256": "cbb0d1a34222b7be9d7faf68a9255ee14c447e22fd8fcd415e0f6e64523b61c0",
+        "initial_traffic_sha256": "f5b52c1fb16bb0c210db3590309fa4fa202ab90ceebafab5ee9958e16364329e",
+        "initial_spawned_vehicles": 4,
+        "ego_state": [
+          5.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "route_checkpoints": [
+          ">",
+          ">>",
+          ">>>",
+          "1C0_0_",
+          "1C0_1_",
+          "2T2_0_",
+          "2T2_1_",
+          "3r0_0_",
+          "3r0_1_",
+          "3r0_2_"
+        ]
+      },
+      "observation_length": 275,
+      "matches_mppi": true,
+      "matches_mpc": true
+    },
+    {
+      "seed": 200,
+      "density": 0.1,
+      "ppo_signature": {
+        "sampled_lane_geometry_sha256": "cbb0d1a34222b7be9d7faf68a9255ee14c447e22fd8fcd415e0f6e64523b61c0",
+        "initial_traffic_sha256": "782c97a425de9b4ff978ebd400b6064a90ecaca2ed8eb39339ebe886c62a39ce",
+        "initial_spawned_vehicles": 10,
+        "ego_state": [
+          5.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "route_checkpoints": [
+          ">",
+          ">>",
+          ">>>",
+          "1C0_0_",
+          "1C0_1_",
+          "2T2_0_",
+          "2T2_1_",
+          "3r0_0_",
+          "3r0_1_",
+          "3r0_2_"
+        ]
+      },
+      "observation_length": 275,
+      "matches_mppi": true,
+      "matches_mpc": true
+    },
+    {
+      "seed": 200,
+      "density": 0.2,
+      "ppo_signature": {
+        "sampled_lane_geometry_sha256": "cbb0d1a34222b7be9d7faf68a9255ee14c447e22fd8fcd415e0f6e64523b61c0",
+        "initial_traffic_sha256": "83b2e5659d26c2f89fe397bbcf28775b1d581222724f63208f5a8cd0cb51ce1d",
+        "initial_spawned_vehicles": 21,
+        "ego_state": [
+          5.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "route_checkpoints": [
+          ">",
+          ">>",
+          ">>>",
+          "1C0_0_",
+          "1C0_1_",
+          "2T2_0_",
+          "2T2_1_",
+          "3r0_0_",
+          "3r0_1_",
+          "3r0_2_"
+        ]
+      },
+      "observation_length": 275,
+      "matches_mppi": true,
+      "matches_mpc": true
+    }
+  ]
+}

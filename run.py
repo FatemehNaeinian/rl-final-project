@@ -15,15 +15,16 @@ from metadrive.envs.metadrive_env import MetaDriveEnv
 from controller import MPPIConfig, MPPIController, rectangle_gap, wrap
 
 
-def nearby_vehicles(env, radius=60, history=None):
+def nearby_vehicles(env, radius=50, history=None, *, active_only=True):
     """Current privileged vehicle states only; no future trajectory access.
 
-    The 60 m radius is not a simulated LiDAR/occlusion model. Include every
+    The radius is not a simulated LiDAR/occlusion model. Include every
     vehicle in range rather than truncating to a fixed neighbor count.
     """
     ego = env.agent
     rows = []
-    for other in env.engine.traffic_manager.vehicles:
+    manager = env.engine.traffic_manager
+    for other in (manager.traffic_vehicles if active_only else manager.vehicles):
         if other is ego or np.linalg.norm(other.position - ego.position) > radius:
             continue
         row = [*other.position, *other.velocity, other.heading_theta, other.LENGTH, other.WIDTH]

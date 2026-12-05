@@ -1,0 +1,13 @@
+{
+  "fresh_signatures_match": true,
+  "fresh_trace_match": true,
+  "seed": 811,
+  "intervening_seed": 800,
+  "steps": 936,
+  "goal": true,
+  "earlier_steps": 1000,
+  "earlier_goal": false,
+  "earlier_completion": 0.9707072953487974,
+  "fresh_completion": 0.9895681301175892,
+  "earlier_signature_match": true
+}

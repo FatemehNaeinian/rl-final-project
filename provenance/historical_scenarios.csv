@@ -1,0 +1,53 @@
+batch,case,layout,seed,map_seed,route_seed,traffic_seed,density,speed
+seed_refinement/final32_v1,development_map_0,custom city,,1,0,0,scripted uneven,
+seed_refinement/final32_v1,development_map_1,custom city,,2,0,0,scripted uneven,
+seed_refinement/final32_v1,development_map_2,custom city,,7,0,0,scripted uneven,
+seed_refinement/final32_v1,development_map_3,custom city,,13,0,0,scripted uneven,
+seed_refinement/final32_v1,development_route_0,custom city,,0,1,0,scripted uneven,
+seed_refinement/final32_v1,development_route_1,custom city,,0,3,0,scripted uneven,
+seed_refinement/final32_v1,development_route_2,custom city,,0,6,0,scripted uneven,
+seed_refinement/final32_v1,development_route_3,custom city,,0,11,0,scripted uneven,
+seed_refinement/final32_v1,development_traffic_0,custom city,,0,0,0,scripted uneven,
+seed_refinement/final32_v1,development_traffic_1,custom city,,0,0,3,scripted uneven,
+seed_refinement/final32_v1,development_traffic_2,custom city,,0,0,21,scripted uneven,
+seed_refinement/final32_v1,development_traffic_3,custom city,,0,0,57,scripted uneven,
+seed_refinement/final32_v1,development_combined_0,custom city,,2,8,5,scripted uneven,
+seed_refinement/final32_v1,development_combined_1,custom city,,5,17,19,scripted uneven,
+seed_refinement/final32_v1,development_combined_2,custom city,,14,4,71,scripted uneven,
+seed_refinement/final32_v1,development_combined_3,custom city,,41,29,104,scripted uneven,
+seed_refinement/final32_v1,holdout_map_0,custom city,,4,0,0,scripted uneven,
+seed_refinement/final32_v1,holdout_map_1,custom city,,11,0,0,scripted uneven,
+seed_refinement/final32_v1,holdout_map_2,custom city,,23,0,0,scripted uneven,
+seed_refinement/final32_v1,holdout_map_3,custom city,,37,0,0,scripted uneven,
+seed_refinement/final32_v1,holdout_route_0,custom city,,0,2,0,scripted uneven,
+seed_refinement/final32_v1,holdout_route_1,custom city,,0,7,0,scripted uneven,
+seed_refinement/final32_v1,holdout_route_2,custom city,,0,14,0,scripted uneven,
+seed_refinement/final32_v1,holdout_route_3,custom city,,0,25,0,scripted uneven,
+seed_refinement/final32_v1,holdout_traffic_0,custom city,,0,0,8,scripted uneven,
+seed_refinement/final32_v1,holdout_traffic_1,custom city,,0,0,34,scripted uneven,
+seed_refinement/final32_v1,holdout_traffic_2,custom city,,0,0,89,scripted uneven,
+seed_refinement/final32_v1,holdout_traffic_3,custom city,,0,0,144,scripted uneven,
+seed_refinement/final32_v1,holdout_combined_0,custom city,,6,13,55,scripted uneven,
+seed_refinement/final32_v1,holdout_combined_1,custom city,,19,31,233,scripted uneven,
+seed_refinement/final32_v1,holdout_combined_2,custom city,,29,9,377,scripted uneven,
+seed_refinement/final32_v1,holdout_combined_3,custom city,,61,22,610,scripted uneven,
+seed_refinement/fresh8,map_0,custom city,,72,0,0,scripted uneven,
+seed_refinement/fresh8,map_1,custom city,,103,0,0,scripted uneven,
+seed_refinement/fresh8,route_0,custom city,,0,36,0,scripted uneven,
+seed_refinement/fresh8,route_1,custom city,,0,49,0,scripted uneven,
+seed_refinement/fresh8,traffic_0,custom city,,0,0,712,scripted uneven,
+seed_refinement/fresh8,traffic_1,custom city,,0,0,953,scripted uneven,
+seed_refinement/fresh8,combined_0,custom city,,83,57,812,scripted uneven,
+seed_refinement/fresh8,combined_1,custom city,,137,68,1021,scripted uneven,
+speed_generalization/native_v1,S_speed3,S,3,,,,0.4,3.0
+speed_generalization/native_v1,S_speed4.5,S,3,,,,0.4,4.5
+speed_generalization/native_v1,S_speed6,S,3,,,,0.4,6.0
+speed_generalization/native_v1,SC_speed3,SC,7,,,,0.2,3.0
+speed_generalization/native_v1,SC_speed4.5,SC,7,,,,0.2,4.5
+speed_generalization/native_v1,SC_speed6,SC,7,,,,0.2,6.0
+speed_generalization/native_v1,SX_speed3,SX,11,,,,0.2,3.0
+speed_generalization/native_v1,SX_speed4.5,SX,11,,,,0.2,4.5
+speed_generalization/native_v1,SX_speed6,SX,11,,,,0.2,6.0
+speed_generalization/native_v1,SO_speed3,SO,19,,,,0.4,3.0
+speed_generalization/native_v1,SO_speed4.5,SO,19,,,,0.4,4.5
+speed_generalization/native_v1,SO_speed6,SO,19,,,,0.4,6.0

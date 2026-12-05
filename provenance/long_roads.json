@@ -1,0 +1,83 @@
+{
+  "seeds": [
+    800,
+    822,
+    844,
+    866,
+    899
+  ],
+  "densities": [
+    0.0,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "policy": {
+    "speed": 8.0,
+    "model": "simple",
+    "horizon": 20,
+    "samples": 128,
+    "legacy": false
+  },
+  "fingerprint": "c9e2023e75ef8579257fa03cee72e7b787b7d96eec84f48fb3bc50062312417e",
+  "episode_limit": 1000,
+  "groups": [
+    {
+      "blocks": 3,
+      "cases": 20,
+      "goals": 20,
+      "vehicle_collisions": 0,
+      "crashes": 0,
+      "departures": 0,
+      "timeouts": 0,
+      "progressing_timeouts": 0,
+      "stalled_timeouts": 0,
+      "mean_route_m": 369.98235959222,
+      "mean_completion_pct": 98.67561985695603,
+      "goals_by_density": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "blocks": 5,
+      "cases": 20,
+      "goals": 11,
+      "vehicle_collisions": 0,
+      "crashes": 0,
+      "departures": 0,
+      "timeouts": 9,
+      "progressing_timeouts": 9,
+      "stalled_timeouts": 0,
+      "mean_route_m": 596.8879907661516,
+      "mean_completion_pct": 89.52773754691317,
+      "goals_by_density": [
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "blocks": 7,
+      "cases": 20,
+      "goals": 0,
+      "vehicle_collisions": 0,
+      "crashes": 0,
+      "departures": 1,
+      "timeouts": 19,
+      "progressing_timeouts": 19,
+      "stalled_timeouts": 0,
+      "mean_route_m": 854.6904814911229,
+      "mean_completion_pct": 69.3094427060324,
+      "goals_by_density": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

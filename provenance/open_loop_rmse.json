@@ -1,0 +1,50 @@
+[
+  {
+    "model": "simple",
+    "seconds": 1,
+    "windows": 338,
+    "position_m": 0.34804879052513366,
+    "yaw_rad": 0.027454134390257626,
+    "speed_m_s": 0.6623079259197137
+  },
+  {
+    "model": "identified",
+    "seconds": 1,
+    "windows": 338,
+    "position_m": 0.2859254252695732,
+    "yaw_rad": 0.01497122548556612,
+    "speed_m_s": 0.4961106598275327
+  },
+  {
+    "model": "simple",
+    "seconds": 2,
+    "windows": 338,
+    "position_m": 1.2245352154531397,
+    "yaw_rad": 0.05631214361765307,
+    "speed_m_s": 1.252909496303832
+  },
+  {
+    "model": "identified",
+    "seconds": 2,
+    "windows": 338,
+    "position_m": 0.9850588471631986,
+    "yaw_rad": 0.032823782571260285,
+    "speed_m_s": 0.9343223404995633
+  },
+  {
+    "model": "simple",
+    "seconds": 4,
+    "windows": 338,
+    "position_m": 4.651183722311681,
+    "yaw_rad": 0.16226802862292186,
+    "speed_m_s": 2.4008278949517567
+  },
+  {
+    "model": "identified",
+    "seconds": 4,
+    "windows": 338,
+    "position_m": 3.626338171283634,
+    "yaw_rad": 0.07263065133332867,
+    "speed_m_s": 1.746473461885657
+  }
+]

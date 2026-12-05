@@ -1,0 +1,85 @@
+{
+  "fingerprint": "c9e2023e75ef8579257fa03cee72e7b787b7d96eec84f48fb3bc50062312417e",
+  "utc": "2026-12-05T01:51:37.157209+00:00",
+  "selected": {
+    "speed": 8.0,
+    "model": "simple",
+    "horizon": 20,
+    "samples": 128,
+    "legacy": false
+  },
+  "validated": [
+    {
+      "speed": 8.0,
+      "model": "simple",
+      "horizon": 20,
+      "samples": 128,
+      "legacy": false
+    },
+    {
+      "speed": 8.0,
+      "model": "simple",
+      "horizon": 40,
+      "samples": 128,
+      "legacy": false
+    },
+    {
+      "speed": 6.5,
+      "model": "simple",
+      "horizon": 40,
+      "samples": 128,
+      "legacy": false
+    }
+  ],
+  "dev": [
+    {
+      "speed": 6.5,
+      "model": "simple",
+      "horizon": 40,
+      "samples": 128,
+      "legacy": false
+    },
+    {
+      "speed": 8.0,
+      "model": "simple",
+      "horizon": 40,
+      "samples": 128,
+      "legacy": false
+    },
+    {
+      "speed": 9.5,
+      "model": "simple",
+      "horizon": 40,
+      "samples": 128,
+      "legacy": false
+    },
+    {
+      "speed": 8.0,
+      "model": "identified",
+      "horizon": 40,
+      "samples": 128,
+      "legacy": false
+    },
+    {
+      "speed": 8.0,
+      "model": "simple",
+      "horizon": 20,
+      "samples": 128,
+      "legacy": false
+    },
+    {
+      "speed": 8.0,
+      "model": "simple",
+      "horizon": 60,
+      "samples": 128,
+      "legacy": false
+    },
+    {
+      "speed": 8.0,
+      "model": "simple",
+      "horizon": 40,
+      "samples": 256,
+      "legacy": false
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "mpc_environment_commit": "8367d53cfb1b1fa082aaaf79b6f885344e56502b",
+  "comparisons": [
+    {
+      "seed": 200,
+      "density": 0,
+      "config": {
+        "map": 3,
+        "random_lane_num": false,
+        "random_lane_width": false,
+        "random_agent_model": false,
+        "random_spawn_lane_index": true,
+        "physics_world_step_size": 0.02,
+        "decision_repeat": 5,
+        "accident_prob": 0.0,
+        "random_traffic": false,
+        "traffic_mode": "trigger",
+        "discrete_action": false,
+        "crash_vehicle_done": true,
+        "crash_object_done": true,
+        "crash_human_done": true,
+        "out_of_road_done": true,
+        "out_of_route_done": false,
+        "on_broken_line_done": false,
+        "on_continuous_line_done": true,
+        "truncate_as_terminate": false,
+        "horizon": 1000,
+        "traffic_density": 0,
+        "lanes": [
+          3,
+          3.5
+        ],
+        "vehicle": [
+          "default",
+          false
+        ]
+      },
+      "signature": {
+        "sampled_lane_geometry_sha256": "cbb0d1a34222b7be9d7faf68a9255ee14c447e22fd8fcd415e0f6e64523b61c0",
+        "initial_traffic_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "initial_spawned_vehicles": 0,
+        "ego_state": [
+          5.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "route_checkpoints": [
+          ">",
+          ">>",
+          ">>>",
+          "1C0_0_",
+          "1C0_1_",
+          "2T2_0_",
+          "2T2_1_",
+          "3r0_0_",
+          "3r0_1_",
+          "3r0_2_"
+        ]
+      },
+      "match": true
+    },
+    {
+      "seed": 200,
+      "density": 0.05,
+      "config": {
+        "map": 3,
+        "random_lane_num": false,
+        "random_lane_width": false,
+        "random_agent_model": false,
+        "random_spawn_lane_index": true,
+        "physics_world_step_size": 0.02,
+        "decision_repeat": 5,
+        "accident_prob": 0.0,
+        "random_traffic": false,
+        "traffic_mode": "trigger",
+        "discrete_action": false,
+        "crash_vehicle_done": true,
+        "crash_object_done": true,
+        "crash_human_done": true,
+        "out_of_road_done": true,
+        "out_of_route_done": false,
+        "on_broken_line_done": false,
+        "on_continuous_line_done": true,
+        "truncate_as_terminate": false,
+        "horizon": 1000,
+        "traffic_density": 0.05,
+        "lanes": [
+          3,
+          3.5
+        ],
+        "vehicle": [
+          "default",
+          false
+        ]
+      },
+      "signature": {
+        "sampled_lane_geometry_sha256": "cbb0d1a34222b7be9d7faf68a9255ee14c447e22fd8fcd415e0f6e64523b61c0",
+        "initial_traffic_sha256": "f5b52c1fb16bb0c210db3590309fa4fa202ab90ceebafab5ee9958e16364329e",
+        "initial_spawned_vehicles": 4,
+        "ego_state": [
+          5.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "route_checkpoints": [
+          ">",
+          ">>",
+          ">>>",
+          "1C0_0_",
+          "1C0_1_",
+          "2T2_0_",
+          "2T2_1_",
+          "3r0_0_",
+          "3r0_1_",
+          "3r0_2_"
+        ]
+      },
+      "match": true
+    },
+    {
+      "seed": 200,
+      "density": 0.1,
+      "config": {
+        "map": 3,
+        "random_lane_num": false,
+        "random_lane_width": false,
+        "random_agent_model": false,
+        "random_spawn_lane_index": true,
+        "physics_world_step_size": 0.02,
+        "decision_repeat": 5,
+        "accident_prob": 0.0,
+        "random_traffic": false,
+        "traffic_mode": "trigger",
+        "discrete_action": false,
+        "crash_vehicle_done": true,
+        "crash_object_done": true,
+        "crash_human_done": true,
+        "out_of_road_done": true,
+        "out_of_route_done": false,
+        "on_broken_line_done": false,
+        "on_continuous_line_done": true,
+        "truncate_as_terminate": false,
+        "horizon": 1000,
+        "traffic_density": 0.1,
+        "lanes": [
+          3,
+          3.5
+        ],
+        "vehicle": [
+          "default",
+          false
+        ]
+      },
+      "signature": {
+        "sampled_lane_geometry_sha256": "cbb0d1a34222b7be9d7faf68a9255ee14c447e22fd8fcd415e0f6e64523b61c0",
+        "initial_traffic_sha256": "782c97a425de9b4ff978ebd400b6064a90ecaca2ed8eb39339ebe886c62a39ce",
+        "initial_spawned_vehicles": 10,
+        "ego_state": [
+          5.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "route_checkpoints": [
+          ">",
+          ">>",
+          ">>>",
+          "1C0_0_",
+          "1C0_1_",
+          "2T2_0_",
+          "2T2_1_",
+          "3r0_0_",
+          "3r0_1_",
+          "3r0_2_"
+        ]
+      },
+      "match": true
+    },
+    {
+      "seed": 200,
+      "density": 0.2,
+      "config": {
+        "map": 3,
+        "random_lane_num": false,
+        "random_lane_width": false,
+        "random_agent_model": false,
+        "random_spawn_lane_index": true,
+        "physics_world_step_size": 0.02,
+        "decision_repeat": 5,
+        "accident_prob": 0.0,
+        "random_traffic": false,
+        "traffic_mode": "trigger",
+        "discrete_action": false,
+        "crash_vehicle_done": true,
+        "crash_object_done": true,
+        "crash_human_done": true,
+        "out_of_road_done": true,
+        "out_of_route_done": false,
+        "on_broken_line_done": false,
+        "on_continuous_line_done": true,
+        "truncate_as_terminate": false,
+        "horizon": 1000,
+        "traffic_density": 0.2,
+        "lanes": [
+          3,
+          3.5
+        ],
+        "vehicle": [
+          "default",
+          false
+        ]
+      },
+      "signature": {
+        "sampled_lane_geometry_sha256": "cbb0d1a34222b7be9d7faf68a9255ee14c447e22fd8fcd415e0f6e64523b61c0",
+        "initial_traffic_sha256": "83b2e5659d26c2f89fe397bbcf28775b1d581222724f63208f5a8cd0cb51ce1d",
+        "initial_spawned_vehicles": 21,
+        "ego_state": [
+          5.0,
+          7.0,
+          0.0,
+          0.0
+        ],
+        "route_checkpoints": [
+          ">",
+          ">>",
+          ">>>",
+          "1C0_0_",
+          "1C0_1_",
+          "2T2_0_",
+          "2T2_1_",
+          "3r0_0_",
+          "3r0_1_",
+          "3r0_2_"
+        ]
+      },
+      "match": true
+    }
+  ]
+}

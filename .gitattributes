@@ -1,1 +1,4 @@
 *.py -text
+vehicle_params.json -text
+provenance/study.py.txt -text
+*.npz binary

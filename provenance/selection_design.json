@@ -1,0 +1,31 @@
+{
+  "fingerprint": "c9e2023e75ef8579257fa03cee72e7b787b7d96eec84f48fb3bc50062312417e",
+  "development": [
+    200,
+    225,
+    250,
+    275,
+    299
+  ],
+  "validation": [
+    800,
+    811,
+    822,
+    833,
+    844,
+    855,
+    866,
+    877,
+    888,
+    899
+  ],
+  "densities": [
+    0.0,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "selection": "Paired all-density collision-free goals, vehicle collisions, departures, stalls, successful duration, then rollout count times horizon.",
+  "steps": 1000,
+  "design": "Speeds then model at selected speed, then horizon or sample count, then validation of two best and reference. Horizon sensitivity on validation only. Original reset-only validation and previously evaluated suite are a separate historical replication."
+}

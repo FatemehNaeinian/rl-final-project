@@ -1,0 +1,142 @@
+"""Run the predeclared MPPI study. Each episode owns its environment, controller and RNG."""
+import os
+for name in ("OPENBLAS_NUM_THREADS","OMP_NUM_THREADS","MKL_NUM_THREADS"):
+    os.environ[name]="1"
+import argparse
+import hashlib
+import json
+import statistics
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from dataclasses import asdict, replace
+from pathlib import Path
+from datetime import datetime, timezone
+import numpy as np
+from project9_episode import atomic_json, measure
+from project9_policy import Candidate, team_env
+
+HERE=Path(__file__).resolve().parent
+OUT=HERE/"results"
+OLD=HERE.parent/"results"/"project9"
+DENS=(0.,.05,.1,.2)
+DEV=(200,225,250,275,299)
+VAL=tuple(range(800,900,11))
+BASE=Candidate()
+LEGACY=replace(BASE,legacy=True)
+FILES=("controller.py","run.py","project9_policy.py","project9_episode.py","shared_benchmark.py",
+       "vehicle_params.json","study.py")
+
+
+def identity():
+    return hashlib.sha256(b"".join((HERE/f).read_bytes() for f in FILES)).hexdigest()
+
+
+def label(c):
+    return f"{'original' if c.legacy else c.model}_v{c.speed:g}_h{c.horizon}_k{c.samples}"
+
+
+def path(group,c,d,s):
+    return OUT/group/label(c)/f"d{d:.2f}"/f"s{s}.json"
+
+
+def episode(group,split,c,d,s,h,stamp):
+    p=path(group,c,d,s)
+    if p.exists() and p.with_suffix(".npz").exists():
+        row=json.loads(p.read_text())
+        if row["fingerprint"]!=stamp or row["episode_limit"]!=h:
+            raise RuntimeError(f"Study fingerprint mismatch at {p}")
+        return
+    env=team_env(split,d,h)
+    try:
+        measure(env,s,d,c,split,p,stamp)
+    finally:
+        env.close()
+
+
+def run(pool,group,split,candidates,seeds,stamp,h=1000):
+    tasks=[(group,split,c,d,s,h,stamp) for s in seeds for d in DENS for c in candidates]
+    pending=[pool.submit(episode,*t) for t in tasks]
+    for i,task in enumerate(as_completed(pending),1):
+        task.result()
+        if i%20==0 or i==len(tasks):
+            print(f"{group}: {i}/{len(tasks)}",flush=True)
+
+
+def rank(group,candidates,seeds):
+    ranking=[]
+    for c in candidates:
+        rows=[json.loads(path(group,c,d,s).read_text()) for d in DENS for s in seeds]
+        successful=[r["seconds"] for r in rows if r["collision_free_goal"]]
+        score=(-len(successful),sum(r["vehicle_collision"] for r in rows),sum(r["road_departure"] for r in rows),
+               sum(r["stalled"] for r in rows), statistics.mean(successful) if successful else 101.,
+               c.samples*c.horizon,c.speed,label(c))
+        ranking.append((score,c))
+    return [c for _,c in sorted(ranking,key=lambda pair:pair[0])]
+
+
+def audit_sequence(group,seeds,stamp):
+    for seed in seeds:
+        episode(group,"validation",LEGACY,.2,seed,1000,stamp)
+
+
+def repeat_check(stamp):
+    # Distinct worker processes for an independent run and an intervening scenario.
+    for group,seeds in [("audit_alone",[811]),("audit_after",[800,811])]:
+        with ProcessPoolExecutor(max_workers=1) as p:
+            p.submit(audit_sequence,group,seeds,stamp).result()
+    a,b=[path(g,LEGACY,.2,811) for g in ("audit_alone","audit_after")]
+    ra,rb=[json.loads(p.read_text()) for p in (a,b)]
+    with np.load(a.with_suffix(".npz")) as aa,np.load(b.with_suffix(".npz")) as bb:
+        same=all(np.array_equal(aa[k],bb[k],equal_nan=True) for k in aa if k not in ("rollout_ms","control_ms"))
+    old=OLD/"validation/speed_6.5/traffic_0.20/seed_811.json"
+    result=dict(fresh_signatures_match=ra["scenario"]==rb["scenario"],fresh_trace_match=same,
+                seed=811,intervening_seed=800,steps=ra["steps"],goal=ra["goal"])
+    if old.exists():
+        prior=json.loads(old.read_text())
+        result.update(earlier_steps=prior["steps"],earlier_goal=prior["goal"],earlier_completion=prior["completion"],
+                      fresh_completion=ra["completion"],earlier_signature_match=ra["scenario"]==prior["scenario"])
+    atomic_json(OUT/"reset_check.json",result)
+    if not same or not result["fresh_signatures_match"]:
+        raise RuntimeError(f"Independent repetition diverged: {result}")
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--workers",type=int,default=2)
+    args=parser.parse_args()
+    stamp=identity()
+    OUT.mkdir(exist_ok=True)
+    atomic_json(OUT/"design.json",dict(fingerprint=stamp,development=DEV,validation=VAL,final=[3000,3099],
+       densities=DENS,selection="Paired all-density collision-free goals, vehicle collisions, departures, stalls, successful duration, then rollout count times horizon.",steps=1000,
+       design="Speeds then model at selected speed, then horizon or sample count, then validation of two best and reference. Horizon sensitivity on validation only. Original reset-only validation and previously evaluated suite are a separate historical replication."))
+    repeat_check(stamp)
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        speeds=[replace(BASE,speed=v) for v in (6.5,8.,9.5)]
+        run(pool,"dev","development",speeds,DEV,stamp)
+        speed=rank("dev",speeds,DEV)[0]
+        models=[speed,replace(speed,model="identified")]
+        run(pool,"dev","development",models,DEV,stamp)
+        model=rank("dev",models,DEV)[0]
+        variants=[model,replace(model,horizon=20),replace(model,horizon=60),replace(model,samples=256)]
+        run(pool,"dev","development",variants,DEV,stamp)
+        all_candidates=list(dict.fromkeys(speeds+models+variants))
+        shortlist=list(dict.fromkeys(rank("dev",all_candidates,DEV)[:2]+[BASE]))
+        run(pool,"validation","validation",shortlist,VAL,stamp)
+        selected=rank("validation",shortlist,VAL)[0]
+        freeze=OUT/"frozen.json"
+        if freeze.exists():
+            existing=json.loads(freeze.read_text())
+            if existing["fingerprint"]!=stamp or existing["selected"]!=asdict(selected):
+                raise RuntimeError("Conflicting freeze record")
+        else:
+            atomic_json(freeze,dict(fingerprint=stamp,utc=datetime.now(timezone.utc).isoformat(),selected=asdict(selected),
+                        validated=[asdict(x) for x in shortlist],dev=[asdict(x) for x in all_candidates]))
+        print("FROZEN",selected,flush=True)
+        run(pool,"final","final",[selected],range(3000,3100),stamp)
+        run(pool,"extended","validation",[selected],VAL,stamp,2000)
+        run(pool,"reset_validation","validation",[replace(LEGACY,speed=5.),LEGACY],VAL,stamp)
+        run(pool,"reset_previous","previous",[LEGACY],range(2000,2100),stamp)
+    print("Complete",flush=True)
+
+
+if __name__=="__main__":
+    main()

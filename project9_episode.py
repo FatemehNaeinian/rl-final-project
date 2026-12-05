@@ -17,21 +17,24 @@ def atomic_json(path, data):
     temp.replace(path)
 
 
-def measure(env, seed, density, speed, split, out, fingerprint):
+def measure(env, seed, density, candidate, split, out, fingerprint):
     env.reset(seed=seed)
     v = env.agent
     assert env.current_seed == seed and env.current_map.config["config"] == 3
     signature = scenario_signature(env)
-    policy = TeamMPPI(env, speed)
+    policy = TeamMPPI(env, candidate)
+    initial_pose = [*map(float,v.position),float(v.heading_theta),float(v.speed)]
+    fixed_config = asdict(policy.optimizer.cfg)
+    horizon = env.config["horizon"]
     route_length = float(v.navigation.total_length)
     initial_progress = float(v.navigation.route_completion)
     path_length = 0.0
     previous = np.array(v.position)
     progress = [initial_progress]
     fields = ("x", "y", "speed_m_s", "steering", "throttle_brake", "route_completion", "cost", "reward",
-              "crash", "crash_vehicle", "out_of_road", "active_nearby", "min_gap_m", "rollout_ms", "control_ms")
+              "crash", "crash_vehicle", "out_of_road", "active_nearby", "min_gap_m", "rollout_ms", "control_ms","yaw")
     rows = []
-    for step in range(1, HORIZON+1):
+    for step in range(1, horizon+1):
         action = policy.act()
         if not np.isfinite(action).all() or np.any(np.abs(action) > 1.000001):
             raise ValueError(f"Invalid MPPI action {action}")
@@ -44,10 +47,10 @@ def measure(env, seed, density, speed, split, out, fingerprint):
         gap = rectangle_gap(np.array([[*position, v.heading_theta, v.speed]]),
                             nearby, v.LENGTH, v.WIDTH).min() if len(nearby) else np.nan
         # The native vehicles property also includes spawned, trigger-pending vehicles.
-        active = sum(np.linalg.norm(o.position-position) <= 60 for o in env.engine.traffic_manager.traffic_vehicles)
+        active = len(nearby)
         rows.append((*position, v.speed, *action, progress[-1], info["cost"], reward, info["crash"],
                      info["crash_vehicle"], info["out_of_road"], active, gap,
-                     policy.optimizer.last_rollout_ms, policy.control_ms))
+                     policy.optimizer.last_rollout_ms, policy.control_ms, v.heading_theta))
         if terminated or truncated:
             break
     data = dict(zip(fields, np.array(rows).T))
@@ -64,15 +67,19 @@ def measure(env, seed, density, speed, split, out, fingerprint):
     goal = bool(info["arrive_dest"])
     crash = bool(data["crash"].any())
     gaps = data["min_gap_m"][np.isfinite(data["min_gap_m"])]
-    expired = step == HORIZON and not (goal or crash or data["out_of_road"][-1])
+    expired = step == horizon and not (goal or crash or data["out_of_road"][-1])
+    # A stall at any earlier time is distinct from a persistent terminal stall.
+    terminal_stall = bool(expired and data["speed_m_s"][-100:].max()<=1/3.6 and progress[-1]-progress[-101]<.005)
     atomic_json(path, dict(
-        fingerprint=fingerprint, split=split, seed=seed, density=density, speed=speed,
-        scenario=signature, config=asdict(policy.optimizer.cfg),
+        fingerprint=fingerprint, split=split, seed=seed, density=density, speed=candidate.speed,
+        scenario=signature, config=fixed_config, candidate=asdict(candidate), initial_pose=initial_pose,
+        episode_limit=horizon, terminal_stall=terminal_stall, mean_speed=float(data["speed_m_s"].mean()),
+        control_max_ms=float(data["control_ms"].max()), control_over_pct=100*float((data["control_ms"]>100).mean()),
         steps=step, seconds=step*INTERVAL, goal=goal, collision_free_goal=goal and not crash,
         crash=crash, vehicle_collision=bool(data["crash_vehicle"].any()),
         collision_steps=int(data["crash"].sum()), vehicle_collision_steps=int(data["crash_vehicle"].sum()),
         road_departure=bool(data["out_of_road"].any()), stalled=stalled, timeout=expired,
-        timeout_progress=expired and progress[-1]-progress[-101]>=0.005, reached_cap=step==HORIZON,
+        timeout_progress=expired and progress[-1]-progress[-101]>=0.005, reached_cap=step==horizon,
         terminated=bool(terminated), truncated=bool(truncated),
         cost=float(data["cost"].sum()), reward=float(data["reward"].sum()),
         completion=progress[-1], path_m=path_length, route_length_m=route_length,

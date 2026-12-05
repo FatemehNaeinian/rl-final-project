@@ -1,45 +1,48 @@
 {
-  "name": "shared_navigation_candidate_v1",
-  "status": "candidate for team agreement; not the final comparison results",
+  "name": "Three-block primary MetaDrive validation benchmark",
   "metadrive_version": "0.4.3",
   "metadrive_commit": "fe54b03327b14bcfc17a9a04b60c8abbee4d7ab1",
-  "layout": "SCXO",
-  "layout_description": "Straight, curve, intersection and roundabout block sequence; not a literal 2 by 2 city grid",
-  "default_density": 0.20,
-  "evaluation_densities": [0.05, 0.10, 0.20],
-  "stress_densities": [0.40],
-  "development_seeds": [0, 1, 2],
-  "pilot_evaluation_seeds": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109],
-  "proposed_final_evaluation_seed_range": {"start": 100, "count": 100},
+  "default_density": 0.0,
+  "evaluation_densities": [
+    0,
+    0.05,
+    0.1,
+    0.2
+  ],
   "env_config": {
+    "map": 3,
     "map_config": {
-      "type": "block_sequence",
-      "config": "SCXO",
-      "lane_width": 3.5,
       "lane_num": 3,
-      "exit_length": 50,
-      "start_position": [0, 0]
+      "lane_width": 3.5
     },
-    "random_lane_width": false,
     "random_lane_num": false,
-    "random_spawn_lane_index": false,
+    "random_lane_width": false,
     "random_agent_model": false,
-    "traffic_mode": "trigger",
-    "random_traffic": false,
-    "need_inverse_traffic": false,
-    "accident_prob": 0.0,
-    "horizon": 2000,
-    "decision_repeat": 5,
-    "physics_world_step_size": 0.02,
+    "random_spawn_lane_index": true,
     "vehicle_config": {
       "vehicle_model": "default",
-      "enable_reverse": false,
-      "spawn_longitude": 5.0,
-      "spawn_lateral": 0.0
+      "enable_reverse": false
     },
+    "out_of_route_done": false,
     "out_of_road_done": true,
+    "on_continuous_line_done": true,
+    "on_broken_line_done": false,
     "crash_vehicle_done": true,
     "crash_object_done": true,
-    "crash_human_done": true
+    "crash_human_done": true,
+    "truncate_as_terminate": false,
+    "physics_world_step_size": 0.02,
+    "decision_repeat": 5,
+    "traffic_mode": "trigger",
+    "random_traffic": false,
+    "accident_prob": 0.0,
+    "discrete_action": false,
+    "use_render": false,
+    "store_map": false,
+    "horizon": 1000
+  },
+  "validation_seed_range": {
+    "first": 800,
+    "last_inclusive": 899
   }
 }
