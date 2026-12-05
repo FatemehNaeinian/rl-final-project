@@ -1,8 +1,12 @@
 # MPPI for driving in dynamic traffic
 
-**Preliminary MPPI release · Grishma Balgi.** Validation is complete. The held-out evaluation is running. This branch implements the team's written three-block protocol on MetaDrive 0.4.3. The four-way intersection experiment described on the main branch uses a different scenario, so its numbers are not directly comparable.
+Grishma Balgi's final MPPI evaluation uses a frozen 8 m/s controller with 128 samples and a 20-step prediction horizon. It reached the goal collision-free in 282 of 300 held-out runs with moving traffic.
 
-## Validation
+[Download the MPPI report](Grishma_MPPI_Report.docx) or [download the complete handoff ZIP](Grishma_MPPI_Handoff.zip). The archive includes the frozen controller, reproduction instructions, run records, and action traces. Page 6 compares the 100 s and 200 s limits on the same 40 longer-road scenarios. Collision-free arrivals increased from 11 to 31. Of the 28 original timeouts, 20 reached the goal, two collided after 100 s, and six timed out again.
+
+## Preliminary validation archive
+
+The source and validation files at the root of this branch document the earlier 6.5 m/s controller. The final implementation and commands are in the handoff ZIP.
 
 The experiment compared two cruise-speed targets on the same ten validation routes at moving-traffic densities 0.05, 0.10 and 0.20. Another ten zero-traffic episodes per speed served as road-following controls.
 
