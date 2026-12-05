@@ -63,8 +63,9 @@ def aggregate_episodes(rows: list[Mapping[str, Any]]) -> dict[str, Any]:
     summary["controller_latency_ms"] = quantiles(
         latency for row in rows for latency in row.get("controller_latencies_ms", [])
     )
+    latency_count = sum(len(row.get("controller_latencies_ms", [])) for row in rows)
     summary["fraction_latency_over_100ms"] = (
-        sum(latency > 100 for row in rows for latency in row.get("controller_latencies_ms", [])) /
-        sum(len(row.get("controller_latencies_ms", [])) for row in rows) if total else None
+        sum(latency > 100 for row in rows for latency in row.get("controller_latencies_ms", [])) / latency_count
+        if latency_count else None
     )
     return summary

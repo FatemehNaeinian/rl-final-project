@@ -1,85 +1,81 @@
-"""Checkpoint and early-validation callbacks for SB3 PPO."""
+"""Checkpoint and validation callbacks for SB3 PPO."""
 from __future__ import annotations
 
-import json
-import os
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Mapping
 
 from stable_baselines3.common.callbacks import BaseCallback
 
 from .evaluate import evaluate
-from .utils import atomic_json
+from .recovery import save_model_checkpoint, select_historical_best, validation_rank
+from .utils import atomic_copy, atomic_json, sha256_file
 
 
 class ProjectCheckpointCallback(BaseCallback):
-    def __init__(self, run_dir: Path, config: Mapping[str, Any], verbose: int = 0):
-        super().__init__(verbose=verbose)
-        self.run_dir, self.config = run_dir, config
-        self.last_checkpoint = 0
-        self.last_early_validation = 0
-        self.last_full_validation = 0
-        self.best_score = float("-inf")
-        self.best_full_rank: tuple[float, float, float] | None = None
+    """Periodic evidence collection that never labels a callback snapshot post-learn.
 
-    def _atomic_model(self, destination: Path) -> None:
-        temporary = destination.with_name(destination.name + ".tmp")
-        self.model.save(str(temporary))
-        # SB3 preserves an explicit suffix, so ``step.tmp`` is the emitted file.
-        os.replace(str(temporary), str(destination) + ".zip")
+    SB3 invokes ``on_step`` while it is collecting a rollout. A checkpoint
+    written here is intentionally annotated as such; the corresponding PPO
+    update occurs only after ``collect_rollouts`` returns to SB3's learn loop.
+    """
+
+    def __init__(self, run_dir: Path, config: Mapping[str, Any], *, starting_steps: int = 0,
+                 target_steps: int | None = None, best_score: float = float("-inf"), verbose: int = 0):
+        super().__init__(verbose=verbose)
+        self.run_dir, self.config = Path(run_dir), config
+        self.last_checkpoint = int(starting_steps)
+        self.last_early_validation = int(starting_steps)
+        self.last_full_validation = int(starting_steps)
+        self.target_steps = int(target_steps) if target_steps is not None else None
+        self.best_score = float(best_score)
 
     def _checkpoint(self, label: str) -> Path:
-        path = self.run_dir / "checkpoints" / label
-        path.parent.mkdir(parents=True, exist_ok=True)
-        self._atomic_model(path)
+        destination = self.run_dir / "checkpoints" / f"{label}.zip"
         sampler_states = self.training_env.env_method("sampler_state")
-        atomic_json(path.with_suffix(".state.json"), {"num_timesteps": self.num_timesteps, "best_score": self.best_score,
-                                                        "sampler_states": sampler_states})
-        return path.with_suffix(".zip")
+        save_model_checkpoint(
+            self.model, destination, phase="callback_during_rollout", target_steps=self.target_steps,
+            sampler_states=sampler_states, best_score=self.best_score,
+        )
+        return destination
 
     def _evaluate(self, seeds: list[int], label: str, checkpoint: Path | None = None) -> tuple[dict, Path]:
         checkpoint = checkpoint or self._checkpoint(f"step_{self.num_timesteps}")
         result = evaluate(str(checkpoint), dict(self.config), seeds, self.run_dir / "validation" / label)
         return result, checkpoint
 
-    @staticmethod
-    def _rank(result: dict) -> tuple[float, float, float]:
-        by_density = list(result["by_density"].values())
-        return (
-            sum(row["collision_free_success"]["rate"] for row in by_density) / len(by_density),
-            -sum(row["any_collision"]["rate"] for row in by_density) / len(by_density),
-            sum((row["mean_route_completion"] or 0.0) for row in by_density) / len(by_density),
-        )
-
-    def _consider_full_best(self, result: dict, checkpoint: Path) -> None:
-        rank = self._rank(result)
-        if self.best_full_rank is None or rank > self.best_full_rank:
-            self.best_full_rank = rank
-            self._atomic_model(self.run_dir / "best_full")
-            atomic_json(self.run_dir / "best_full.json", {"rank": rank, "step": self.num_timesteps,
-                                                            "checkpoint": str(checkpoint)})
+    def _copy_best_early(self, source: Path, score: float) -> None:
+        destination = self.run_dir / "best_early.zip"
+        source_hash = sha256_file(source)
+        if destination.exists() and sha256_file(destination) == source_hash:
+            return
+        atomic_copy(source, destination)
+        if sha256_file(destination) != source_hash:
+            raise RuntimeError("best_early checkpoint hash differs from source")
+        atomic_json(self.run_dir / "best_early.json", {
+            "score": score, "checkpoint": str(source.resolve()), "sha256": source_hash,
+            "step": self.num_timesteps,
+        })
 
     def _on_step(self) -> bool:
+        # Final recovery is performed after model.learn() returns. Suppressing
+        # events at the target avoids a duplicated 400-episode full validation
+        # and avoids mistaking a pre-update callback snapshot for the final model.
+        if self.target_steps is not None and self.num_timesteps >= self.target_steps:
+            return True
         training = self.config["training"]
         if self.num_timesteps - self.last_checkpoint >= int(training["checkpoint_interval"]):
             self._checkpoint(f"step_{self.num_timesteps}")
             self.last_checkpoint = self.num_timesteps
         if self.num_timesteps - self.last_early_validation >= int(training["early_validation_interval"]):
-            result, _ = self._evaluate(list(training["early_validation_seeds"]), f"early_step_{self.num_timesteps}")
-            score = self._rank(result)[0]
+            result, checkpoint = self._evaluate(list(training["early_validation_seeds"]), f"early_step_{self.num_timesteps}")
+            score = validation_rank(result)[0]
             self.last_early_validation = self.num_timesteps
             if score > self.best_score:
                 self.best_score = score
-                self._atomic_model(self.run_dir / "best_early")
-                atomic_json(self.run_dir / "best_early.json", {"score": score, "step": self.num_timesteps})
+                self._copy_best_early(checkpoint, score)
         if self.num_timesteps - self.last_full_validation >= int(training["full_validation_interval"]):
-            result, checkpoint = self._evaluate(list(training["full_validation_seeds"]), f"full_step_{self.num_timesteps}")
-            self._consider_full_best(result, checkpoint)
+            self._evaluate(list(training["full_validation_seeds"]), f"full_step_{self.num_timesteps}")
+            # Selection copies the saved checkpoint, never the current in-memory model.
+            select_historical_best(self.run_dir, self.config, str(self.config["run"]["device"]))
             self.last_full_validation = self.num_timesteps
         return True
-
-    def finalize_full_validation(self) -> None:
-        """Evaluate the final checkpoint on the configured full validation pool."""
-        checkpoint = self._checkpoint("final")
-        result, checkpoint = self._evaluate(list(self.config["training"]["full_validation_seeds"]), "full_final", checkpoint)
-        self._consider_full_best(result, checkpoint)

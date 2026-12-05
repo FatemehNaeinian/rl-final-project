@@ -5,6 +5,7 @@ import json
 import os
 import platform
 import random
+import shutil
 import subprocess
 import tempfile
 from datetime import datetime, timezone
@@ -31,6 +32,50 @@ def atomic_json(path: str | Path, payload: Mapping[str, Any]) -> None:
             json.dump(payload, stream, sort_keys=True, indent=2, default=str)
             stream.write("\n")
         os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
+
+
+def read_json(path: str | Path) -> dict[str, Any]:
+    """Read an object-valued JSON document with a useful failure mode."""
+    with Path(path).open("r", encoding="utf-8") as stream:
+        payload = json.load(stream)
+    if not isinstance(payload, dict):
+        raise ValueError(f"Expected a JSON object in {path}")
+    return payload
+
+
+def sha256_file(path: str | Path, chunk_size: int = 1024 * 1024) -> str:
+    """Return the content hash used to bind derived artifacts to a checkpoint."""
+    import hashlib
+
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as stream:
+        while chunk := stream.read(chunk_size):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def atomic_copy(source: str | Path, destination: str | Path) -> None:
+    """Copy a file durably without exposing a partial destination.
+
+    Checkpoints are source-of-truth artifacts.  This helper deliberately copies
+    rather than renames them, so recovery never consumes or mutates a source
+    checkpoint.
+    """
+    source, destination = Path(source), Path(destination)
+    if not source.is_file():
+        raise FileNotFoundError(source)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, tmp = tempfile.mkstemp(prefix=destination.name, suffix=".tmp", dir=destination.parent)
+    try:
+        with os.fdopen(descriptor, "wb") as stream:
+            with source.open("rb") as input_stream:
+                shutil.copyfileobj(input_stream, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, destination)
     except BaseException:
         Path(tmp).unlink(missing_ok=True)
         raise

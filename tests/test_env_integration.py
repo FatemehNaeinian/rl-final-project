@@ -4,6 +4,7 @@ import pytest
 
 from ppo.config import DEFAULT_CONFIG
 from ppo.env import make_wrapped_env
+from ppo.evaluate import _expert_action
 from ppo.train import build_vec_env
 
 
@@ -51,11 +52,15 @@ def test_new_policy_observation_is_raw_while_expert_applies_its_own_legacy_corre
         raw, _ = env.reset(seed=800)
         raw_before_expert = raw.copy()
         from metadrive.examples.ppo_expert.numpy_expert import expert
-        _, expert_observation = expert(env.unwrapped.agent, deterministic=True, need_obs=True)
+        direct_action, expert_observation = expert(env.unwrapped.agent, deterministic=True, need_obs=True)
+        adapter_action = _expert_action(env, raw, deterministic=True)
         expected_expert_input = raw.copy()
         expected_expert_input[10] = 1.0 - expected_expert_input[10]
         expected_expert_input[15] = 1.0 - expected_expert_input[15]
         assert np.allclose(expert_observation.reshape(-1), expected_expert_input)
+        # The adapter gives the official expert the vehicle, not SB3's raw
+        # observation, so its single internal correction is preserved.
+        assert np.allclose(adapter_action, direct_action)
         # The SB3 raw stream has not been altered to accommodate legacy expert weights.
         assert np.array_equal(raw, raw_before_expert)
     finally:
