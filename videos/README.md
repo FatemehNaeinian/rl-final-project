@@ -1,15 +1,19 @@
 # MPPI validation videos
 
-Each cell links synchronized bird’s-eye and forward-facing ego views of the saved validation episode. The recordings include collisions, road departures, and timeouts when they occurred.
+One MP4 plays the forward-facing ego view on the left and the bird’s-eye view on the right. Both panels show the same simulation step at 10 frames per second.
+Recordings available for **35 of 400** evaluated episodes. A dash means the recording is pending. Seeds with no recordings yet are omitted.
+
 
 | Seed | 0.00 | 0.05 | 0.10 | 0.20 |
 | --- | --- | --- | --- | --- |
-| 800 | [Bird](mppi_s800_d0.00_bird.mp4) · [Ego](mppi_s800_d0.00_ego.mp4) | [Bird](mppi_s800_d0.05_bird.mp4) · [Ego](mppi_s800_d0.05_ego.mp4) | [Bird](mppi_s800_d0.10_bird.mp4) · [Ego](mppi_s800_d0.10_ego.mp4) | [Bird](mppi_s800_d0.20_bird.mp4) · [Ego](mppi_s800_d0.20_ego.mp4) |
-| 801 | [Bird](mppi_s801_d0.00_bird.mp4) · [Ego](mppi_s801_d0.00_ego.mp4) | [Bird](mppi_s801_d0.05_bird.mp4) · [Ego](mppi_s801_d0.05_ego.mp4) | [Bird](mppi_s801_d0.10_bird.mp4) · [Ego](mppi_s801_d0.10_ego.mp4) | [Bird](mppi_s801_d0.20_bird.mp4) · [Ego](mppi_s801_d0.20_ego.mp4) |
-| 802 | [Bird](mppi_s802_d0.00_bird.mp4) · [Ego](mppi_s802_d0.00_ego.mp4) | [Bird](mppi_s802_d0.05_bird.mp4) · [Ego](mppi_s802_d0.05_ego.mp4) | [Bird](mppi_s802_d0.10_bird.mp4) · [Ego](mppi_s802_d0.10_ego.mp4) | [Bird](mppi_s802_d0.20_bird.mp4) · [Ego](mppi_s802_d0.20_ego.mp4) |
-| 803 | [Bird](mppi_s803_d0.00_bird.mp4) · [Ego](mppi_s803_d0.00_ego.mp4) | [Bird](mppi_s803_d0.05_bird.mp4) · [Ego](mppi_s803_d0.05_ego.mp4) | [Bird](mppi_s803_d0.10_bird.mp4) · [Ego](mppi_s803_d0.10_ego.mp4) | [Bird](mppi_s803_d0.20_bird.mp4) · [Ego](mppi_s803_d0.20_ego.mp4) |
-| 804 | [Bird](mppi_s804_d0.00_bird.mp4) · [Ego](mppi_s804_d0.00_ego.mp4) | [Bird](mppi_s804_d0.05_bird.mp4) · [Ego](mppi_s804_d0.05_ego.mp4) | [Bird](mppi_s804_d0.10_bird.mp4) · [Ego](mppi_s804_d0.10_ego.mp4) | [Bird](mppi_s804_d0.20_bird.mp4) · [Ego](mppi_s804_d0.20_ego.mp4) |
-| 805 | [Bird](mppi_s805_d0.00_bird.mp4) · [Ego](mppi_s805_d0.00_ego.mp4) | [Bird](mppi_s805_d0.05_bird.mp4) · [Ego](mppi_s805_d0.05_ego.mp4) | [Bird](mppi_s805_d0.10_bird.mp4) · [Ego](mppi_s805_d0.10_ego.mp4) | [Bird](mppi_s805_d0.20_bird.mp4) · [Ego](mppi_s805_d0.20_ego.mp4) |
-| 806 | [Bird](mppi_s806_d0.00_bird.mp4) · [Ego](mppi_s806_d0.00_ego.mp4) | [Bird](mppi_s806_d0.05_bird.mp4) · [Ego](mppi_s806_d0.05_ego.mp4) | [Bird](mppi_s806_d0.10_bird.mp4) · [Ego](mppi_s806_d0.10_ego.mp4) | [Bird](mppi_s806_d0.20_bird.mp4) · [Ego](mppi_s806_d0.20_ego.mp4) |
-| 807 | [Bird](mppi_s807_d0.00_bird.mp4) · [Ego](mppi_s807_d0.00_ego.mp4) | [Bird](mppi_s807_d0.05_bird.mp4) · [Ego](mppi_s807_d0.05_ego.mp4) | [Bird](mppi_s807_d0.10_bird.mp4) · [Ego](mppi_s807_d0.10_ego.mp4) | [Bird](mppi_s807_d0.20_bird.mp4) · [Ego](mppi_s807_d0.20_ego.mp4) |
-| 808 | [Bird](mppi_s808_d0.00_bird.mp4) · [Ego](mppi_s808_d0.00_ego.mp4) | [Bird](mppi_s808_d0.05_bird.mp4) · [Ego](mppi_s808_d0.05_ego.mp4) | [Bird](mppi_s808_d0.10_bird.mp4) · [Ego](mppi_s808_d0.10_ego.mp4) | Pending |
+| 800 | [Play](validation/d0.00/mppi_s800.mp4) | [Play](validation/d0.05/mppi_s800.mp4) | [Play](validation/d0.10/mppi_s800.mp4) | [Play](validation/d0.20/mppi_s800.mp4) |
+| 801 | [Play](validation/d0.00/mppi_s801.mp4) | [Play](validation/d0.05/mppi_s801.mp4) | [Play](validation/d0.10/mppi_s801.mp4) | [Play](validation/d0.20/mppi_s801.mp4) |
+| 802 | [Play](validation/d0.00/mppi_s802.mp4) | [Play](validation/d0.05/mppi_s802.mp4) | [Play](validation/d0.10/mppi_s802.mp4) | [Play](validation/d0.20/mppi_s802.mp4) |
+| 803 | [Play](validation/d0.00/mppi_s803.mp4) | [Play](validation/d0.05/mppi_s803.mp4) | [Play](validation/d0.10/mppi_s803.mp4) | [Play](validation/d0.20/mppi_s803.mp4) |
+| 804 | [Play](validation/d0.00/mppi_s804.mp4) | [Play](validation/d0.05/mppi_s804.mp4) | [Play](validation/d0.10/mppi_s804.mp4) | [Play](validation/d0.20/mppi_s804.mp4) |
+| 805 | [Play](validation/d0.00/mppi_s805.mp4) | [Play](validation/d0.05/mppi_s805.mp4) | [Play](validation/d0.10/mppi_s805.mp4) | [Play](validation/d0.20/mppi_s805.mp4) |
+| 806 | [Play](validation/d0.00/mppi_s806.mp4) | [Play](validation/d0.05/mppi_s806.mp4) | [Play](validation/d0.10/mppi_s806.mp4) | [Play](validation/d0.20/mppi_s806.mp4) |
+| 807 | [Play](validation/d0.00/mppi_s807.mp4) | [Play](validation/d0.05/mppi_s807.mp4) | [Play](validation/d0.10/mppi_s807.mp4) | [Play](validation/d0.20/mppi_s807.mp4) |
+| 808 | [Play](validation/d0.00/mppi_s808.mp4) | [Play](validation/d0.05/mppi_s808.mp4) | [Play](validation/d0.10/mppi_s808.mp4) | — |
+
+[HPC recording instructions](../scripts/README.md) · [Individual source views](views/)

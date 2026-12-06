@@ -16,9 +16,12 @@ from metadrive.envs.metadrive_env import MetaDriveEnv
 from metadrive.obs.state_obs import LidarStateObservation
 from panda3d.core import loadPrcFileData
 
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "drive_compare"))
 from shared_benchmark import make_env_config, scenario_signature
 
-ROOT = Path(__file__).resolve().parent
 SIZE = (480, 320)
 
 
@@ -26,7 +29,7 @@ def render(seed, density, output):
     # Every recording uses the installed assets directly. A shared disk cache can
     # block Panda's synchronous model loader after an interrupted rendering job.
     loadPrcFileData("validation replay", "model-cache-dir\nmodel-cache-models false\nmodel-cache-textures false")
-    record = ROOT / "full_validation" / "records" / f"d{density:.2f}" / f"s{seed}.json"
+    record = ROOT / "results" / "validation" / "records" / f"d{density:.2f}" / f"s{seed}.json"
     meta = json.loads(record.read_text())
     config = make_env_config(seed, density)
     config.update(start_seed=800, num_scenarios=100, log_level=logging.ERROR,

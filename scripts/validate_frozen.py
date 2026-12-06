@@ -9,6 +9,10 @@ from pathlib import Path
 
 import os
 import hashlib
+import sys
+
+HERE = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(HERE), str(HERE / "drive_compare")]
 
 for variable in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[variable] = "1"
@@ -18,15 +22,16 @@ from frozen_policy import FREEZE, POLICY
 import numpy as np
 
 
-HERE = Path(__file__).resolve().parent
-OUTPUT = HERE / "full_validation"
+OUTPUT = HERE / "results" / "validation"
 DENS = (0.0, 0.05, 0.10, 0.20)
 FROZEN_FILES = ("controller.py", "run.py", "project9_policy.py", "project9_episode.py",
-                "shared_benchmark.py", "vehicle_params.json", "provenance/study.py.txt")
+                "shared_benchmark.py", "vehicle_params.json")
 
 
 def identity():
-    return hashlib.sha256(b"".join((HERE / name).read_bytes() for name in FROZEN_FILES)).hexdigest()
+    files = [HERE / "drive_compare" / name for name in FROZEN_FILES]
+    files.append(HERE / "results/provenance/study.py.txt")
+    return hashlib.sha256(b"".join(path.read_bytes() for path in files)).hexdigest()
 
 
 SEEDS = range(800, 900)
