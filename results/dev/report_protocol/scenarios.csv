@@ -1,0 +1,13 @@
+batch,case,layout,seed,map_seed,route_seed,traffic_seed,density,speed
+speed_generalization/native_v1,S_speed3,S,3,,,,0.4,3.0
+speed_generalization/native_v1,S_speed4.5,S,3,,,,0.4,4.5
+speed_generalization/native_v1,S_speed6,S,3,,,,0.4,6.0
+speed_generalization/native_v1,SC_speed3,SC,7,,,,0.2,3.0
+speed_generalization/native_v1,SC_speed4.5,SC,7,,,,0.2,4.5
+speed_generalization/native_v1,SC_speed6,SC,7,,,,0.2,6.0
+speed_generalization/native_v1,SX_speed3,SX,11,,,,0.2,3.0
+speed_generalization/native_v1,SX_speed4.5,SX,11,,,,0.2,4.5
+speed_generalization/native_v1,SX_speed6,SX,11,,,,0.2,6.0
+speed_generalization/native_v1,SO_speed3,SO,19,,,,0.4,3.0
+speed_generalization/native_v1,SO_speed4.5,SO,19,,,,0.4,4.5
+speed_generalization/native_v1,SO_speed6,SO,19,,,,0.4,6.0

@@ -1,0 +1,9 @@
+batch,case,layout,seed,map_seed,route_seed,traffic_seed,density,speed
+seed_refinement/fresh8,map_0,custom city,,72,0,0,scripted uneven,
+seed_refinement/fresh8,map_1,custom city,,103,0,0,scripted uneven,
+seed_refinement/fresh8,route_0,custom city,,0,36,0,scripted uneven,
+seed_refinement/fresh8,route_1,custom city,,0,49,0,scripted uneven,
+seed_refinement/fresh8,traffic_0,custom city,,0,0,712,scripted uneven,
+seed_refinement/fresh8,traffic_1,custom city,,0,0,953,scripted uneven,
+seed_refinement/fresh8,combined_0,custom city,,83,57,812,scripted uneven,
+seed_refinement/fresh8,combined_1,custom city,,137,68,1021,scripted uneven,

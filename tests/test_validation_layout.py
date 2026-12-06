@@ -15,7 +15,7 @@ class ValidationLayoutTest(unittest.TestCase):
         self.assertEqual(identity(), FREEZE["fingerprint"])
 
     def test_public_results_match_episode_files(self):
-        with (OUTPUT / "episodes.csv").open(encoding="utf-8") as stream:
+        with (OUTPUT / "mppi.csv").open(encoding="utf-8") as stream:
             rows = list(csv.DictReader(stream))
         cases = {(int(r["seed"]), float(r["density"])) for r in rows}
         self.assertEqual(cases, {(s, d) for s in SEEDS for d in DENS})

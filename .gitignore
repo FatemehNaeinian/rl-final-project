@@ -1,6 +1,13 @@
 .venv/
 __pycache__/
 /results/*
-!/results/validation/
-!/results/provenance/
+!/results/val/
+!/results/sweeps/
+!/results/city_practice/
+!/results/reproduction/
+!/results/dev/
+!/results/README.md
+!/results/maps_evaluated.csv
+!/results/open_loop_rmse.json
+!/results/model_validation.csv
 *.zip

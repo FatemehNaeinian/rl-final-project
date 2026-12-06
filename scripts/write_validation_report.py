@@ -9,7 +9,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
 ROOT=Path(__file__).resolve().parents[1]
-R=ROOT/"results/provenance"
+R=ROOT/"results"
 doc=Document()
 section=doc.sections[0]
 section.left_margin=section.right_margin=section.top_margin=section.bottom_margin=Inches(1)
@@ -73,9 +73,9 @@ def equations(s):
     p.add_run(s).font.name="Cambria Math"
 
 
-with (ROOT / "results/validation/by_density.csv").open(encoding="utf-8") as fp:
+with (ROOT / "results/val/end/by_density.csv").open(encoding="utf-8") as fp:
     validation = list(csv.DictReader(fp))
-freeze = json.loads((ROOT / "results/validation/frozen.json").read_text())
+freeze = json.loads((ROOT / "results/val/end/frozen.json").read_text())
 chosen = freeze["selected"]
 assert len(validation) == 4 and all(int(r["episodes"]) == 100 for r in validation)
 wins = sum(int(r["collision_free_goals"]) for r in validation)
@@ -129,7 +129,7 @@ page("Development and validation")
 text("The paired development subset comprised seeds 200, 225, 250, 275 and 299 at all four densities. We first varied reference speed, then vehicle predictor, then horizon or sample count. The leading two development candidates and the corrected reference entered validation on seeds 800, 811, â€¦, 899. Ties used vehicle collisions, road departures, stalls, mean collision-free arrival time and computational workload, in that order.")
 def candidate_rows(stage):
     groups = {}
-    for row in read(stage+"_selection_episodes.csv"):
+    for row in read(("sweeps/dev/end/" if stage == "dev" else "sweeps/val/end/")+stage+"_selection_episodes.csv"):
         groups.setdefault(row["candidate"],[]).append(row)
     result = []
     for name, rows in groups.items():
@@ -153,7 +153,7 @@ table(["Model","Time (s)","Windows","Position (m)","Heading (rad)","Speed (m/s)"
     [[r["model"],r["seconds"],r["windows"],f"{r['position_m']:.3f}",f"{r['yaw_rad']:.3f}",f"{r['speed_m_s']:.3f}"] for r in openloop],
     [1.15,.69,.91,1.15,1.38,1.22])
 head("Fresh environment per episode")
-reset=json.loads((R/"reset_check.json").read_text())
+reset=json.loads((R/"reproduction/reset_check.json").read_text())
 text(f"At seed 811 and density 0.20 the original controller timed out after {reset['earlier_steps']} steps in the earlier evaluator. With one fresh environment per episode it arrived in {reset['steps']} steps. Independent and post-intervening runs matched over every recorded driving variable. The initial road, route, ego and traffic fingerprints also matched. Each episode initializes a new sampler, nominal plan and history, then closes the simulator.")
 head("Scenario matching")
 text("On development seed 200, fresh PPO environment resets at all four densities matched the MPPI and MPC reference records for sampled road geometry, route checkpoints, initial ego state and initial traffic. Configuration and reset fingerprints are available in the repository.")
@@ -193,5 +193,5 @@ table(["Blocks","0.00","0.05","0.10","0.20"],density_rows,[.9,1.4,1.4,1.4,1.4])
 text("Each density cell counts arrivals out of five layouts. Seven-block routes averaged 855 m, requiring an average of 8.55 m/s to finish in 100 s. This exceeds the straight-road target before allowing for curves and traffic.")
 head("What happened to the 28 original timeouts?")
 text("All 28 were still making progress near the 100 s cutoff. With more time, 7 of 9 five-block timeouts and 13 of 19 seven-block timeouts reached the goal collision-free. The median arrival time among these 20 runs was 123.7 s. Two vehicles collided after 100 s, one on each road length. The six remaining timeouts all occurred at density 0.20.")
-text("Across the 40 longer-road runs, collision-free arrivals rose from 11 at 100 s to 31 at 200 s. The primary 400-episode validation benchmark on page 1 uses the 100 s limit. The longer-road summaries are available under results/provenance in the repository.")
-doc.save(ROOT/"reports/Grishma_MPPI_Report.docx")
+text("Across the 40 longer-road runs, collision-free arrivals rose from 11 at 100 s to 31 at 200 s. The primary 400-episode validation benchmark on page 1 uses the 100 s limit. The longer-road summaries are available under results/val/long_roads in the repository.")
+doc.save(ROOT/"Grishma_MPPI_Report.docx")

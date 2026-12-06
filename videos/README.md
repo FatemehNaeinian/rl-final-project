@@ -16,4 +16,4 @@ Recordings available for **35 of 400** evaluated episodes. A dash means the reco
 | 807 | [Play](validation/d0.00/mppi_s807.mp4) | [Play](validation/d0.05/mppi_s807.mp4) | [Play](validation/d0.10/mppi_s807.mp4) | [Play](validation/d0.20/mppi_s807.mp4) |
 | 808 | [Play](validation/d0.00/mppi_s808.mp4) | [Play](validation/d0.05/mppi_s808.mp4) | [Play](validation/d0.10/mppi_s808.mp4) | — |
 
-[HPC recording instructions](../scripts/README.md) · [Individual source views](views/)
+[Video index CSV](validation/index.csv) · [HPC recording instructions](../scripts/README.md) · [Individual source views](views/)

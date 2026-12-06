@@ -30,3 +30,4 @@ This serial command skips existing valid combined videos, uses available source 
 | `python scripts/render_validation_video.py 800 0.10 output` | Export separate verified source views for one episode |
 | `python scripts/validate_frozen.py --workers 2` | Verify existing evaluation records and fill missing validation runs |
 | `python scripts/write_validation_report.py` | Rebuild the MPPI report with python-docx |
+| `python scripts/export_results.py` | Rebuild the map, timing, model-validation and per-candidate lookup files from the original evidence |

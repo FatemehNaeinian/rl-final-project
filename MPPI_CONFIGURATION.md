@@ -8,7 +8,7 @@
 | Sensing | Active traffic vehicles within 50 m, current route and lane boundaries |
 | Environment | [Three-block shared map and episode rules](drive_compare/shared_benchmark.json) |
 
-The selected parameters are recorded in the [freeze manifest](results/validation/frozen.json).
+The selected parameters are recorded in the [freeze manifest](results/val/end/frozen.json).
 
 ## Vehicle dynamics
 
@@ -31,6 +31,6 @@ At each step, MPPI evaluates Gaussian control perturbations of a shifted warm st
 
 ## Earlier development
 
-The initial native straight and curve checks used seed 0 without traffic (512 samples, 25 steps, 6 m/s). Controlled lead-car experiments on straight seed 0 tested stopping and following. Native trigger-traffic straight-road development used seed 0 at densities 0.05, 0.10 and 0.20, and seeds 1 and 2 at 0.20. Later SC, SX and SO block-sequence checks used seed 0 at 0, 0.20 and 0.40, with additional dense roundabout checks on seeds 1 and 2. The longer SCXO shared-map trial included seed 0 through density 0.40. A separate speed/layout study used S/3/0.40, SC/7/0.20, SX/11/0.20 and SO/19/0.40 at 3, 4.5 and 6 m/s. Independent map/route/traffic seeds in the 32-case city regression and eight later city cases are enumerated in [the historical manifest](results/provenance/historical_scenarios.csv). Custom-city district demonstration seeds 0 and 1 have different roads and traffic logic.
+The initial native straight and curve checks used seed 0 without traffic (512 samples, 25 steps, 6 m/s). Controlled lead-car experiments on straight seed 0 tested stopping and following. Native trigger-traffic straight-road development used seed 0 at densities 0.05, 0.10 and 0.20, and seeds 1 and 2 at 0.20. Later SC, SX and SO block-sequence checks used seed 0 at 0, 0.20 and 0.40, with additional dense roundabout checks on seeds 1 and 2. The longer SCXO shared-map trial included seed 0 through density 0.40. A separate speed/layout study used S/3/0.40, SC/7/0.20, SX/11/0.20 and SO/19/0.40 at 3, 4.5 and 6 m/s. Independent map/route/traffic seeds in the 32-case city regression and eight later city cases are enumerated in [the historical manifest](results/city_practice/historical_scenarios.csv). Custom-city district demonstration seeds 0 and 1 have different roads and traffic logic.
 
 The documented sampling configurations include 512 samples × 25 steps and 128 × 40. The earlier changes to horizon and samples also involved clearance and guided-proposal changes, limiting causal interpretation. Speed/lateral/heading weights changed from 1/8/6 to 3/24/18 after a speed-only adjustment failed a lane-recovery check. Temperature 5 and steering/throttle noise standard deviations 0.12/0.35 are engineering defaults retained in the archived versions. There is no documented independent historical sweep of these values. Other safety costs were chosen heuristically and checked on scenario regressions.

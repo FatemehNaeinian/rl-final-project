@@ -5,7 +5,7 @@ from pathlib import Path
 from project9_policy import Candidate, TeamMPPI
 
 
-FREEZE = json.loads((Path(__file__).resolve().parent / "results" / "validation" / "frozen.json").read_text())
+FREEZE = json.loads((Path(__file__).resolve().parent / "results" / "val" / "end" / "frozen.json").read_text())
 POLICY = Candidate(**FREEZE["selected"])
 
 

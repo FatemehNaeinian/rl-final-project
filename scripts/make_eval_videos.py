@@ -1,5 +1,6 @@
 """Create synchronized MP4s from verified camera pairs, or replay missing pairs on a compute node."""
 import argparse
+import csv
 import json
 from pathlib import Path
 import subprocess
@@ -37,7 +38,7 @@ def frame_times(path, steps, size):
 def make_video(seed, density, replay):
     name = f"mppi_s{seed}"
     dest = VIDEOS / "validation" / f"d{density}" / f"{name}.mp4"
-    record = ROOT / "results/validation/records" / f"d{density}" / f"s{seed}.json"
+    record = ROOT / "results/val/end/records" / f"d{density}" / f"s{seed}.json"
     steps = json.loads(record.read_text())["steps"]
     if dest.exists():
         frame_times(dest, steps, (960, 320))
@@ -72,6 +73,7 @@ def write_index():
              "Both panels show the same simulation step at 10 frames per second.", "",
              "| Seed | " + " | ".join(DENSITIES) + " |", "| --- | --- | --- | --- | --- |"]
     count = 0
+    index = []
     for seed in range(800, 900):
         cells = []
         for density in DENSITIES:
@@ -79,13 +81,26 @@ def write_index():
             if (VIDEOS / path).is_file():
                 cells.append(f"[Play]({path.as_posix()})")
                 count += 1
+                record = ROOT / "results/val/end/records" / f"d{density}" / f"s{seed}.json"
+                episode = json.loads(record.read_text())
+                labels = (("vehicle_collision", "crash_vehicle"), ("crash", "crash_other"),
+                          ("road_departure", "out_of_road"), ("goal", "success"), ("timeout", "timeout"))
+                outcome = next(label for key, label in labels if episode[key])
+                labels_by_density = dict(zip(DENSITIES, ("zero", "low", "medium", "high")))
+                index.append((seed, labels_by_density[density], outcome, episode["steps"], outcome,
+                              episode["steps"], True, path.relative_to("validation").as_posix(),
+                              round((VIDEOS / path).stat().st_size / 1e6, 2)))
             else:
                 cells.append("—")
         if any(cell != "—" for cell in cells):
             lines.append(f"| {seed} | " + " | ".join(cells) + " |")
     lines[3:3] = [f"Recordings available for **{count} of 400** evaluated episodes. "
                   "A dash means the recording is pending. Seeds with no recordings yet are omitted.", ""]
-    lines += ["", "[HPC recording instructions](../scripts/README.md) · [Individual source views](views/)"]
+    lines += ["", "[Video index CSV](validation/index.csv) · [HPC recording instructions](../scripts/README.md) · [Individual source views](views/)"]
+    with (VIDEOS / "validation/index.csv").open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("seed", "density", "outcome", "steps", "published_outcome", "published_steps", "matches", "file", "mb"))
+        writer.writerows(index)
     (VIDEOS / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

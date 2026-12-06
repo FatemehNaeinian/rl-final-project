@@ -22,15 +22,15 @@ from frozen_policy import FREEZE, POLICY
 import numpy as np
 
 
-OUTPUT = HERE / "results" / "validation"
+OUTPUT = HERE / "results" / "val" / "end"
 DENS = (0.0, 0.05, 0.10, 0.20)
-FROZEN_FILES = ("controller.py", "run.py", "project9_policy.py", "project9_episode.py",
+FROZEN_FILES = ("controllers/mppi.py", "run.py", "project9_policy.py", "project9_episode.py",
                 "shared_benchmark.py", "vehicle_params.json")
 
 
 def identity():
     files = [HERE / "drive_compare" / name for name in FROZEN_FILES]
-    files.append(HERE / "results/provenance/study.py.txt")
+    files.append(HERE / "results/reproduction/study.py.txt")
     return hashlib.sha256(b"".join(path.read_bytes() for path in files)).hexdigest()
 
 
@@ -125,7 +125,7 @@ def main():
                               mean_successful_time_s=np.mean([r["seconds"] for r in wins]) if wins else None,
                               control_mean_ms=ms.mean(), control_p95_ms=np.percentile(ms,95),
                               control_max_ms=ms.max(), control_over_100_pct=100*np.mean(ms>100)))
-    csv_file("episodes.csv", episodes)
+    csv_file("mppi.csv", episodes)
     csv_file("by_density.csv", summaries)
     print(summaries, flush=True)
 
