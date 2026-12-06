@@ -12,6 +12,7 @@ import numpy as np
 from metadrive.component.sensors.rgb_camera import RGBCamera
 from metadrive.envs.metadrive_env import MetaDriveEnv
 from metadrive.obs.state_obs import LidarStateObservation
+from panda3d.core import loadPrcFileData
 
 from shared_benchmark import make_env_config, scenario_signature
 
@@ -20,6 +21,9 @@ SIZE = (480, 320)
 
 
 def render(seed, density, output):
+    # Every recording uses the installed assets directly. A shared disk cache can
+    # block Panda's synchronous model loader after an interrupted rendering job.
+    loadPrcFileData("validation replay", "model-cache-dir\nmodel-cache-models false\nmodel-cache-textures false")
     record = ROOT / "full_validation" / "records" / f"d{density:.2f}" / f"s{seed}.json"
     meta = json.loads(record.read_text())
     config = make_env_config(seed, density)
@@ -31,8 +35,13 @@ def render(seed, density, output):
     with ExitStack() as stack:
         stack.callback(env.close)
         temp = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=output)))
-        trace = stack.enter_context(np.load(record.with_suffix(".npz")))
+        # NPZ members are decompressed on every lookup. Load each replay field once.
+        fields = ("steering", "throttle_brake", "x", "y", "speed_m_s", "yaw", "route_completion",
+                  "crash", "crash_vehicle", "out_of_road")
+        with np.load(record.with_suffix(".npz")) as archive:
+            trace = {name: archive[name] for name in fields}
         env.reset(seed=seed)
+        print(f"Reset seed {seed} at density {density:.2f}", flush=True)
         if scenario_signature(env) != meta["scenario"]:
             raise ValueError(f"Reset mismatch for {record}")
         camera = env.engine.get_sensor("rgb_camera")
@@ -50,6 +59,8 @@ def render(seed, density, output):
                 streams.callback(encoder.close)
                 encoders.append(encoder)
             for idx, action in enumerate(actions):
+                if idx and idx % 200 == 0:
+                    print(f"Verified {idx}/{len(actions)} steps", flush=True)
                 _, _, term, trunc, info = env.step(action)
                 actual = [*env.agent.position, env.agent.speed, env.agent.heading_theta, info["route_completion"]]
                 expected = [trace[k][idx] for k in ("x", "y", "speed_m_s", "yaw", "route_completion")]
@@ -64,7 +75,7 @@ def render(seed, density, output):
                 bird = env.render(mode="topdown", window=False, film_size=(1800, 1800),
                                   screen_size=SIZE, scaling=5, num_stack=1)
                 for label, frame, writer in zip(names, (ego, bird), encoders):
-                    if frame.std() < 1:
+                    if frame[::8, ::8].std() < 1:
                         raise ValueError(f"Blank frame in {label} on step {idx + 1}")
                     cv2.rectangle(frame, (0, 0), (SIZE[0], 24), (23, 28, 36), -1)
                     title = f"MPPI   {label.upper()}   seed {seed}   density {density:.2f}   {(idx+1)/10:.1f} s"
