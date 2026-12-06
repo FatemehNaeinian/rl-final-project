@@ -1,0 +1,31 @@
+{
+  "expert_action": [
+    -0.07591944187879562,
+    1.3952869176864624
+  ],
+  "frame_pixel_std": 59.06827995197274,
+  "frame_shape": [
+    360,
+    640,
+    3
+  ],
+  "graphics": {
+    "driver_version": "4.6.0 NVIDIA 580.196.07",
+    "graphics_pipe": "eglGraphicsPipe",
+    "render_mode": "offscreen",
+    "renderer": "Quadro RTX 5000/PCIe/SSE2",
+    "vendor": "NVIDIA Corporation"
+  },
+  "status": "passed",
+  "video": {
+    "avg_frame_rate": "10/1",
+    "bytes": 17977,
+    "codec_name": "h264",
+    "frames": 1,
+    "height": 360,
+    "nb_frames": "1",
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "10/1",
+    "width": 640
+  }
+}

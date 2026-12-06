@@ -1,0 +1,71 @@
+{
+  "capture_contract": {
+    "capture_every_environment_step": true,
+    "environment_step_s": 0.1,
+    "fps": 10
+  },
+  "graphics": [
+    {
+      "driver_version": "4.6.0 NVIDIA 580.196.07",
+      "graphics_pipe": "eglGraphicsPipe",
+      "render_mode": "offscreen",
+      "renderer": "Quadro RTX 5000/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation"
+    },
+    {
+      "driver_version": "4.6.0 NVIDIA 580.196.07",
+      "graphics_pipe": "eglGraphicsPipe",
+      "render_mode": "offscreen",
+      "renderer": "Quadro RTX 5000/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation"
+    },
+    {
+      "driver_version": "4.6.0 NVIDIA 580.196.07",
+      "graphics_pipe": "eglGraphicsPipe",
+      "render_mode": "offscreen",
+      "renderer": "Quadro RTX 5000/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation"
+    },
+    {
+      "driver_version": "4.6.0 NVIDIA 580.196.07",
+      "graphics_pipe": "eglGraphicsPipe",
+      "render_mode": "offscreen",
+      "renderer": "Quadro RTX 5000/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation"
+    },
+    {
+      "driver_version": "4.6.0 NVIDIA 580.196.07",
+      "graphics_pipe": "eglGraphicsPipe",
+      "render_mode": "offscreen",
+      "renderer": "Quadro RTX 5000/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation"
+    },
+    {
+      "driver_version": "4.6.0 NVIDIA 580.196.07",
+      "graphics_pipe": "eglGraphicsPipe",
+      "render_mode": "offscreen",
+      "renderer": "Quadro RTX 5000/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation"
+    },
+    {
+      "driver_version": "4.6.0 NVIDIA 580.196.07",
+      "graphics_pipe": "eglGraphicsPipe",
+      "render_mode": "offscreen",
+      "renderer": "Quadro RTX 5000/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation"
+    },
+    {
+      "driver_version": "4.6.0 NVIDIA 580.196.07",
+      "graphics_pipe": "eglGraphicsPipe",
+      "render_mode": "offscreen",
+      "renderer": "Quadro RTX 5000/PCIe/SSE2",
+      "vendor": "NVIDIA Corporation"
+    }
+  ],
+  "panda_prc": [
+    "load-display p3headlessgl",
+    "window-type offscreen",
+    "audio-library-name null"
+  ],
+  "videos": 8
+}

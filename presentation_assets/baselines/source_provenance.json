@@ -1,0 +1,9 @@
+{
+  "expert_manifest_sha256": "2dfedf8e0385374c149c2d8ae15cd42d8f69391e8dd2f74ae86eec12c140551b",
+  "expert_sha256": "3cf0e7bc05e542b3d8fc32f6f1918be9b4268d4523a1940307f7418e0512f057",
+  "expert_source": "/home/stavan/s5/MD/rl-final-project/outputs/pretrained_expert_validation/per_episode.csv",
+  "expert_summary_sha256": "3d91187d270460711ab7b9d9541f5cf304520f56cccee9d9cd3279cd34c664b3",
+  "idm_sha256": "ddf990e929ed9db6ff39e3e8943592ae32b74cbb50ae62968612286a9ba03384",
+  "idm_source": "/home/stavan/s5/MD/rl-final-project-presentation/results/val/end/idm.csv",
+  "selection": "fixed matched validation seeds: 800 at densities 0.00/0.05/0.10 and 802 at 0.20"
+}

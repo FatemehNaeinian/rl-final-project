@@ -1,0 +1,358 @@
+{
+  "by_density": {
+    "0.0": {
+      "any_collision": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "collision_free_success": {
+        "count": 98,
+        "rate": 0.98,
+        "wilson95": [
+          0.929988209271456,
+          0.9944980324498376
+        ]
+      },
+      "controller_latency_ms": {
+        "max": 11.966014,
+        "mean": 3.5717156635015157,
+        "p95": 3.675059,
+        "p99": 3.796901199999998
+      },
+      "crash_vehicle": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "destination_success": {
+        "count": 98,
+        "rate": 0.98,
+        "wilson95": [
+          0.929988209271456,
+          0.9944980324498376
+        ]
+      },
+      "episodes": 100,
+      "fraction_latency_over_100ms": 0.0,
+      "mean_mean_speed_km_h": 32.96821480113897,
+      "mean_route_completion": 0.9737245489288295,
+      "mean_safety_cost": 0.02,
+      "mean_success_duration_s": 37.72244897959184,
+      "out_of_road": {
+        "count": 2,
+        "rate": 0.02,
+        "wilson95": [
+          0.00550196755016235,
+          0.07001179072854388
+        ]
+      },
+      "stalled": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "timeout": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      }
+    },
+    "0.05": {
+      "any_collision": {
+        "count": 6,
+        "rate": 0.06,
+        "wilson95": [
+          0.027786123963188192,
+          0.1247681544589592
+        ]
+      },
+      "collision_free_success": {
+        "count": 90,
+        "rate": 0.9,
+        "wilson95": [
+          0.8256343384950865,
+          0.9447708629393249
+        ]
+      },
+      "controller_latency_ms": {
+        "max": 12.701276,
+        "mean": 3.739928523441264,
+        "p95": 3.9564065,
+        "p99": 4.15221486
+      },
+      "crash_vehicle": {
+        "count": 6,
+        "rate": 0.06,
+        "wilson95": [
+          0.027786123963188192,
+          0.1247681544589592
+        ]
+      },
+      "destination_success": {
+        "count": 90,
+        "rate": 0.9,
+        "wilson95": [
+          0.8256343384950865,
+          0.9447708629393249
+        ]
+      },
+      "episodes": 100,
+      "fraction_latency_over_100ms": 0.0,
+      "mean_mean_speed_km_h": 30.2218192895768,
+      "mean_route_completion": 0.9485243501922688,
+      "mean_safety_cost": 0.1,
+      "mean_success_duration_s": 40.650000000000006,
+      "out_of_road": {
+        "count": 4,
+        "rate": 0.04,
+        "wilson95": [
+          0.01566330399154762,
+          0.0983707143588792
+        ]
+      },
+      "stalled": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "timeout": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      }
+    },
+    "0.1": {
+      "any_collision": {
+        "count": 18,
+        "rate": 0.18,
+        "wilson95": [
+          0.1170022549894635,
+          0.2666735838630073
+        ]
+      },
+      "collision_free_success": {
+        "count": 79,
+        "rate": 0.79,
+        "wilson95": [
+          0.7002003116591013,
+          0.858343459380847
+        ]
+      },
+      "controller_latency_ms": {
+        "max": 13.273535,
+        "mean": 3.824413339433822,
+        "p95": 4.0558295,
+        "p99": 4.21891719
+      },
+      "crash_vehicle": {
+        "count": 18,
+        "rate": 0.18,
+        "wilson95": [
+          0.1170022549894635,
+          0.2666735838630073
+        ]
+      },
+      "destination_success": {
+        "count": 79,
+        "rate": 0.79,
+        "wilson95": [
+          0.7002003116591013,
+          0.858343459380847
+        ]
+      },
+      "episodes": 100,
+      "fraction_latency_over_100ms": 0.0,
+      "mean_mean_speed_km_h": 27.744865695516403,
+      "mean_route_completion": 0.8877259934196438,
+      "mean_safety_cost": 0.21,
+      "mean_success_duration_s": 44.401265822784815,
+      "out_of_road": {
+        "count": 3,
+        "rate": 0.03,
+        "wilson95": [
+          0.010254524024038925,
+          0.0845193642905276
+        ]
+      },
+      "stalled": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      },
+      "timeout": {
+        "count": 0,
+        "rate": 0.0,
+        "wilson95": [
+          3.469446951953614e-18,
+          0.03699349820698568
+        ]
+      }
+    },
+    "0.2": {
+      "any_collision": {
+        "count": 39,
+        "rate": 0.39,
+        "wilson95": [
+          0.3001687400639441,
+          0.4879698295415926
+        ]
+      },
+      "collision_free_success": {
+        "count": 48,
+        "rate": 0.48,
+        "wilson95": [
+          0.384645517580519,
+          0.5768342223477603
+        ]
+      },
+      "controller_latency_ms": {
+        "max": 13.443076,
+        "mean": 3.933772292415862,
+        "p95": 4.2338051000000005,
+        "p99": 4.3945903799999995
+      },
+      "crash_vehicle": {
+        "count": 39,
+        "rate": 0.39,
+        "wilson95": [
+          0.3001687400639441,
+          0.4879698295415926
+        ]
+      },
+      "destination_success": {
+        "count": 48,
+        "rate": 0.48,
+        "wilson95": [
+          0.384645517580519,
+          0.5768342223477603
+        ]
+      },
+      "episodes": 100,
+      "fraction_latency_over_100ms": 0.0,
+      "mean_mean_speed_km_h": 22.45643848847894,
+      "mean_route_completion": 0.7439499815383878,
+      "mean_safety_cost": 0.45,
+      "mean_success_duration_s": 51.400000000000006,
+      "out_of_road": {
+        "count": 6,
+        "rate": 0.06,
+        "wilson95": [
+          0.027786123963188192,
+          0.1247681544589592
+        ]
+      },
+      "stalled": {
+        "count": 6,
+        "rate": 0.06,
+        "wilson95": [
+          0.027786123963188192,
+          0.1247681544589592
+        ]
+      },
+      "timeout": {
+        "count": 7,
+        "rate": 0.07,
+        "wilson95": [
+          0.03431926106727268,
+          0.137495147390735
+        ]
+      }
+    }
+  },
+  "controller": "expert",
+  "deterministic": true,
+  "episodes": 400,
+  "manifest_sha256": "c4146b22fb7c833fe342479d530be129c6981d06f752f8bb9f66e24d490046ad",
+  "overall": {
+    "any_collision": {
+      "count": 63,
+      "rate": 0.1575,
+      "wilson95": [
+        0.1250811291822658,
+        0.19643479243672732
+      ]
+    },
+    "collision_free_success": {
+      "count": 315,
+      "rate": 0.7875,
+      "wilson95": [
+        0.7447739406814162,
+        0.8247564900763633
+      ]
+    },
+    "controller_latency_ms": {
+      "max": 13.443076,
+      "mean": 3.7757340575753635,
+      "p95": 4.106010400000001,
+      "p99": 4.298468359999999
+    },
+    "crash_vehicle": {
+      "count": 63,
+      "rate": 0.1575,
+      "wilson95": [
+        0.1250811291822658,
+        0.19643479243672732
+      ]
+    },
+    "destination_success": {
+      "count": 315,
+      "rate": 0.7875,
+      "wilson95": [
+        0.7447739406814162,
+        0.8247564900763633
+      ]
+    },
+    "episodes": 400,
+    "fraction_latency_over_100ms": 0.0,
+    "mean_mean_speed_km_h": 28.34783456867778,
+    "mean_route_completion": 0.8884812185197825,
+    "mean_safety_cost": 0.195,
+    "mean_success_duration_s": 42.31809523809524,
+    "out_of_road": {
+      "count": 15,
+      "rate": 0.0375,
+      "wilson95": [
+        0.022855029814710867,
+        0.060943842444513396
+      ]
+    },
+    "stalled": {
+      "count": 6,
+      "rate": 0.015,
+      "wilson95": [
+        0.006892291919440893,
+        0.03233463358482672
+      ]
+    },
+    "timeout": {
+      "count": 7,
+      "rate": 0.0175,
+      "wilson95": [
+        0.008502291107038103,
+        0.03567707292555804
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+controller,controller_slug,density,seed,expected_outcome,expected_destination_success,expected_any_collision,expected_out_of_road,expected_timeout,expected_steps,expected_route_completion,relative_video_path
+IDM,idm,0.0,800,success,True,False,False,False,365,0.9858131220690107,videos/idm/density_0.00_seed_800.mp4
+Pretrained PPO expert,pretrained_expert,0.0,800,success,True,False,False,False,275,0.9848571530491856,videos/pretrained_expert/density_0.00_seed_800.mp4
+IDM,idm,0.05,800,success,True,False,False,False,365,0.9848215544778204,videos/idm/density_0.05_seed_800.mp4
+Pretrained PPO expert,pretrained_expert,0.05,800,success,True,False,False,False,328,0.9841636586339774,videos/pretrained_expert/density_0.05_seed_800.mp4
+IDM,idm,0.1,800,success,True,False,False,False,366,0.986615854752045,videos/idm/density_0.10_seed_800.mp4
+Pretrained PPO expert,pretrained_expert,0.1,800,success,True,False,False,False,329,0.986129414012283,videos/pretrained_expert/density_0.10_seed_800.mp4
+IDM,idm,0.2,802,crash_vehicle,False,True,False,False,209,0.5545260660885382,videos/idm/density_0.20_seed_802.mp4
+Pretrained PPO expert,pretrained_expert,0.2,802,crash_vehicle,False,True,False,False,236,0.5594275628530992,videos/pretrained_expert/density_0.20_seed_802.mp4

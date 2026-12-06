@@ -1,0 +1,801 @@
+controller,density,seed,destination_success,collision_free_success,any_collision,out_of_road,timeout,stalled,route_completion,steps,successful_duration_s,outcome,source_artifact
+IDM,0.2,800,True,True,False,False,False,False,0.9859062937741868,472,47.2,success,sources/idm_validation.csv
+IDM,0.2,801,True,True,False,False,False,False,0.9831170148451123,366,36.6,success,sources/idm_validation.csv
+IDM,0.2,802,False,False,True,False,False,False,0.5545260660885382,209,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,803,False,False,False,False,True,True,0.7380252345039244,1000,,timeout,sources/idm_validation.csv
+IDM,0.2,804,True,True,False,False,False,False,0.9873031060669022,412,41.2,success,sources/idm_validation.csv
+IDM,0.2,805,False,False,True,False,False,False,0.2774998968986968,99,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,806,False,False,False,False,True,True,0.3484062826214578,1000,,timeout,sources/idm_validation.csv
+IDM,0.2,807,False,False,True,False,False,False,0.8614532419518987,416,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,808,False,False,True,False,False,False,0.30525946278083754,158,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,809,False,False,True,False,False,False,0.10604621872737542,78,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,810,True,True,False,False,False,False,0.9874645700626216,590,59.0,success,sources/idm_validation.csv
+IDM,0.2,811,False,False,True,False,False,False,0.43083787803198914,301,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,812,True,True,False,False,False,False,0.9855304355322165,420,42.0,success,sources/idm_validation.csv
+IDM,0.2,813,False,False,True,False,False,False,0.5608311448568122,281,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,814,False,False,True,False,False,False,0.2242061979881513,86,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,815,False,False,True,False,False,False,0.2321958517467003,86,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,816,False,False,True,False,False,False,0.7564655957206202,444,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,817,True,True,False,False,False,False,0.9832436940402102,381,38.1,success,sources/idm_validation.csv
+IDM,0.2,818,False,False,True,False,False,False,0.18458935266022075,121,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,819,False,False,True,False,False,False,0.2866909923019695,175,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,820,False,False,True,False,False,False,0.8665746665869614,416,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,821,False,False,True,False,False,False,0.40345828345656565,217,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,822,False,False,True,False,False,False,0.15296095749501495,83,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,823,True,True,False,False,False,False,0.9821346613088922,356,35.6,success,sources/idm_validation.csv
+IDM,0.2,824,False,False,True,False,False,False,0.19657990004268153,93,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,825,False,False,True,False,False,False,0.3689404842557252,155,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,826,False,False,True,False,False,False,0.20568692196086755,78,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,827,True,True,False,False,False,False,0.9769869329310746,277,27.700000000000003,success,sources/idm_validation.csv
+IDM,0.2,828,False,False,True,False,False,False,0.22599152110347498,85,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,829,False,False,True,False,False,False,0.21954974820557766,86,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,830,False,False,True,False,False,False,0.6835181729835953,432,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,831,False,False,False,True,False,False,0.8764146561156255,321,,out_of_road,sources/idm_validation.csv
+IDM,0.2,832,False,False,True,False,False,False,0.6336978247544853,255,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,833,True,True,False,False,False,False,0.9900945988286304,539,53.900000000000006,success,sources/idm_validation.csv
+IDM,0.2,834,True,True,False,False,False,False,0.9841855602501903,321,32.1,success,sources/idm_validation.csv
+IDM,0.2,835,True,True,False,False,False,False,0.9846754661211158,380,38.0,success,sources/idm_validation.csv
+IDM,0.2,836,True,True,False,False,False,False,0.9885562425858836,501,50.1,success,sources/idm_validation.csv
+IDM,0.2,837,False,False,False,False,True,True,0.5046532877817091,1000,,timeout,sources/idm_validation.csv
+IDM,0.2,838,True,True,False,False,False,False,0.9849713553438877,378,37.800000000000004,success,sources/idm_validation.csv
+IDM,0.2,839,False,False,True,False,False,False,0.6458801453055196,401,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,840,False,False,True,False,False,False,0.14827863423767784,81,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,841,False,False,True,False,False,False,0.2139979943270771,91,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,842,False,False,False,True,False,False,0.27573700612917784,97,,out_of_road,sources/idm_validation.csv
+IDM,0.2,843,True,True,False,False,False,False,0.9876131371891921,443,44.300000000000004,success,sources/idm_validation.csv
+IDM,0.2,844,False,False,True,False,False,False,0.6393747744629831,485,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,845,True,True,False,False,False,False,0.9851081145269523,417,41.7,success,sources/idm_validation.csv
+IDM,0.2,846,False,False,True,False,False,False,0.17102650245877002,89,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,847,False,False,True,False,False,False,0.6952771327704421,395,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,848,False,False,True,False,False,False,0.4632893300405483,347,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,849,False,False,True,False,False,False,0.44401679575399544,234,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,850,True,True,False,False,False,False,0.9925230390593975,618,61.800000000000004,success,sources/idm_validation.csv
+IDM,0.2,851,True,True,False,False,False,False,0.9852727754455839,501,50.1,success,sources/idm_validation.csv
+IDM,0.2,852,False,False,True,False,False,False,0.27166869667987426,100,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,853,False,False,False,True,False,False,0.23755425042446326,97,,out_of_road,sources/idm_validation.csv
+IDM,0.2,854,False,False,True,False,False,False,0.22715306962212223,97,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,855,False,False,True,False,False,False,0.6692862162082638,295,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,856,True,True,False,False,False,False,0.9822332019558514,341,34.1,success,sources/idm_validation.csv
+IDM,0.2,857,False,False,True,False,False,False,0.7930568243302926,268,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,858,False,False,True,False,False,False,0.742366084899588,336,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,859,False,False,True,False,False,False,0.7288971436687061,412,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,860,False,False,True,False,False,False,0.7858149536697812,283,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,861,False,False,True,False,False,False,0.8507690109997772,500,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,862,False,False,True,False,False,False,0.4895818513731932,220,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,863,True,True,False,False,False,False,0.9851364237895629,470,47.0,success,sources/idm_validation.csv
+IDM,0.2,864,False,False,True,False,False,False,0.19472416641546342,90,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,865,True,True,False,False,False,False,0.9867519852832731,486,48.6,success,sources/idm_validation.csv
+IDM,0.2,866,False,False,True,False,False,False,0.8387867573159848,591,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,867,False,False,True,False,False,False,0.47065533552656974,231,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,868,False,False,False,True,False,False,0.1335139344922051,93,,out_of_road,sources/idm_validation.csv
+IDM,0.2,869,False,False,True,False,False,False,0.6385201606443451,297,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,870,False,False,True,False,False,False,0.6442349733668794,348,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,871,False,False,True,False,False,False,0.2180577680811841,91,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,872,False,False,True,False,False,False,0.303545794146509,133,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,873,True,True,False,False,False,False,0.9888311164385739,505,50.5,success,sources/idm_validation.csv
+IDM,0.2,874,False,False,False,True,False,False,0.8976497391851861,332,,out_of_road,sources/idm_validation.csv
+IDM,0.2,875,False,False,True,False,False,False,0.41152788411375424,254,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,876,False,False,False,True,False,False,0.42598854356580473,157,,out_of_road,sources/idm_validation.csv
+IDM,0.2,877,False,False,True,False,False,False,0.5003033482069008,195,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,878,False,False,True,False,False,False,0.21264000974816671,87,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,879,False,False,True,False,False,False,0.1932443352146967,86,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,880,True,True,False,False,False,False,0.9936647151646519,813,81.30000000000001,success,sources/idm_validation.csv
+IDM,0.2,881,False,False,True,False,False,False,0.29982118211510816,101,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,882,True,True,False,False,False,False,0.9881745156480267,462,46.2,success,sources/idm_validation.csv
+IDM,0.2,883,False,False,True,False,False,False,0.9201379872304487,612,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,884,True,True,False,False,False,False,0.9883932686519963,571,57.1,success,sources/idm_validation.csv
+IDM,0.2,885,False,False,False,True,False,False,0.15888456233818812,97,,out_of_road,sources/idm_validation.csv
+IDM,0.2,886,False,False,True,False,False,False,0.1961990943807363,88,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,887,False,False,False,True,False,False,0.1654008906465962,93,,out_of_road,sources/idm_validation.csv
+IDM,0.2,888,False,False,True,False,False,False,0.11668294541848716,84,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,889,False,False,True,False,False,False,0.7066264300681694,353,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,890,True,True,False,False,False,False,0.9842513650305204,478,47.800000000000004,success,sources/idm_validation.csv
+IDM,0.2,891,False,False,False,False,True,True,0.5829590298964261,1000,,timeout,sources/idm_validation.csv
+IDM,0.2,892,False,False,True,False,False,False,0.4969385181151991,488,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,893,False,False,True,False,False,False,0.8233391033189966,357,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,894,False,False,True,False,False,False,0.4494965876697477,292,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,895,True,True,False,False,False,False,0.9890152625937918,794,79.4,success,sources/idm_validation.csv
+IDM,0.2,896,False,False,True,False,False,False,0.4963833005693701,251,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,897,False,False,True,False,False,False,0.7952494121443783,271,,crash_vehicle,sources/idm_validation.csv
+IDM,0.2,898,True,True,False,False,False,False,0.9879352722918127,468,46.800000000000004,success,sources/idm_validation.csv
+IDM,0.2,899,True,True,False,False,False,False,0.9859015325097786,293,29.3,success,sources/idm_validation.csv
+IDM,0.05,800,True,True,False,False,False,False,0.9848215544778204,365,36.5,success,sources/idm_validation.csv
+IDM,0.05,801,True,True,False,False,False,False,0.9825584409113226,350,35.0,success,sources/idm_validation.csv
+IDM,0.05,802,False,False,True,False,False,False,0.5693255748107732,215,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,803,True,True,False,False,False,False,0.9884621007010778,507,50.7,success,sources/idm_validation.csv
+IDM,0.05,804,False,False,True,False,False,False,0.844453414898204,346,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,805,True,True,False,False,False,False,0.9792013422336243,321,32.1,success,sources/idm_validation.csv
+IDM,0.05,806,True,True,False,False,False,False,0.9894742143746268,560,56.0,success,sources/idm_validation.csv
+IDM,0.05,807,True,True,False,False,False,False,0.9866778387259163,435,43.5,success,sources/idm_validation.csv
+IDM,0.05,808,True,True,False,False,False,False,0.9868535982049736,484,48.400000000000006,success,sources/idm_validation.csv
+IDM,0.05,809,True,True,False,False,False,False,0.9911289534989317,653,65.3,success,sources/idm_validation.csv
+IDM,0.05,810,True,True,False,False,False,False,0.987333147298153,405,40.5,success,sources/idm_validation.csv
+IDM,0.05,811,True,True,False,False,False,False,0.9903796087460985,566,56.6,success,sources/idm_validation.csv
+IDM,0.05,812,True,True,False,False,False,False,0.9839259020216263,355,35.5,success,sources/idm_validation.csv
+IDM,0.05,813,False,False,False,True,False,False,0.7901609407060963,415,,out_of_road,sources/idm_validation.csv
+IDM,0.05,814,True,True,False,False,False,False,0.9819493817448688,351,35.1,success,sources/idm_validation.csv
+IDM,0.05,815,False,False,True,False,False,False,0.2321958517467003,86,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,816,True,True,False,False,False,False,0.985584889470616,403,40.300000000000004,success,sources/idm_validation.csv
+IDM,0.05,817,True,True,False,False,False,False,0.9827663407410993,364,36.4,success,sources/idm_validation.csv
+IDM,0.05,818,False,False,False,True,False,False,0.2603292362628296,164,,out_of_road,sources/idm_validation.csv
+IDM,0.05,819,True,True,False,False,False,False,0.98983858790082,568,56.800000000000004,success,sources/idm_validation.csv
+IDM,0.05,820,True,True,False,False,False,False,0.9899913007010169,480,48.0,success,sources/idm_validation.csv
+IDM,0.05,821,True,True,False,False,False,False,0.9885484671204054,509,50.900000000000006,success,sources/idm_validation.csv
+IDM,0.05,822,True,True,False,False,False,False,0.9881530731703551,490,49.0,success,sources/idm_validation.csv
+IDM,0.05,823,True,True,False,False,False,False,0.982767036577815,340,34.0,success,sources/idm_validation.csv
+IDM,0.05,824,False,False,True,False,False,False,0.19660204591407326,93,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,825,True,True,False,False,False,False,0.9858841849791824,401,40.1,success,sources/idm_validation.csv
+IDM,0.05,826,True,True,False,False,False,False,0.985013903173169,339,33.9,success,sources/idm_validation.csv
+IDM,0.05,827,True,True,False,False,False,False,0.9732936700237793,273,27.3,success,sources/idm_validation.csv
+IDM,0.05,828,False,False,True,False,False,False,0.24051569939394016,90,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,829,True,True,False,False,False,False,0.9806626807191339,344,34.4,success,sources/idm_validation.csv
+IDM,0.05,830,True,True,False,False,False,False,0.9887650141151678,565,56.5,success,sources/idm_validation.csv
+IDM,0.05,831,True,True,False,False,False,False,0.9836331544130392,314,31.400000000000002,success,sources/idm_validation.csv
+IDM,0.05,832,True,True,False,False,False,False,0.9866170379497174,390,39.0,success,sources/idm_validation.csv
+IDM,0.05,833,True,True,False,False,False,False,0.9894104919221236,493,49.300000000000004,success,sources/idm_validation.csv
+IDM,0.05,834,True,True,False,False,False,False,0.9847296176976571,309,30.900000000000002,success,sources/idm_validation.csv
+IDM,0.05,835,True,True,False,False,False,False,0.9852561352109359,344,34.4,success,sources/idm_validation.csv
+IDM,0.05,836,True,True,False,False,False,False,0.9883720803419979,474,47.400000000000006,success,sources/idm_validation.csv
+IDM,0.05,837,True,True,False,False,False,False,0.9860876778346884,409,40.900000000000006,success,sources/idm_validation.csv
+IDM,0.05,838,True,True,False,False,False,False,0.9844554000649388,359,35.9,success,sources/idm_validation.csv
+IDM,0.05,839,True,True,False,False,False,False,0.9872933877024724,491,49.1,success,sources/idm_validation.csv
+IDM,0.05,840,False,False,True,False,False,False,0.14827863423767784,81,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,841,True,True,False,False,False,False,0.9855462729238337,395,39.5,success,sources/idm_validation.csv
+IDM,0.05,842,False,False,False,True,False,False,0.27573700612917784,97,,out_of_road,sources/idm_validation.csv
+IDM,0.05,843,True,True,False,False,False,False,0.9868177399258203,375,37.5,success,sources/idm_validation.csv
+IDM,0.05,844,True,True,False,False,False,False,0.9905887001758487,581,58.1,success,sources/idm_validation.csv
+IDM,0.05,845,True,True,False,False,False,False,0.9861728929979557,387,38.7,success,sources/idm_validation.csv
+IDM,0.05,846,False,False,True,False,False,False,0.17102650245877002,89,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,847,True,True,False,False,False,False,0.9886637115464795,468,46.800000000000004,success,sources/idm_validation.csv
+IDM,0.05,848,False,False,True,False,False,False,0.8651515215019345,561,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,849,True,True,False,False,False,False,0.9867925314794471,437,43.7,success,sources/idm_validation.csv
+IDM,0.05,850,False,False,False,True,False,False,0.4550791890191121,263,,out_of_road,sources/idm_validation.csv
+IDM,0.05,851,True,True,False,False,False,False,0.9856897970616306,422,42.2,success,sources/idm_validation.csv
+IDM,0.05,852,True,True,False,False,False,False,0.9776112700327507,336,33.6,success,sources/idm_validation.csv
+IDM,0.05,853,False,False,False,True,False,False,0.23755425042446326,97,,out_of_road,sources/idm_validation.csv
+IDM,0.05,854,False,False,True,False,False,False,0.22715306962212223,97,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,855,False,False,True,False,False,False,0.6623148101735289,292,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,856,True,True,False,False,False,False,0.9796415739808892,290,29.0,success,sources/idm_validation.csv
+IDM,0.05,857,True,True,False,False,False,False,0.9775555800292278,331,33.1,success,sources/idm_validation.csv
+IDM,0.05,858,True,True,False,False,False,False,0.9861495947948677,424,42.400000000000006,success,sources/idm_validation.csv
+IDM,0.05,859,True,True,False,False,False,False,0.9877095999543039,452,45.2,success,sources/idm_validation.csv
+IDM,0.05,860,True,True,False,False,False,False,0.9830999411303281,316,31.6,success,sources/idm_validation.csv
+IDM,0.05,861,False,False,True,False,False,False,0.8522894506402053,419,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,862,True,True,False,False,False,False,0.9869353317072534,434,43.400000000000006,success,sources/idm_validation.csv
+IDM,0.05,863,True,True,False,False,False,False,0.9859559276815066,384,38.400000000000006,success,sources/idm_validation.csv
+IDM,0.05,864,True,True,False,False,False,False,0.9868598683271235,420,42.0,success,sources/idm_validation.csv
+IDM,0.05,865,True,True,False,False,False,False,0.9872504571276688,436,43.6,success,sources/idm_validation.csv
+IDM,0.05,866,True,True,False,False,False,False,0.9886003405078934,492,49.2,success,sources/idm_validation.csv
+IDM,0.05,867,True,True,False,False,False,False,0.9877684066092495,466,46.6,success,sources/idm_validation.csv
+IDM,0.05,868,False,False,False,True,False,False,0.1335139344922051,93,,out_of_road,sources/idm_validation.csv
+IDM,0.05,869,True,True,False,False,False,False,0.9874777268996765,461,46.1,success,sources/idm_validation.csv
+IDM,0.05,870,True,True,False,False,False,False,0.9893877147121097,505,50.5,success,sources/idm_validation.csv
+IDM,0.05,871,False,False,True,False,False,False,0.2180577680811841,91,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,872,True,True,False,False,False,False,0.9851227598765131,420,42.0,success,sources/idm_validation.csv
+IDM,0.05,873,True,True,False,False,False,False,0.9886629969474237,444,44.400000000000006,success,sources/idm_validation.csv
+IDM,0.05,874,False,False,False,True,False,False,0.8965992266036892,323,,out_of_road,sources/idm_validation.csv
+IDM,0.05,875,True,True,False,False,False,False,0.9882480899643425,484,48.400000000000006,success,sources/idm_validation.csv
+IDM,0.05,876,True,True,False,False,False,False,0.9834983491528195,385,38.5,success,sources/idm_validation.csv
+IDM,0.05,877,True,True,False,False,False,False,0.9855289831613573,377,37.7,success,sources/idm_validation.csv
+IDM,0.05,878,True,True,False,False,False,False,0.984667887560147,370,37.0,success,sources/idm_validation.csv
+IDM,0.05,879,True,True,False,False,False,False,0.9864650348388933,401,40.1,success,sources/idm_validation.csv
+IDM,0.05,880,False,False,False,True,False,False,0.5607956527610904,401,,out_of_road,sources/idm_validation.csv
+IDM,0.05,881,False,False,False,True,False,False,0.6083724420545421,185,,out_of_road,sources/idm_validation.csv
+IDM,0.05,882,False,False,True,False,False,False,0.8576218081320525,398,,crash_vehicle,sources/idm_validation.csv
+IDM,0.05,883,True,True,False,False,False,False,0.9905543807902915,596,59.6,success,sources/idm_validation.csv
+IDM,0.05,884,True,True,False,False,False,False,0.9861947832211463,429,42.900000000000006,success,sources/idm_validation.csv
+IDM,0.05,885,False,False,False,True,False,False,0.15888456233818812,97,,out_of_road,sources/idm_validation.csv
+IDM,0.05,886,True,True,False,False,False,False,0.9890465862942793,396,39.6,success,sources/idm_validation.csv
+IDM,0.05,887,False,False,False,True,False,False,0.1654008906465962,93,,out_of_road,sources/idm_validation.csv
+IDM,0.05,888,True,True,False,False,False,False,0.9907276382859278,607,60.7,success,sources/idm_validation.csv
+IDM,0.05,889,False,False,False,True,False,False,0.8918985589214673,386,,out_of_road,sources/idm_validation.csv
+IDM,0.05,890,False,False,False,True,False,False,0.5039522050260794,225,,out_of_road,sources/idm_validation.csv
+IDM,0.05,891,True,True,False,False,False,False,0.9866140812272395,442,44.2,success,sources/idm_validation.csv
+IDM,0.05,892,True,True,False,False,False,False,0.9894647305479841,487,48.7,success,sources/idm_validation.csv
+IDM,0.05,893,True,True,False,False,False,False,0.9870747836200549,380,38.0,success,sources/idm_validation.csv
+IDM,0.05,894,False,False,False,True,False,False,0.4860490312645269,256,,out_of_road,sources/idm_validation.csv
+IDM,0.05,895,True,True,False,False,False,False,0.989040789125026,580,58.0,success,sources/idm_validation.csv
+IDM,0.05,896,True,True,False,False,False,False,0.9865491901322025,432,43.2,success,sources/idm_validation.csv
+IDM,0.05,897,True,True,False,False,False,False,0.9837968931312007,319,31.900000000000002,success,sources/idm_validation.csv
+IDM,0.05,898,False,False,False,True,False,False,0.5807476432337016,235,,out_of_road,sources/idm_validation.csv
+IDM,0.05,899,True,True,False,False,False,False,0.9859015325097786,293,29.3,success,sources/idm_validation.csv
+IDM,0.1,800,True,True,False,False,False,False,0.986615854752045,366,36.6,success,sources/idm_validation.csv
+IDM,0.1,801,True,True,False,False,False,False,0.9812530449181313,351,35.1,success,sources/idm_validation.csv
+IDM,0.1,802,False,False,True,False,False,False,0.5585148181651878,211,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,803,True,True,False,False,False,False,0.9901903078001506,497,49.7,success,sources/idm_validation.csv
+IDM,0.1,804,False,False,True,False,False,False,0.8195804509316993,342,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,805,False,False,True,False,False,False,0.5375475253579471,189,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,806,True,True,False,False,False,False,0.9893281962826947,603,60.300000000000004,success,sources/idm_validation.csv
+IDM,0.1,807,True,True,False,False,False,False,0.9866375047832218,437,43.7,success,sources/idm_validation.csv
+IDM,0.1,808,False,False,True,False,False,False,0.42574424179968123,226,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,809,False,False,True,False,False,False,0.11229329962908728,82,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,810,True,True,False,False,False,False,0.9870089464275933,438,43.800000000000004,success,sources/idm_validation.csv
+IDM,0.1,811,True,True,False,False,False,False,0.9900375676956091,569,56.900000000000006,success,sources/idm_validation.csv
+IDM,0.1,812,True,True,False,False,False,False,0.9845293438905981,366,36.6,success,sources/idm_validation.csv
+IDM,0.1,813,False,False,False,True,False,False,0.5996365530722869,316,,out_of_road,sources/idm_validation.csv
+IDM,0.1,814,False,False,True,False,False,False,0.2242061979881513,86,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,815,False,False,True,False,False,False,0.2321958517467003,86,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,816,True,True,False,False,False,False,0.9843375662090577,405,40.5,success,sources/idm_validation.csv
+IDM,0.1,817,True,True,False,False,False,False,0.9827663407410993,364,36.4,success,sources/idm_validation.csv
+IDM,0.1,818,False,False,False,True,False,False,0.2603292362628296,164,,out_of_road,sources/idm_validation.csv
+IDM,0.1,819,False,False,True,False,False,False,0.7472522571419328,442,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,820,True,True,False,False,False,False,0.9899913007010169,480,48.0,success,sources/idm_validation.csv
+IDM,0.1,821,False,False,True,False,False,False,0.4827546285758787,259,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,822,False,False,True,False,False,False,0.15296095749501495,83,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,823,True,True,False,False,False,False,0.982767036577815,340,34.0,success,sources/idm_validation.csv
+IDM,0.1,824,False,False,True,False,False,False,0.19660204591407326,93,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,825,False,False,True,False,False,False,0.836891926450765,366,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,826,True,True,False,False,False,False,0.985013903173169,339,33.9,success,sources/idm_validation.csv
+IDM,0.1,827,True,True,False,False,False,False,0.9762510134443665,274,27.400000000000002,success,sources/idm_validation.csv
+IDM,0.1,828,False,False,True,False,False,False,0.22599152110347498,85,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,829,False,False,True,False,False,False,0.21954974820557766,86,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,830,False,False,False,True,False,False,0.9195399146450071,605,,out_of_road,sources/idm_validation.csv
+IDM,0.1,831,True,True,False,False,False,False,0.9817118454959246,314,31.400000000000002,success,sources/idm_validation.csv
+IDM,0.1,832,True,True,False,False,False,False,0.9866170379497174,390,39.0,success,sources/idm_validation.csv
+IDM,0.1,833,True,True,False,False,False,False,0.9894104919221236,493,49.300000000000004,success,sources/idm_validation.csv
+IDM,0.1,834,True,True,False,False,False,False,0.9838521649581046,308,30.8,success,sources/idm_validation.csv
+IDM,0.1,835,True,True,False,False,False,False,0.9841969607297856,344,34.4,success,sources/idm_validation.csv
+IDM,0.1,836,True,True,False,False,False,False,0.9883720803419979,474,47.400000000000006,success,sources/idm_validation.csv
+IDM,0.1,837,True,True,False,False,False,False,0.9867821615489263,458,45.800000000000004,success,sources/idm_validation.csv
+IDM,0.1,838,True,True,False,False,False,False,0.9841566572686442,365,36.5,success,sources/idm_validation.csv
+IDM,0.1,839,True,True,False,False,False,False,0.9884397132551205,488,48.800000000000004,success,sources/idm_validation.csv
+IDM,0.1,840,False,False,True,False,False,False,0.14827863423767784,81,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,841,False,False,True,False,False,False,0.22445708234774692,95,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,842,False,False,False,True,False,False,0.27573700612917784,97,,out_of_road,sources/idm_validation.csv
+IDM,0.1,843,True,True,False,False,False,False,0.9870916340922342,384,38.400000000000006,success,sources/idm_validation.csv
+IDM,0.1,844,True,True,False,False,False,False,0.9916368296190678,606,60.6,success,sources/idm_validation.csv
+IDM,0.1,845,True,True,False,False,False,False,0.9861728929979557,387,38.7,success,sources/idm_validation.csv
+IDM,0.1,846,False,False,True,False,False,False,0.17102650245877002,89,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,847,True,True,False,False,False,False,0.9881723433214842,478,47.800000000000004,success,sources/idm_validation.csv
+IDM,0.1,848,False,False,True,False,False,False,0.8542985608188356,590,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,849,True,True,False,False,False,False,0.9871658077624349,438,43.800000000000004,success,sources/idm_validation.csv
+IDM,0.1,850,False,False,False,True,False,False,0.4550791890191121,263,,out_of_road,sources/idm_validation.csv
+IDM,0.1,851,False,False,True,False,False,False,0.8255034886306778,355,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,852,False,False,True,False,False,False,0.27166869667987426,100,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,853,False,False,False,True,False,False,0.23755425042446326,97,,out_of_road,sources/idm_validation.csv
+IDM,0.1,854,False,False,True,False,False,False,0.22715306962212223,97,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,855,False,False,True,False,False,False,0.6736753069282012,297,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,856,True,True,False,False,False,False,0.9796415739808892,290,29.0,success,sources/idm_validation.csv
+IDM,0.1,857,False,False,True,False,False,False,0.5019680866096213,164,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,858,True,True,False,False,False,False,0.9877193284439038,435,43.5,success,sources/idm_validation.csv
+IDM,0.1,859,True,True,False,False,False,False,0.9873255512991421,533,53.300000000000004,success,sources/idm_validation.csv
+IDM,0.1,860,True,True,False,False,False,False,0.9830999411303281,316,31.6,success,sources/idm_validation.csv
+IDM,0.1,861,False,False,True,False,False,False,0.45810942177667724,232,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,862,True,True,False,False,False,False,0.9869353317072534,434,43.400000000000006,success,sources/idm_validation.csv
+IDM,0.1,863,True,True,False,False,False,False,0.9859559276815066,384,38.400000000000006,success,sources/idm_validation.csv
+IDM,0.1,864,False,False,True,False,False,False,0.19472416641546342,90,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,865,True,True,False,False,False,False,0.9884060206545027,447,44.7,success,sources/idm_validation.csv
+IDM,0.1,866,True,True,False,False,False,False,0.987796386884935,492,49.2,success,sources/idm_validation.csv
+IDM,0.1,867,True,True,False,False,False,False,0.9879818320253659,462,46.2,success,sources/idm_validation.csv
+IDM,0.1,868,False,False,False,True,False,False,0.1335139344922051,93,,out_of_road,sources/idm_validation.csv
+IDM,0.1,869,True,True,False,False,False,False,0.9876897121558583,475,47.5,success,sources/idm_validation.csv
+IDM,0.1,870,True,True,False,False,False,False,0.988849211878465,505,50.5,success,sources/idm_validation.csv
+IDM,0.1,871,False,False,True,False,False,False,0.2180577680811841,91,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,872,False,False,True,False,False,False,0.6488775076291345,305,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,873,True,True,False,False,False,False,0.9886629969474237,444,44.400000000000006,success,sources/idm_validation.csv
+IDM,0.1,874,False,False,False,True,False,False,0.8965992266036892,323,,out_of_road,sources/idm_validation.csv
+IDM,0.1,875,True,True,False,False,False,False,0.9882480899643425,484,48.400000000000006,success,sources/idm_validation.csv
+IDM,0.1,876,False,False,False,True,False,False,0.8817179307295789,371,,out_of_road,sources/idm_validation.csv
+IDM,0.1,877,True,True,False,False,False,False,0.9807557699792576,400,40.0,success,sources/idm_validation.csv
+IDM,0.1,878,False,False,True,False,False,False,0.21264000974816671,87,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,879,True,True,False,False,False,False,0.9864650348388933,401,40.1,success,sources/idm_validation.csv
+IDM,0.1,880,False,False,False,True,False,False,0.5607741075200398,392,,out_of_road,sources/idm_validation.csv
+IDM,0.1,881,False,False,True,False,False,False,0.29982118211510816,101,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,882,True,True,False,False,False,False,0.9867647585099096,466,46.6,success,sources/idm_validation.csv
+IDM,0.1,883,True,True,False,False,False,False,0.9905543807902915,596,59.6,success,sources/idm_validation.csv
+IDM,0.1,884,True,True,False,False,False,False,0.9870172428084025,467,46.7,success,sources/idm_validation.csv
+IDM,0.1,885,False,False,False,True,False,False,0.15888456233818812,97,,out_of_road,sources/idm_validation.csv
+IDM,0.1,886,False,False,True,False,False,False,0.1961990943807363,88,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,887,False,False,False,True,False,False,0.1654008906465962,93,,out_of_road,sources/idm_validation.csv
+IDM,0.1,888,False,False,True,False,False,False,0.11668294541848716,84,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,889,False,False,True,False,False,False,0.7201861670987111,308,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,890,False,False,False,True,False,False,0.5039522050260794,225,,out_of_road,sources/idm_validation.csv
+IDM,0.1,891,True,True,False,False,False,False,0.9867988422688374,462,46.2,success,sources/idm_validation.csv
+IDM,0.1,892,True,True,False,False,False,False,0.9881495269770759,537,53.7,success,sources/idm_validation.csv
+IDM,0.1,893,True,True,False,False,False,False,0.9867986497039231,387,38.7,success,sources/idm_validation.csv
+IDM,0.1,894,False,False,False,True,False,False,0.48602531759786927,256,,out_of_road,sources/idm_validation.csv
+IDM,0.1,895,True,True,False,False,False,False,0.9887924360554249,584,58.400000000000006,success,sources/idm_validation.csv
+IDM,0.1,896,True,True,False,False,False,False,0.9865491901322025,432,43.2,success,sources/idm_validation.csv
+IDM,0.1,897,False,False,True,False,False,False,0.7812255773532091,257,,crash_vehicle,sources/idm_validation.csv
+IDM,0.1,898,False,False,False,True,False,False,0.5814142973311787,233,,out_of_road,sources/idm_validation.csv
+IDM,0.1,899,True,True,False,False,False,False,0.9859015325097786,293,29.3,success,sources/idm_validation.csv
+IDM,0.0,800,True,True,False,False,False,False,0.9858131220690107,365,36.5,success,sources/idm_validation.csv
+IDM,0.0,801,True,True,False,False,False,False,0.9825584409113226,350,35.0,success,sources/idm_validation.csv
+IDM,0.0,802,True,True,False,False,False,False,0.9820508397880371,361,36.1,success,sources/idm_validation.csv
+IDM,0.0,803,True,True,False,False,False,False,0.9889228706966016,496,49.6,success,sources/idm_validation.csv
+IDM,0.0,804,True,True,False,False,False,False,0.9878137546133754,404,40.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,805,True,True,False,False,False,False,0.9792013422336243,321,32.1,success,sources/idm_validation.csv
+IDM,0.0,806,True,True,False,False,False,False,0.9907683395851133,546,54.6,success,sources/idm_validation.csv
+IDM,0.0,807,True,True,False,False,False,False,0.9866778387259163,435,43.5,success,sources/idm_validation.csv
+IDM,0.0,808,True,True,False,False,False,False,0.9868535982049736,484,48.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,809,True,True,False,False,False,False,0.9911289534989317,653,65.3,success,sources/idm_validation.csv
+IDM,0.0,810,True,True,False,False,False,False,0.9868108086392887,404,40.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,811,True,True,False,False,False,False,0.9908245443312899,567,56.7,success,sources/idm_validation.csv
+IDM,0.0,812,True,True,False,False,False,False,0.9839259020216263,355,35.5,success,sources/idm_validation.csv
+IDM,0.0,813,False,False,False,True,False,False,0.7901609407060963,415,,out_of_road,sources/idm_validation.csv
+IDM,0.0,814,True,True,False,False,False,False,0.9819493817448688,351,35.1,success,sources/idm_validation.csv
+IDM,0.0,815,True,True,False,False,False,False,0.9780350992822496,338,33.800000000000004,success,sources/idm_validation.csv
+IDM,0.0,816,True,True,False,False,False,False,0.985584889470616,403,40.300000000000004,success,sources/idm_validation.csv
+IDM,0.0,817,True,True,False,False,False,False,0.9827663407410993,364,36.4,success,sources/idm_validation.csv
+IDM,0.0,818,False,False,False,True,False,False,0.2603292362628296,164,,out_of_road,sources/idm_validation.csv
+IDM,0.0,819,True,True,False,False,False,False,0.98983858790082,568,56.800000000000004,success,sources/idm_validation.csv
+IDM,0.0,820,True,True,False,False,False,False,0.9899913007010169,480,48.0,success,sources/idm_validation.csv
+IDM,0.0,821,True,True,False,False,False,False,0.9885484671204054,509,50.900000000000006,success,sources/idm_validation.csv
+IDM,0.0,822,True,True,False,False,False,False,0.9881530731703551,490,49.0,success,sources/idm_validation.csv
+IDM,0.0,823,True,True,False,False,False,False,0.982767036577815,340,34.0,success,sources/idm_validation.csv
+IDM,0.0,824,True,True,False,False,False,False,0.9853723931271431,413,41.300000000000004,success,sources/idm_validation.csv
+IDM,0.0,825,True,True,False,False,False,False,0.9858841849791824,401,40.1,success,sources/idm_validation.csv
+IDM,0.0,826,True,True,False,False,False,False,0.985013903173169,339,33.9,success,sources/idm_validation.csv
+IDM,0.0,827,True,True,False,False,False,False,0.9732936700237793,273,27.3,success,sources/idm_validation.csv
+IDM,0.0,828,True,True,False,False,False,False,0.9833393372849217,342,34.2,success,sources/idm_validation.csv
+IDM,0.0,829,True,True,False,False,False,False,0.9806626807191339,344,34.4,success,sources/idm_validation.csv
+IDM,0.0,830,True,True,False,False,False,False,0.9905512837698055,566,56.6,success,sources/idm_validation.csv
+IDM,0.0,831,True,True,False,False,False,False,0.9836331544130392,314,31.400000000000002,success,sources/idm_validation.csv
+IDM,0.0,832,True,True,False,False,False,False,0.9866170379497174,390,39.0,success,sources/idm_validation.csv
+IDM,0.0,833,True,True,False,False,False,False,0.9894104919221236,493,49.300000000000004,success,sources/idm_validation.csv
+IDM,0.0,834,True,True,False,False,False,False,0.9838521649581046,308,30.8,success,sources/idm_validation.csv
+IDM,0.0,835,True,True,False,False,False,False,0.9852561352109359,344,34.4,success,sources/idm_validation.csv
+IDM,0.0,836,True,True,False,False,False,False,0.9883720803419979,474,47.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,837,True,True,False,False,False,False,0.9860876778346884,409,40.900000000000006,success,sources/idm_validation.csv
+IDM,0.0,838,True,True,False,False,False,False,0.9860043783774779,357,35.7,success,sources/idm_validation.csv
+IDM,0.0,839,True,True,False,False,False,False,0.9871610206939376,490,49.0,success,sources/idm_validation.csv
+IDM,0.0,840,True,True,False,False,False,False,0.9877272044026263,480,48.0,success,sources/idm_validation.csv
+IDM,0.0,841,True,True,False,False,False,False,0.9867383060219735,386,38.6,success,sources/idm_validation.csv
+IDM,0.0,842,False,False,False,True,False,False,0.27573700612917784,97,,out_of_road,sources/idm_validation.csv
+IDM,0.0,843,True,True,False,False,False,False,0.9842062523591184,368,36.800000000000004,success,sources/idm_validation.csv
+IDM,0.0,844,True,True,False,False,False,False,0.9905887001758487,581,58.1,success,sources/idm_validation.csv
+IDM,0.0,845,True,True,False,False,False,False,0.9861728929979557,387,38.7,success,sources/idm_validation.csv
+IDM,0.0,846,True,True,False,False,False,False,0.9883639230148351,449,44.900000000000006,success,sources/idm_validation.csv
+IDM,0.0,847,True,True,False,False,False,False,0.9886637115464795,468,46.800000000000004,success,sources/idm_validation.csv
+IDM,0.0,848,False,False,False,True,False,False,0.9307205368342073,609,,out_of_road,sources/idm_validation.csv
+IDM,0.0,849,True,True,False,False,False,False,0.9867925314794471,437,43.7,success,sources/idm_validation.csv
+IDM,0.0,850,False,False,False,True,False,False,0.4550791890191121,263,,out_of_road,sources/idm_validation.csv
+IDM,0.0,851,True,True,False,False,False,False,0.9857036840152075,421,42.1,success,sources/idm_validation.csv
+IDM,0.0,852,True,True,False,False,False,False,0.9776112700327507,336,33.6,success,sources/idm_validation.csv
+IDM,0.0,853,False,False,False,True,False,False,0.23755425042446326,97,,out_of_road,sources/idm_validation.csv
+IDM,0.0,854,True,True,False,False,False,False,0.986018747154671,390,39.0,success,sources/idm_validation.csv
+IDM,0.0,855,True,True,False,False,False,False,0.9867178255122305,431,43.1,success,sources/idm_validation.csv
+IDM,0.0,856,True,True,False,False,False,False,0.9796415739808892,290,29.0,success,sources/idm_validation.csv
+IDM,0.0,857,True,True,False,False,False,False,0.9775555800292278,331,33.1,success,sources/idm_validation.csv
+IDM,0.0,858,True,True,False,False,False,False,0.9861495947948677,424,42.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,859,True,True,False,False,False,False,0.9877095999543039,452,45.2,success,sources/idm_validation.csv
+IDM,0.0,860,True,True,False,False,False,False,0.9830999411303281,316,31.6,success,sources/idm_validation.csv
+IDM,0.0,861,True,True,False,False,False,False,0.9878629921877958,479,47.900000000000006,success,sources/idm_validation.csv
+IDM,0.0,862,True,True,False,False,False,False,0.9869353317072534,434,43.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,863,True,True,False,False,False,False,0.9859559276815066,384,38.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,864,True,True,False,False,False,False,0.9868598683271235,420,42.0,success,sources/idm_validation.csv
+IDM,0.0,865,True,True,False,False,False,False,0.9872504571276688,436,43.6,success,sources/idm_validation.csv
+IDM,0.0,866,True,True,False,False,False,False,0.9886003405078934,492,49.2,success,sources/idm_validation.csv
+IDM,0.0,867,True,True,False,False,False,False,0.9877684066092495,466,46.6,success,sources/idm_validation.csv
+IDM,0.0,868,False,False,False,True,False,False,0.1335139344922051,93,,out_of_road,sources/idm_validation.csv
+IDM,0.0,869,True,True,False,False,False,False,0.9874777268996765,461,46.1,success,sources/idm_validation.csv
+IDM,0.0,870,True,True,False,False,False,False,0.9881834250626983,503,50.300000000000004,success,sources/idm_validation.csv
+IDM,0.0,871,True,True,False,False,False,False,0.9779867070567174,390,39.0,success,sources/idm_validation.csv
+IDM,0.0,872,True,True,False,False,False,False,0.9851227598765131,420,42.0,success,sources/idm_validation.csv
+IDM,0.0,873,True,True,False,False,False,False,0.9886629969474237,444,44.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,874,True,True,False,False,False,False,0.9859245719210922,358,35.800000000000004,success,sources/idm_validation.csv
+IDM,0.0,875,True,True,False,False,False,False,0.9882480899643425,484,48.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,876,True,True,False,False,False,False,0.9831274872146323,383,38.300000000000004,success,sources/idm_validation.csv
+IDM,0.0,877,True,True,False,False,False,False,0.9855289831613573,377,37.7,success,sources/idm_validation.csv
+IDM,0.0,878,True,True,False,False,False,False,0.984667887560147,370,37.0,success,sources/idm_validation.csv
+IDM,0.0,879,True,True,False,False,False,False,0.9864650348388933,401,40.1,success,sources/idm_validation.csv
+IDM,0.0,880,False,False,False,True,False,False,0.5607741075200398,392,,out_of_road,sources/idm_validation.csv
+IDM,0.0,881,False,False,False,True,False,False,0.6083724420545421,185,,out_of_road,sources/idm_validation.csv
+IDM,0.0,882,True,True,False,False,False,False,0.9881180114245607,437,43.7,success,sources/idm_validation.csv
+IDM,0.0,883,True,True,False,False,False,False,0.9905543807902915,596,59.6,success,sources/idm_validation.csv
+IDM,0.0,884,True,True,False,False,False,False,0.9861947832211463,429,42.900000000000006,success,sources/idm_validation.csv
+IDM,0.0,885,False,False,False,True,False,False,0.15888456233818812,97,,out_of_road,sources/idm_validation.csv
+IDM,0.0,886,True,True,False,False,False,False,0.9883818527282799,395,39.5,success,sources/idm_validation.csv
+IDM,0.0,887,False,False,False,True,False,False,0.1654008906465962,93,,out_of_road,sources/idm_validation.csv
+IDM,0.0,888,True,True,False,False,False,False,0.9907276382859278,607,60.7,success,sources/idm_validation.csv
+IDM,0.0,889,False,False,False,True,False,False,0.8918985589214673,386,,out_of_road,sources/idm_validation.csv
+IDM,0.0,890,False,False,False,True,False,False,0.5039522050260794,225,,out_of_road,sources/idm_validation.csv
+IDM,0.0,891,True,True,False,False,False,False,0.9847408494909831,440,44.0,success,sources/idm_validation.csv
+IDM,0.0,892,True,True,False,False,False,False,0.9894647305479841,487,48.7,success,sources/idm_validation.csv
+IDM,0.0,893,True,True,False,False,False,False,0.9870747836200549,380,38.0,success,sources/idm_validation.csv
+IDM,0.0,894,True,True,False,False,False,False,0.9877160997810389,511,51.1,success,sources/idm_validation.csv
+IDM,0.0,895,True,True,False,False,False,False,0.989040789125026,580,58.0,success,sources/idm_validation.csv
+IDM,0.0,896,True,True,False,False,False,False,0.9865491901322025,432,43.2,success,sources/idm_validation.csv
+IDM,0.0,897,True,True,False,False,False,False,0.9837968931312007,319,31.900000000000002,success,sources/idm_validation.csv
+IDM,0.0,898,True,True,False,False,False,False,0.9852040635931191,394,39.400000000000006,success,sources/idm_validation.csv
+IDM,0.0,899,True,True,False,False,False,False,0.9859015325097786,293,29.3,success,sources/idm_validation.csv
+Pretrained PPO expert,0.0,800,True,True,False,False,False,False,0.9848571530491856,275,27.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,801,True,True,False,False,False,False,0.9821959832693087,313,31.3,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,802,True,True,False,False,False,False,0.9837488105271766,336,33.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,803,True,True,False,False,False,False,0.988633883855038,361,36.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,804,True,True,False,False,False,False,0.988114773871713,345,34.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,805,True,True,False,False,False,False,0.9806271425965143,359,35.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,806,True,True,False,False,False,False,0.99028534804309,410,41.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,807,True,True,False,False,False,False,0.987767034728683,447,44.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,808,True,True,False,False,False,False,0.9875688035142817,413,41.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,809,True,True,False,False,False,False,0.9914799179253962,550,55.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,810,True,True,False,False,False,False,0.9872309576243845,358,35.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,811,True,True,False,False,False,False,0.9906346764900287,415,41.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,812,True,True,False,False,False,False,0.9851365894377356,286,28.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,813,True,True,False,False,False,False,0.9891460183279744,563,56.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,814,True,True,False,False,False,False,0.9824546467164185,340,34.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,815,True,True,False,False,False,False,0.9798834082213266,333,33.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,816,True,True,False,False,False,False,0.9857155919841826,349,34.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,817,True,True,False,False,False,False,0.9835492212531937,315,31.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,818,True,True,False,False,False,False,0.9906109337529954,492,49.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,819,True,True,False,False,False,False,0.9899107159818183,439,43.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,820,True,True,False,False,False,False,0.9891278215420432,407,40.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,821,True,True,False,False,False,False,0.9885976365627299,376,37.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,822,True,True,False,False,False,False,0.9892348380318395,463,46.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,823,True,True,False,False,False,False,0.983893185124735,322,32.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,824,True,True,False,False,False,False,0.9832018461841338,374,37.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,825,True,True,False,False,False,False,0.9856690950164927,374,37.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,826,True,True,False,False,False,False,0.9850540060483246,349,34.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,827,True,True,False,False,False,False,0.9754547784010887,266,26.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,828,True,True,False,False,False,False,0.9843359117658277,290,29.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,829,True,True,False,False,False,False,0.9830769295914021,428,42.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,830,True,True,False,False,False,False,0.9904423905579062,486,48.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,831,True,True,False,False,False,False,0.9824360731085932,291,29.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,832,True,True,False,False,False,False,0.9867662220834157,313,31.3,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,833,True,True,False,False,False,False,0.9898844275376609,383,38.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,834,True,True,False,False,False,False,0.9831841582688519,316,31.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,835,True,True,False,False,False,False,0.9860448954446209,296,29.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,836,True,True,False,False,False,False,0.9887921101203272,363,36.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,837,True,True,False,False,False,False,0.9870809974851665,340,34.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,838,True,True,False,False,False,False,0.9854903223668927,311,31.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,839,True,True,False,False,False,False,0.9879902159516467,417,41.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,840,True,True,False,False,False,False,0.9870197075192675,401,40.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,841,True,True,False,False,False,False,0.9856077159463159,309,30.900000000000002,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,842,True,True,False,False,False,False,0.9851111173629016,353,35.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,843,True,True,False,False,False,False,0.9860782968739035,320,32.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,844,True,True,False,False,False,False,0.9913044315503485,416,41.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,845,True,True,False,False,False,False,0.9862961181872315,330,33.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,846,True,True,False,False,False,False,0.9876333167541668,353,35.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,847,True,True,False,False,False,False,0.988753533614879,367,36.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,848,True,True,False,False,False,False,0.9918724296576112,509,50.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,849,True,True,False,False,False,False,0.9880655584970482,350,35.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,850,True,True,False,False,False,False,0.9923603793828075,441,44.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,851,True,True,False,False,False,False,0.9856056118213155,335,33.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,852,True,True,False,False,False,False,0.9792661718717195,350,35.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,853,True,True,False,False,False,False,0.9889839735519932,356,35.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,854,True,True,False,False,False,False,0.9847875063029151,313,31.3,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,855,True,True,False,False,False,False,0.9873271298489672,364,36.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,856,True,True,False,False,False,False,0.9818713401119904,251,25.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,857,True,True,False,False,False,False,0.9794883972782777,347,34.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,858,True,True,False,False,False,False,0.9858915834037117,331,33.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,859,True,True,False,False,False,False,0.9872140855295696,339,33.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,860,True,True,False,False,False,False,0.9857068486011769,304,30.400000000000002,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,861,True,True,False,False,False,False,0.9924404025576564,508,50.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,862,True,True,False,False,False,False,0.9873226793377661,372,37.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,863,True,True,False,False,False,False,0.9857857385215203,331,33.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,864,True,True,False,False,False,False,0.9876342359662065,329,32.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,865,True,True,False,False,False,False,0.9877118471217099,327,32.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,866,True,True,False,False,False,False,0.9896259662825464,405,40.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,867,True,True,False,False,False,False,0.9878224323846675,386,38.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,868,True,True,False,False,False,False,0.9924394665152537,599,59.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,869,True,True,False,False,False,False,0.9886571799163288,362,36.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,870,True,True,False,False,False,False,0.988935871799102,380,38.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,871,True,True,False,False,False,False,0.9788516877790603,409,40.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,872,True,True,False,False,False,False,0.9916915845995964,479,47.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,873,True,True,False,False,False,False,0.9890889070309155,404,40.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,874,True,True,False,False,False,False,0.9883280579230889,307,30.700000000000003,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,875,True,True,False,False,False,False,0.9886772722794661,349,34.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,876,True,True,False,False,False,False,0.9920428585615146,457,45.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,877,True,True,False,False,False,False,0.98585313758198,387,38.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,878,True,True,False,False,False,False,0.9851083425064554,315,31.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,879,True,True,False,False,False,False,0.9854533197820309,322,32.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,880,True,True,False,False,False,False,0.992363300618614,597,59.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,881,True,True,False,False,False,False,0.9842898083983272,322,32.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,882,True,True,False,False,False,False,0.9881243243667955,381,38.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,883,True,True,False,False,False,False,0.9909579092949435,421,42.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,884,True,True,False,False,False,False,0.9891501666143132,417,41.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,885,True,True,False,False,False,False,0.99307938516637,433,43.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,886,True,True,False,False,False,False,0.9873374342491092,325,32.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,887,False,False,False,True,False,False,0.16686986140348473,93,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,888,True,True,False,False,False,False,0.9902883289002513,492,49.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,889,True,True,False,False,False,False,0.9868875927473031,427,42.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,890,True,True,False,False,False,False,0.9874756109986212,466,46.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,891,True,True,False,False,False,False,0.9853487776221294,381,38.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,892,True,True,False,False,False,False,0.9887241142042481,396,39.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,893,True,True,False,False,False,False,0.9879525083545578,324,32.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,894,False,False,False,True,False,False,0.4857511069082759,220,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,895,True,True,False,False,False,False,0.9914301192023504,480,48.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,896,True,True,False,False,False,False,0.9878317705321145,422,42.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,897,True,True,False,False,False,False,0.9824994184994656,299,29.900000000000002,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,898,True,True,False,False,False,False,0.9876682260755599,346,34.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.0,899,True,True,False,False,False,False,0.9833994142469867,308,30.8,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,800,True,True,False,False,False,False,0.9841636586339774,328,32.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,801,True,True,False,False,False,False,0.9811936065991573,347,34.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,802,True,True,False,False,False,False,0.983474627154174,353,35.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,803,False,False,True,False,False,False,0.6913286368949354,255,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,804,True,True,False,False,False,False,0.9880484156005909,355,35.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,805,True,True,False,False,False,False,0.9809312630986285,371,37.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,806,True,True,False,False,False,False,0.9901366913453148,509,50.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,807,True,True,False,False,False,False,0.9884247857014048,462,46.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,808,True,True,False,False,False,False,0.9881182162989951,448,44.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,809,True,True,False,False,False,False,0.9924490673625506,635,63.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,810,True,True,False,False,False,False,0.9868922646712741,357,35.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,811,False,False,True,False,False,False,0.8680179116089867,473,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,812,True,True,False,False,False,False,0.9841610572664927,292,29.200000000000003,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,813,True,True,False,False,False,False,0.990176461011608,554,55.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,814,True,True,False,False,False,False,0.9816865835097139,361,36.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,815,True,True,False,False,False,False,0.97999849609704,357,35.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,816,True,True,False,False,False,False,0.9848189024131199,331,33.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,817,True,True,False,False,False,False,0.9843303988771487,344,34.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,818,True,True,False,False,False,False,0.9899919448977503,616,61.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,819,True,True,False,False,False,False,0.9895263149725265,473,47.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,820,True,True,False,False,False,False,0.9896070243335844,413,41.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,821,True,True,False,False,False,False,0.9887843185208556,489,48.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,822,True,True,False,False,False,False,0.9883953758224742,462,46.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,823,True,True,False,False,False,False,0.9853261478090971,337,33.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,824,True,True,False,False,False,False,0.984179894896733,395,39.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,825,True,True,False,False,False,False,0.9869042714832794,381,38.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,826,True,True,False,False,False,False,0.9841840462159651,342,34.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,827,True,True,False,False,False,False,0.9754547784010887,266,26.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,828,True,True,False,False,False,False,0.9823295199093078,302,30.200000000000003,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,829,False,False,True,False,False,False,0.8042866826924382,330,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,830,True,True,False,False,False,False,0.9893534970538438,520,52.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,831,True,True,False,False,False,False,0.9835641270913158,295,29.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,832,True,True,False,False,False,False,0.984669929277729,338,33.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,833,True,True,False,False,False,False,0.988457546561091,402,40.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,834,True,True,False,False,False,False,0.9813283469147417,317,31.700000000000003,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,835,True,True,False,False,False,False,0.9852976443146233,296,29.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,836,True,True,False,False,False,False,0.9889912128637044,456,45.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,837,True,True,False,False,False,False,0.9859914686794508,369,36.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,838,True,True,False,False,False,False,0.9870525799667866,347,34.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,839,True,True,False,False,False,False,0.9868859831850598,458,45.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,840,True,True,False,False,False,False,0.988126642840265,452,45.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,841,True,True,False,False,False,False,0.9852228076223783,377,37.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,842,True,True,False,False,False,False,0.9854286964292802,356,35.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,843,True,True,False,False,False,False,0.984276838811053,371,37.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,844,True,True,False,False,False,False,0.9904464296515227,522,52.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,845,True,True,False,False,False,False,0.9857646743806597,386,38.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,846,False,False,True,False,False,False,0.17890108249843018,89,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,847,True,True,False,False,False,False,0.9877187193950053,457,45.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,848,False,False,True,False,False,False,0.8511026347863522,489,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,849,True,True,False,False,False,False,0.9869928606995115,396,39.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,850,False,False,False,True,False,False,0.5704723928363092,291,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,851,True,True,False,False,False,False,0.9869802572972866,397,39.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,852,True,True,False,False,False,False,0.9781126849770817,365,36.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,853,True,True,False,False,False,False,0.9899452328133622,364,36.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,854,True,True,False,False,False,False,0.9851035920067459,362,36.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,855,True,True,False,False,False,False,0.986405645210751,406,40.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,856,True,True,False,False,False,False,0.9808742899189459,284,28.400000000000002,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,857,True,True,False,False,False,False,0.9786330505065249,347,34.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,858,True,True,False,False,False,False,0.9862885884372564,428,42.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,859,True,True,False,False,False,False,0.988398683704974,427,42.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,860,True,True,False,False,False,False,0.9857068486011769,304,30.400000000000002,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,861,True,True,False,False,False,False,0.9906168433902903,539,53.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,862,True,True,False,False,False,False,0.9869458628242603,407,40.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,863,True,True,False,False,False,False,0.9853829372532553,392,39.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,864,True,True,False,False,False,False,0.9869403906063152,349,34.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,865,True,True,False,False,False,False,0.9878903341613373,361,36.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,866,True,True,False,False,False,False,0.9896303366461777,406,40.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,867,True,True,False,False,False,False,0.9870316086065709,395,39.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,868,True,True,False,False,False,False,0.9917148648675264,671,67.10000000000001,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,869,True,True,False,False,False,False,0.9876692037092939,418,41.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,870,True,True,False,False,False,False,0.9885496471154717,439,43.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,871,True,True,False,False,False,False,0.9789024149430235,443,44.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,872,True,True,False,False,False,False,0.9910890904137826,465,46.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,873,True,True,False,False,False,False,0.9893540917237281,411,41.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,874,True,True,False,False,False,False,0.9875375906439053,315,31.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,875,True,True,False,False,False,False,0.9876460012168967,405,40.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,876,False,False,False,True,False,False,0.5902931856898684,220,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,877,True,True,False,False,False,False,0.9860405251686403,399,39.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,878,True,True,False,False,False,False,0.9851083425064554,315,31.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,879,True,True,False,False,False,False,0.986264446515566,377,37.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,880,True,True,False,False,False,False,0.9931720036561036,647,64.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,881,True,True,False,False,False,False,0.9828331126529659,336,33.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,882,False,False,True,False,False,False,0.8563838831978444,359,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,883,True,True,False,False,False,False,0.9914777559235493,533,53.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,884,True,True,False,False,False,False,0.9876020436803167,409,40.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,885,True,True,False,False,False,False,0.9928501739646775,465,46.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,886,True,True,False,False,False,False,0.9888276633405582,374,37.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,887,False,False,False,True,False,False,0.16686986140348473,93,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,888,True,True,False,False,False,False,0.990647392874713,583,58.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,889,True,True,False,False,False,False,0.9858578952391648,453,45.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,890,True,True,False,False,False,False,0.9873120197054455,459,45.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,891,True,True,False,False,False,False,0.9853803755300569,394,39.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,892,True,True,False,False,False,False,0.9896735051140166,428,42.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,893,True,True,False,False,False,False,0.9881184868115467,363,36.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,894,False,False,False,True,False,False,0.4860434311034592,255,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,895,True,True,False,False,False,False,0.9905270076777518,471,47.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,896,True,True,False,False,False,False,0.986797212805815,461,46.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,897,True,True,False,False,False,False,0.9828318168096791,330,33.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,898,True,True,False,False,False,False,0.988827401955748,371,37.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.05,899,True,True,False,False,False,False,0.9859779043441809,322,32.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,800,True,True,False,False,False,False,0.986129414012283,329,32.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,801,True,True,False,False,False,False,0.9824152980551185,343,34.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,802,False,False,True,False,False,False,0.5571767915974013,204,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,803,True,True,False,False,False,False,0.989608847342887,475,47.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,804,True,True,False,False,False,False,0.9873923750338495,425,42.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,805,True,True,False,False,False,False,0.9812696802223168,382,38.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,806,True,True,False,False,False,False,0.9898270503112397,611,61.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,807,True,True,False,False,False,False,0.9894983616229217,456,45.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,808,False,False,True,False,False,False,0.42849451094323654,243,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,809,True,True,False,False,False,False,0.9919232828219587,853,85.30000000000001,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,810,True,True,False,False,False,False,0.9862768653280565,413,41.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,811,True,True,False,False,False,False,0.989549275031301,608,60.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,812,True,True,False,False,False,False,0.9843692314954018,347,34.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,813,True,True,False,False,False,False,0.9906592305614056,580,58.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,814,True,True,False,False,False,False,0.9811411864266466,381,38.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,815,True,True,False,False,False,False,0.9787499033639392,356,35.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,816,True,True,False,False,False,False,0.9855934702982556,354,35.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,817,True,True,False,False,False,False,0.9848158416544721,364,36.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,818,True,True,False,False,False,False,0.9912808516686297,587,58.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,819,True,True,False,False,False,False,0.9904814912653868,601,60.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,820,True,True,False,False,False,False,0.9899505536605248,421,42.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,821,True,True,False,False,False,False,0.9889760526480983,550,55.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,822,False,False,True,False,False,False,0.1536825454386399,83,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,823,True,True,False,False,False,False,0.9829410156286563,325,32.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,824,True,True,False,False,False,False,0.983679412368876,452,45.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,825,True,True,False,False,False,False,0.9866271599159534,422,42.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,826,True,True,False,False,False,False,0.9836637033422008,359,35.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,827,True,True,False,False,False,False,0.9764167958363466,254,25.400000000000002,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,828,True,True,False,False,False,False,0.9830016986935527,332,33.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,829,False,False,True,False,False,False,0.809409185013067,369,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,830,False,False,True,False,False,False,0.8933089127972585,532,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,831,True,True,False,False,False,False,0.9810948815783326,353,35.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,832,True,True,False,False,False,False,0.9851886589700232,385,38.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,833,False,False,True,False,False,False,0.9288811227320971,398,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,834,True,True,False,False,False,False,0.9803674421646977,346,34.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,835,True,True,False,False,False,False,0.984403562026472,330,33.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,836,True,True,False,False,False,False,0.9905815266027336,474,47.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,837,True,True,False,False,False,False,0.9871681328748427,437,43.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,838,False,False,True,False,False,False,0.8239401423627156,304,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,839,True,True,False,False,False,False,0.98749027969037,460,46.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,840,True,True,False,False,False,False,0.9882910483980757,458,45.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,841,False,False,True,False,False,False,0.23507860014263893,93,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,842,True,True,False,False,False,False,0.9873386921805956,364,36.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,843,True,True,False,False,False,False,0.9848007996167585,393,39.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,844,True,True,False,False,False,False,0.9902731800778323,530,53.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,845,True,True,False,False,False,False,0.9846321864724337,369,36.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,846,False,False,True,False,False,False,0.16990877209381178,89,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,847,True,True,False,False,False,False,0.9874933028139129,466,46.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,848,False,False,True,False,False,False,0.8617585351093803,499,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,849,True,True,False,False,False,False,0.986830790479628,424,42.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,850,False,False,True,False,False,False,0.5211196449442305,291,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,851,True,True,False,False,False,False,0.9866219351311121,435,43.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,852,True,True,False,False,False,False,0.9789523238934964,376,37.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,853,True,True,False,False,False,False,0.9890204983203698,403,40.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,854,True,True,False,False,False,False,0.984795496432052,404,40.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,855,True,True,False,False,False,False,0.9860077806968239,443,44.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,856,True,True,False,False,False,False,0.9815731350899662,322,32.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,857,True,True,False,False,False,False,0.9788830498101941,389,38.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,858,True,True,False,False,False,False,0.9868402857673159,429,42.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,859,True,True,False,False,False,False,0.9880641462520311,498,49.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,860,True,True,False,False,False,False,0.9835021810035892,308,30.8,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,861,False,False,True,False,False,False,0.8373112477398917,453,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,862,True,True,False,False,False,False,0.9868173872172972,430,43.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,863,True,True,False,False,False,False,0.9855806597725308,409,40.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,864,False,False,True,False,False,False,0.2005809535134103,86,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,865,True,True,False,False,False,False,0.9874077849113133,412,41.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,866,True,True,False,False,False,False,0.9883131924728431,449,44.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,867,True,True,False,False,False,False,0.9883802826523996,512,51.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,868,True,True,False,False,False,False,0.9918818868921048,677,67.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,869,True,True,False,False,False,False,0.9873000644655475,509,50.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,870,True,True,False,False,False,False,0.9891368021049435,466,46.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,871,True,True,False,False,False,False,0.9805242120667739,452,45.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,872,True,True,False,False,False,False,0.988613273791315,524,52.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,873,True,True,False,False,False,False,0.989557473772414,463,46.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,874,True,True,False,False,False,False,0.9863384008913926,365,36.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,875,True,True,False,False,False,False,0.9888447130033445,449,44.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,876,False,False,False,True,False,False,0.5903106559885184,220,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,877,True,True,False,False,False,False,0.9847691768505619,423,42.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,878,False,False,True,False,False,False,0.21995261836954294,86,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,879,False,False,True,False,False,False,0.21107950504179943,101,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,880,True,True,False,False,False,False,0.9923980686824285,744,74.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,881,False,False,True,False,False,False,0.2974931692937707,101,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,882,True,True,False,False,False,False,0.9865820375571063,441,44.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,883,True,True,False,False,False,False,0.9916959809946714,538,53.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,884,False,False,True,False,False,False,0.6391368947774966,306,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,885,True,True,False,False,False,False,0.992869497045681,539,53.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,886,True,True,False,False,False,False,0.988752433298118,364,36.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,887,False,False,False,True,False,False,0.1672758790445855,90,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,888,True,True,False,False,False,False,0.9898245746534545,588,58.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,889,False,False,True,False,False,False,0.8057437469709382,389,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,890,True,True,False,False,False,False,0.9867620683690113,469,46.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,891,True,True,False,False,False,False,0.9865947388713121,422,42.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,892,True,True,False,False,False,False,0.9887725742859987,539,53.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,893,True,True,False,False,False,False,0.9874057418792899,433,43.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,894,False,False,False,True,False,False,0.4858500030479994,256,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,895,True,True,False,False,False,False,0.9918453441849753,560,56.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,896,True,True,False,False,False,False,0.9869641823843228,471,47.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,897,True,True,False,False,False,False,0.983352291459559,314,31.400000000000002,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,898,True,True,False,False,False,False,0.9869254083444818,438,43.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.1,899,True,True,False,False,False,False,0.9844422871728099,301,30.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,800,True,True,False,False,False,False,0.9846618575299178,511,51.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,801,False,False,True,False,False,False,0.24469165460321288,100,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,802,False,False,True,False,False,False,0.5594275628530992,236,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,803,False,False,False,False,True,True,0.7205982276086667,1000,,timeout,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,804,True,True,False,False,False,False,0.9889747853735424,496,49.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,805,True,True,False,False,False,False,0.9820729537939039,460,46.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,806,False,False,False,False,True,True,0.3184896101950893,1000,,timeout,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,807,False,False,True,False,False,False,0.861661619076746,506,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,808,False,False,True,False,False,False,0.6323416861546174,479,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,809,False,False,True,False,False,False,0.0987986953014784,101,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,810,True,True,False,False,False,False,0.9863813304242046,604,60.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,811,True,True,False,False,False,False,0.9908920840850841,788,78.80000000000001,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,812,True,True,False,False,False,False,0.9836251979120003,449,44.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,813,False,False,False,False,True,False,0.7607553838437016,1000,,timeout,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,814,True,True,False,False,False,False,0.9807039940682872,448,44.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,815,True,True,False,False,False,False,0.9791969381970844,358,35.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,816,False,False,False,False,True,True,0.7224044416731931,1000,,timeout,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,817,True,True,False,False,False,False,0.9831652596989822,441,44.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,818,False,False,True,False,False,False,0.6801397656263315,503,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,819,False,False,True,False,False,False,0.5646519479988407,364,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,820,False,False,True,False,False,False,0.7039500359977846,298,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,821,False,False,False,False,True,True,0.41419084531969697,1000,,timeout,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,822,False,False,True,False,False,False,0.15362547422242284,84,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,823,True,True,False,False,False,False,0.9831149391025092,407,40.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,824,True,True,False,False,False,False,0.9850482499133572,483,48.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,825,False,False,False,True,False,False,0.5792712113811853,280,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,826,False,False,False,True,False,False,0.33055513200073533,145,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,827,True,True,False,False,False,False,0.9765303953022353,292,29.200000000000003,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,828,True,True,False,False,False,False,0.982813295770394,492,49.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,829,False,False,True,False,False,False,0.24786207000572053,120,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,830,False,False,True,False,False,False,0.7845368685003149,581,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,831,True,True,False,False,False,False,0.9833664751789684,458,45.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,832,False,False,False,True,False,False,0.8749673259831966,493,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,833,True,True,False,False,False,False,0.9896507861233108,537,53.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,834,True,True,False,False,False,False,0.981398714425152,339,33.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,835,True,True,False,False,False,False,0.9860034289971144,379,37.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,836,False,False,False,True,False,False,0.7654819933524122,346,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,837,False,False,False,False,True,True,0.4776299653761098,1000,,timeout,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,838,False,False,True,False,False,False,0.8243452367702444,372,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,839,False,False,True,False,False,False,0.6328505476905876,349,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,840,True,True,False,False,False,False,0.9869817114999929,617,61.7,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,841,False,False,True,False,False,False,0.2155330602620012,90,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,842,True,True,False,False,False,False,0.9847476112003012,379,37.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,843,True,True,False,False,False,False,0.9854561180555114,539,53.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,844,True,True,False,False,False,False,0.990549638465388,746,74.60000000000001,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,845,False,False,False,True,False,False,0.6895229590538887,286,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,846,False,False,True,False,False,False,0.18150524453853165,89,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,847,False,False,True,False,False,False,0.7100563420662934,453,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,848,False,False,True,False,False,False,0.4499940079355747,281,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,849,True,True,False,False,False,False,0.9878408163507241,464,46.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,850,False,False,True,False,False,False,0.4784351427730235,328,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,851,False,False,True,False,False,False,0.8377476959461466,468,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,852,True,True,False,False,False,False,0.9786880770240369,359,35.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,853,True,True,False,False,False,False,0.9884176746023672,459,45.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,854,True,True,False,False,False,False,0.9849574867882434,489,48.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,855,True,True,False,False,False,False,0.9867504299736973,574,57.400000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,856,True,True,False,False,False,False,0.9827283248693884,355,35.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,857,False,False,True,False,False,False,0.5183649505350084,179,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,858,True,True,False,False,False,False,0.9862770807864855,532,53.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,859,True,True,False,False,False,False,0.9869066888622017,954,95.4,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,860,False,False,True,False,False,False,0.5038803670907346,169,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,861,True,True,False,False,False,False,0.9903693770119737,626,62.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,862,True,True,False,False,False,False,0.9863762575667905,645,64.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,863,True,True,False,False,False,False,0.9868253489455251,518,51.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,864,False,False,True,False,False,False,0.19568924702911678,89,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,865,False,False,True,False,False,False,0.7751514745765193,388,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,866,False,False,True,False,False,False,0.5047355454141991,237,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,867,True,True,False,False,False,False,0.9889356091843807,516,51.6,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,868,False,False,True,False,False,False,0.8336687483801515,585,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,869,True,True,False,False,False,False,0.9871218575879421,575,57.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,870,False,False,False,False,True,True,0.6356749445849936,1000,,timeout,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,871,True,True,False,False,False,False,0.9798395533762531,478,47.800000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,872,True,True,False,False,False,False,0.9891121522385926,652,65.2,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,873,True,True,False,False,False,False,0.9889695779615116,509,50.900000000000006,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,874,True,True,False,False,False,False,0.9850594967738403,453,45.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,875,True,True,False,False,False,False,0.9887685057746562,591,59.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,876,False,False,False,True,False,False,0.5907899473418139,261,,out_of_road,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,877,True,True,False,False,False,False,0.9867566785375852,433,43.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,878,False,False,True,False,False,False,0.21182678359164978,87,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,879,False,False,True,False,False,False,0.18035864558009734,101,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,880,False,False,True,False,False,False,0.9752852027396574,986,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,881,False,False,True,False,False,False,0.286702124449823,102,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,882,True,True,False,False,False,False,0.9889303027327583,465,46.5,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,883,False,False,True,False,False,False,0.5415506999807149,313,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,884,False,False,True,False,False,False,0.16735990893333444,88,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,885,False,False,True,False,False,False,0.5878851537429773,323,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,886,True,True,False,False,False,False,0.9882937596538766,430,43.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,887,False,False,True,False,False,False,0.5419986345501241,348,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,888,False,False,True,False,False,False,0.8180702789500603,607,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,889,True,True,False,False,False,False,0.9871496902395637,683,68.3,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,890,False,False,True,False,False,False,0.1590847785105034,79,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,891,True,True,False,False,False,False,0.9853867187962624,553,55.300000000000004,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,892,False,False,True,False,False,False,0.4307674575087202,223,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,893,True,True,False,False,False,False,0.9884146906751257,551,55.1,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,894,True,True,False,False,False,False,0.9925038221686204,799,79.9,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,895,False,False,True,False,False,False,0.13503703767150602,91,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,896,False,False,True,False,False,False,0.1670233369089881,84,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,897,False,False,True,False,False,False,0.8006678864514052,295,,crash_vehicle,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,898,True,True,False,False,False,False,0.9869072584273356,480,48.0,success,sources/pretrained_expert_validation.csv
+Pretrained PPO expert,0.2,899,True,True,False,False,False,False,0.9837802431788542,306,30.6,success,sources/pretrained_expert_validation.csv
