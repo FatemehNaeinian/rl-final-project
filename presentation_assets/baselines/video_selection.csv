@@ -1,9 +1,41 @@
 controller,controller_slug,density,seed,expected_outcome,expected_destination_success,expected_any_collision,expected_out_of_road,expected_timeout,expected_steps,expected_route_completion,relative_video_path
 IDM,idm,0.0,800,success,True,False,False,False,365,0.9858131220690107,videos/idm/density_0.00_seed_800.mp4
 Pretrained PPO expert,pretrained_expert,0.0,800,success,True,False,False,False,275,0.9848571530491856,videos/pretrained_expert/density_0.00_seed_800.mp4
+IDM,idm,0.0,801,success,True,False,False,False,350,0.9825584409113226,videos/idm/density_0.00_seed_801.mp4
+Pretrained PPO expert,pretrained_expert,0.0,801,success,True,False,False,False,313,0.9821959832693087,videos/pretrained_expert/density_0.00_seed_801.mp4
+IDM,idm,0.0,802,success,True,False,False,False,361,0.9820508397880371,videos/idm/density_0.00_seed_802.mp4
+Pretrained PPO expert,pretrained_expert,0.0,802,success,True,False,False,False,336,0.9837488105271766,videos/pretrained_expert/density_0.00_seed_802.mp4
+IDM,idm,0.0,803,success,True,False,False,False,496,0.9889228706966016,videos/idm/density_0.00_seed_803.mp4
+Pretrained PPO expert,pretrained_expert,0.0,803,success,True,False,False,False,361,0.988633883855038,videos/pretrained_expert/density_0.00_seed_803.mp4
+IDM,idm,0.0,804,success,True,False,False,False,404,0.9878137546133754,videos/idm/density_0.00_seed_804.mp4
+Pretrained PPO expert,pretrained_expert,0.0,804,success,True,False,False,False,345,0.988114773871713,videos/pretrained_expert/density_0.00_seed_804.mp4
 IDM,idm,0.05,800,success,True,False,False,False,365,0.9848215544778204,videos/idm/density_0.05_seed_800.mp4
 Pretrained PPO expert,pretrained_expert,0.05,800,success,True,False,False,False,328,0.9841636586339774,videos/pretrained_expert/density_0.05_seed_800.mp4
+IDM,idm,0.05,801,success,True,False,False,False,350,0.9825584409113226,videos/idm/density_0.05_seed_801.mp4
+Pretrained PPO expert,pretrained_expert,0.05,801,success,True,False,False,False,347,0.9811936065991573,videos/pretrained_expert/density_0.05_seed_801.mp4
+IDM,idm,0.05,802,crash_vehicle,False,True,False,False,215,0.5693255748107732,videos/idm/density_0.05_seed_802.mp4
+Pretrained PPO expert,pretrained_expert,0.05,802,success,True,False,False,False,353,0.983474627154174,videos/pretrained_expert/density_0.05_seed_802.mp4
+IDM,idm,0.05,803,success,True,False,False,False,507,0.9884621007010778,videos/idm/density_0.05_seed_803.mp4
+Pretrained PPO expert,pretrained_expert,0.05,803,crash_vehicle,False,True,False,False,255,0.6913286368949354,videos/pretrained_expert/density_0.05_seed_803.mp4
+IDM,idm,0.05,804,crash_vehicle,False,True,False,False,346,0.844453414898204,videos/idm/density_0.05_seed_804.mp4
+Pretrained PPO expert,pretrained_expert,0.05,804,success,True,False,False,False,355,0.9880484156005909,videos/pretrained_expert/density_0.05_seed_804.mp4
 IDM,idm,0.1,800,success,True,False,False,False,366,0.986615854752045,videos/idm/density_0.10_seed_800.mp4
 Pretrained PPO expert,pretrained_expert,0.1,800,success,True,False,False,False,329,0.986129414012283,videos/pretrained_expert/density_0.10_seed_800.mp4
+IDM,idm,0.1,801,success,True,False,False,False,351,0.9812530449181313,videos/idm/density_0.10_seed_801.mp4
+Pretrained PPO expert,pretrained_expert,0.1,801,success,True,False,False,False,343,0.9824152980551185,videos/pretrained_expert/density_0.10_seed_801.mp4
+IDM,idm,0.1,802,crash_vehicle,False,True,False,False,211,0.5585148181651878,videos/idm/density_0.10_seed_802.mp4
+Pretrained PPO expert,pretrained_expert,0.1,802,crash_vehicle,False,True,False,False,204,0.5571767915974013,videos/pretrained_expert/density_0.10_seed_802.mp4
+IDM,idm,0.1,803,success,True,False,False,False,497,0.9901903078001506,videos/idm/density_0.10_seed_803.mp4
+Pretrained PPO expert,pretrained_expert,0.1,803,success,True,False,False,False,475,0.989608847342887,videos/pretrained_expert/density_0.10_seed_803.mp4
+IDM,idm,0.1,804,crash_vehicle,False,True,False,False,342,0.8195804509316993,videos/idm/density_0.10_seed_804.mp4
+Pretrained PPO expert,pretrained_expert,0.1,804,success,True,False,False,False,425,0.9873923750338495,videos/pretrained_expert/density_0.10_seed_804.mp4
+IDM,idm,0.2,800,success,True,False,False,False,472,0.9859062937741868,videos/idm/density_0.20_seed_800.mp4
+Pretrained PPO expert,pretrained_expert,0.2,800,success,True,False,False,False,511,0.9846618575299178,videos/pretrained_expert/density_0.20_seed_800.mp4
+IDM,idm,0.2,801,success,True,False,False,False,366,0.9831170148451123,videos/idm/density_0.20_seed_801.mp4
+Pretrained PPO expert,pretrained_expert,0.2,801,crash_vehicle,False,True,False,False,100,0.24469165460321288,videos/pretrained_expert/density_0.20_seed_801.mp4
 IDM,idm,0.2,802,crash_vehicle,False,True,False,False,209,0.5545260660885382,videos/idm/density_0.20_seed_802.mp4
 Pretrained PPO expert,pretrained_expert,0.2,802,crash_vehicle,False,True,False,False,236,0.5594275628530992,videos/pretrained_expert/density_0.20_seed_802.mp4
+IDM,idm,0.2,803,timeout,False,False,False,True,1000,0.7380252345039244,videos/idm/density_0.20_seed_803.mp4
+Pretrained PPO expert,pretrained_expert,0.2,803,timeout,False,False,False,True,1000,0.7205982276086667,videos/pretrained_expert/density_0.20_seed_803.mp4
+IDM,idm,0.2,804,success,True,False,False,False,412,0.9873031060669022,videos/idm/density_0.20_seed_804.mp4
+Pretrained PPO expert,pretrained_expert,0.2,804,success,True,False,False,False,496,0.9889747853735424,videos/pretrained_expert/density_0.20_seed_804.mp4

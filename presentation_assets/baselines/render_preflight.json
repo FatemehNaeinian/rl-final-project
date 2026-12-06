@@ -21,6 +21,7 @@
     "avg_frame_rate": "10/1",
     "bytes": 17977,
     "codec_name": "h264",
+    "duration": "0.100000",
     "frames": 1,
     "height": 360,
     "nb_frames": "1",

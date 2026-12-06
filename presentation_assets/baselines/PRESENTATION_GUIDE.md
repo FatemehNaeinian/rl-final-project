@@ -9,7 +9,7 @@ Both published sheets use 100 validation seeds (800–899) at each density 0.00,
 
 ## How to present the videos
 
-Each MP4 is a fresh deterministic replay of a preselected recorded validation case. It preserves the original controller and scenario configuration while adding only an offscreen RGB camera and optional top-down inset. The replay index compares outcome, steps, and route completion to the source record. `exact_match` confirms those fields matched; any other status is explicitly a separate execution and does not change the result sheet.
+The presentation panel contains 40 videos: seeds 800–804, all four densities, and both controllers. Each MP4 is a fresh deterministic replay of a preselected recorded validation case. It preserves the original controller and scenario configuration while adding only an offscreen RGB camera and optional top-down inset. The replay index compares outcome, steps, and route completion to the source record. `exact_match` confirms those fields matched; any other status is explicitly a separate execution and does not change the result sheet.
 
 The renderer captures every 0.1-second environment decision and encodes at 10 FPS. Videos are H.264/yuv420p, 640×360, with the ego view as the primary image.
 
@@ -32,7 +32,9 @@ find presentation_assets/baselines/videos -type f -name '*.mp4' -print
 ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,pix_fmt,width,height,avg_frame_rate,nb_frames -of default=nw=1 presentation_assets/baselines/videos/idm/density_0.00_seed_800.mp4
 ```
 
-The preflight and each replay reject anything other than NVIDIA offscreen EGL/headless rendering. Do not publish unless `render_preflight.json` says `passed`, `--verify-only` reports eight videos, and `videos/index.csv` has been reviewed for replay mismatches.
+The preflight and each replay reject anything other than NVIDIA offscreen EGL/headless rendering. Do not publish unless `render_preflight.json` says `passed`, `--verify-only` reports 40 videos, and `videos/index.csv` has been reviewed for replay mismatches.
+
+The renderer is resumable: it decodes and reuses a previously indexed MP4, renders only missing cases, and atomically updates `videos/index.csv` after each validated replay. Rerun the same render command after an interruption; do not delete the eight already verified videos.
 
 ## Files
 
