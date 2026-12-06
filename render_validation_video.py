@@ -5,11 +5,13 @@ import json
 import logging
 from pathlib import Path
 import tempfile
+from unittest.mock import patch
 
 import cv2
 import imageio_ffmpeg
 import numpy as np
 from metadrive.component.sensors.rgb_camera import RGBCamera
+from metadrive.constants import TerrainProperty
 from metadrive.envs.metadrive_env import MetaDriveEnv
 from metadrive.obs.state_obs import LidarStateObservation
 from panda3d.core import loadPrcFileData
@@ -30,9 +32,12 @@ def render(seed, density, output):
     config.update(start_seed=800, num_scenarios=100, log_level=logging.ERROR,
                   image_observation=True, agent_observation=LidarStateObservation,
                   sensors={"rgb_camera": (RGBCamera, *SIZE)}, show_interface=False)
-    env = MetaDriveEnv(config)
     output.mkdir(parents=True, exist_ok=True)
     with ExitStack() as stack:
+        # This value only rasterizes the visual terrain mask. Keeping the native
+        # 2,048 m map extent preserves the road geometry and simulation bounds.
+        stack.enter_context(patch.object(TerrainProperty, "get_semantic_map_pixel_per_meter", return_value=6))
+        env = MetaDriveEnv(config)
         stack.callback(env.close)
         temp = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=output)))
         # NPZ members are decompressed on every lookup. Load each replay field once.
