@@ -1,16 +1,21 @@
-# Presentation baseline assets
+# Presentation package — IDM and selected PPO controller
 
-- [Evaluation sheet](EVALUATION_RESULTS.md)
-- [Per-density summary](evaluation_summary.csv)
-- [Verified per-episode records](evaluation_episodes.csv)
-- [Official expert model card](OFFICIAL_PRETRAINED_EXPERT_MODEL_CARD.md)
-- [Presentation guide](PRESENTATION_GUIDE.md)
-- [Source provenance](source_provenance.json)
-- [Video index](videos/index.csv)
+> **Our PPO baseline uses MetaDrive's publicly released pretrained PPO expert. We integrated it into our shared benchmark and evaluated it across four traffic densities.**
+
+## Start here
+
+- [PPO expert model card](PPO_EXPERT_MODEL_CARD.md): provenance, actual actor, observation/action contract, evaluation behavior, and limitations.
+- [PPO presentation guide](PPO_PRESENTATION_GUIDE.md): compact six-slide outline and speaker notes.
+- [Evaluation results](EVALUATION_RESULTS.md): measured results, uncertainty intervals, failure modes, latency, and audit trail.
+- [Per-density quantitative CSV](evaluation_summary.csv) and [per-episode records](evaluation_episodes.csv).
+- [Video verification index](videos/index.csv) and the 40-video matched replay panel below.
+- [Source provenance](source_provenance.json).
+
+The independently trained SB3 PPO work is a separate exploratory research effort. It neither produced nor initialized the released expert weights, and its results are not substituted for the baseline below.
 
 ## Matched validation video panel
 
-The panel contains 40 planned videos: seeds 800–804 × densities 0.00/0.05/0.10/0.20 × two controllers. `40/40` replay records are currently present in [videos/index.csv](videos/index.csv).
+The panel contains `40/40` indexed videos: seeds 800–804 × densities 0.00/0.05/0.10/0.20 × IDM / official pretrained expert. Each MP4 is a new deterministic visual replay of a preselected source episode; it is not a new 400-episode evaluation.
 
 ### IDM
 
@@ -62,4 +67,8 @@ The panel contains 40 planned videos: seeds 800–804 × densities 0.00/0.05/0.1
 | 0.20 | 803 | `timeout` | [MP4](videos/pretrained_expert/density_0.20_seed_803.mp4) | `exact_match` |
 | 0.20 | 804 | `success` | [MP4](videos/pretrained_expert/density_0.20_seed_804.mp4) | `exact_match` |
 
-Videos are fresh visual replays of preselected validation episodes. `exact_match` means their observed outcome, steps, and route completion matched the recorded evaluation; `illustrative_replay_mismatch` does not alter the published quantitative result.
+Videos use GPU EGL offscreen rendering, an ego-view RGB camera, 640×360 H.264/yuv420p, and every 0.1-second decision captured and encoded at 10 FPS. `exact_match` means outcome, steps, and route completion matched the published source episode. `illustrative_replay_mismatch` is explicitly a separate execution and never changes the quantitative result sheet.
+
+## Regenerate or verify media
+
+The committed videos have already been verified. The reproducible renderer and preflight live in [`scripts/render_baseline_videos.py`](../../scripts/render_baseline_videos.py); commands and renderer requirements are in the [PPO presentation guide](PPO_PRESENTATION_GUIDE.md#slide-6--videos-computation-and-limitations). Do not rerun the 400-episode evaluation to regenerate videos.

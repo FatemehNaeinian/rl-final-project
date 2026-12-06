@@ -4,7 +4,7 @@
   "expert_source": "/home/stavan/s5/MD/rl-final-project/outputs/pretrained_expert_validation/per_episode.csv",
   "expert_summary_sha256": "3d91187d270460711ab7b9d9541f5cf304520f56cccee9d9cd3279cd34c664b3",
   "idm_sha256": "ddf990e929ed9db6ff39e3e8943592ae32b74cbb50ae62968612286a9ba03384",
-  "idm_source": "/home/stavan/s5/MD/rl-final-project-presentation/results/val/end/idm.csv",
+  "idm_source": "/home/stavan/s5/MD/rl-final-project/presentation_assets/baselines/sources/idm_validation.csv",
   "selection": "fixed matched validation panel: seeds 800-804 x densities 0.00/0.05/0.10/0.20 x IDM/official expert",
   "selection_episode_count": 40
 }

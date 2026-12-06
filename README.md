@@ -7,13 +7,19 @@ We compare **Proximal Policy Optimization (PPO)**, **nonlinear Model Predictive 
 
 > **Protocol status (December 4, 2026):** The settings below define our **proposed shared primary benchmark and final comparison plan**. The MPC and MPPI branches already use substantially matching three-block environments, but observation access and episode reset behavior still need alignment. Items marked **proposed**, **pending**, or **optional** are not completed experiments.
 
+## Selected PPO controller — presentation package
+
+The project’s selected PPO controller is **MetaDrive’s publicly released pretrained PPO expert**. We integrated this frozen external policy into the shared benchmark and evaluated it over validation seeds 800–899 at four traffic densities; we did **not** train its weights. The complete teammate-ready package—model card, slide guide, 400-episode results, source data, and verified IDM/expert replays—is under [presentation_assets/baselines](presentation_assets/baselines/README.md).
+
+The project’s independently trained SB3 PPO experiments remain a clearly separate exploratory effort and must not be conflated with the released-expert baseline.
+
 ## Branches and work status
 
 | Branch | Method / owner | Current status |
 |---|---|---|
 | [`fatemeh`](../../tree/fatemeh) | **MPC** — Fatemeh Naeinian | Implemented; development, validation, and 100-seed-per-density held-out MPC/IDM evaluations are committed. A separate city-benchmark adapter exists but is **not** the primary three-block experiment. |
 | [`grishma-mppi`](../../tree/grishma-mppi) | **MPPI** — Grishma Balgi | Implemented; paired validation and frozen 6.5 m/s target speed are committed. Full three-block held-out results are **not yet present in this branch**. |
-| PPO branch `stavan-ppo` (pending push) | **PPO** — team implementation | Reproducible SB3 implementation, CPU smoke/update/checkpoint/resume tests, and a bounded CPU pilot are complete on this branch. Full training, fresh final evaluation, and GPU execution remain pending; MetaDrive's released pretrained PPO expert is a fixed reference only. |
+| [`ppo`](../../tree/ppo) | **Selected PPO baseline** — MetaDrive official pretrained expert | Frozen released expert evaluated by our team on validation seeds 800–899 (400 episodes across four densities), with results and verified presentation videos in [the presentation package](presentation_assets/baselines/README.md). Separately, the repository contains exploratory from-scratch SB3 PPO work; it did not train or initialize the released expert. |
 | `main` | Shared project overview and experimental protocol | This README. Controllers remain on method branches until integration. |
 
 See the method branches' `README.md` / `REPORT_NOTES.md` / `METHOD.md` for implementation-specific details. Do not treat the older single-intersection results or MPPI's legacy `shared_benchmark.json` (`SCXO`, 2,000 steps) as the primary three-block benchmark.
