@@ -69,7 +69,7 @@ def make_video(seed, density, replay):
 
 def write_index():
     lines = ["# MPPI validation videos", "",
-             "One MP4 plays the forward-facing ego view on the left and the bird’s-eye view on the right. "
+             "Each MP4 shows the forward-facing ego camera on the left and the bird’s-eye view on the right. "
              "Both panels show the same simulation step at 10 frames per second.", "",
              "| Seed | " + " | ".join(DENSITIES) + " |", "| --- | --- | --- | --- | --- |"]
     count = 0
@@ -94,8 +94,8 @@ def write_index():
                 cells.append("—")
         if any(cell != "—" for cell in cells):
             lines.append(f"| {seed} | " + " | ".join(cells) + " |")
-    lines[3:3] = [f"Recordings available for **{count} of 400** evaluated episodes. "
-                  "A dash means the recording is pending. Seeds with no recordings yet are omitted.", ""]
+    lines[4:4] = [f"This folder contains synchronized recordings for **{count} of 400** validation episodes. "
+                  "Choose a seed and traffic density below. A dash marks a pending recording.", ""]
     lines += ["", "[Video index CSV](validation/index.csv) · [HPC recording instructions](../scripts/README.md) · [Individual source views](views/)"]
     with (VIDEOS / "validation/index.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)

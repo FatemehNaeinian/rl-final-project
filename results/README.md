@@ -1,13 +1,17 @@
 # MPPI results
 
-| Question | File or folder |
-| --- | --- |
-| How did the frozen controller perform? | [400 primary validation episodes](val/end/mppi.csv) · [Summary by density](val/end/by_density.csv) |
-| Which maps did it drive? | [100 three-block validation maps](maps_evaluated.csv), one row per seed with route length, navigation checkpoints and sampled geometry fingerprint |
-| Where are the original traces and timings? | [Episode JSON and NPZ by density](val/end/records/) · [Per-step decision times in milliseconds](val/end/mppi.times.npz), keyed by `mppi\|end\|density label\|seed` |
-| Which parameters were compared? | [Development sweep summary](sweeps/dev_sweep_summary.csv) · [Development candidate folders](sweeps/dev/end/) · [Validation candidate folders](sweeps/val/end/) |
-| How accurately did the bicycle model predict motion? | [Open-loop errors by horizon](model_validation.csv), with position in metres, heading in radians and speed in m/s |
-| What other roads were evaluated? | [Five- and seven-block runs](val/long_roads/) · [Native-road development scenarios](dev/report_protocol/) · [City tuning scenarios](city_practice/tuning/mppi/) · [Eight additional city cases](city_practice/unseen/mppi/) |
-| How can the experiment be checked? | [Controller fingerprint and environment parity checks](reproduction/) |
+The primary evaluation covers 400 episodes. Each of the 100 seeds from 800 through 899 has one run at each of four traffic densities. In the directory name `val/end`, `val` denotes the validation split and `end` denotes the protocol in which a collision ends the episode.
 
-`val/end` is the primary validation protocol. A collision ends the episode. Seeds 800–899 each have runs at densities 0.00, 0.05, 0.10 and 0.20. Timing and video indexes use the corresponding team labels zero, low, medium and high. The longer-road runs and development sweeps have their own folders and are excluded from the primary 400.
+| Folder | Contents |
+| --- | --- |
+| [val/end/](val/end/) | Frozen controller settings, one CSV row per episode, summary statistics by density, and the decision-time archive. The [records folder](val/end/records/) holds the episode JSON files and per-step NPZ traces. |
+| [val/long_roads/](val/long_roads/) | Separate experiments on five- and seven-block roads with 100 s and 200 s time limits. |
+| [sweeps/dev/end/](sweeps/dev/end/) | Development episodes grouped by candidate speed, predictor, horizon and sampling budget. |
+| [sweeps/val/end/](sweeps/val/end/) | Validation episodes used to choose among the shortlisted candidates. |
+| [dev/report_protocol/](dev/report_protocol/) | Scenario list for earlier native-road development runs. |
+| [city_practice/](city_practice/) | Historical scenario lists, the SCXO demonstration map, city tuning cases and eight additional city cases. |
+| [reproduction/](reproduction/) | Source hashes, reset comparisons and checks of the initial map, route and traffic across controllers. |
+
+The [map table](maps_evaluated.csv) lists each validation seed’s route length, navigation checkpoints and sampled road-geometry fingerprint. The [model-validation table](model_validation.csv) reports open-loop prediction errors by horizon, with position in metres, heading in radians and speed in m/s.
+
+Use the [per-episode CSV](val/end/mppi.csv) to look up an outcome by seed and numeric density. In the [timing archive](val/end/mppi.times.npz), the key `mppi|end|medium|800` contains the per-decision times in milliseconds for seed 800 at density 0.10. The timing and video indexes use the labels zero (0.00), low (0.05), medium (0.10) and high (0.20).

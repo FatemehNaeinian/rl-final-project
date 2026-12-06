@@ -1,8 +1,8 @@
 # MPPI validation videos
 
-One MP4 plays the forward-facing ego view on the left and the bird’s-eye view on the right. Both panels show the same simulation step at 10 frames per second.
-Recordings available for **35 of 400** evaluated episodes. A dash means the recording is pending. Seeds with no recordings yet are omitted.
+Each MP4 shows the forward-facing ego camera on the left and the bird’s-eye view on the right. Both panels show the same simulation step at 10 frames per second.
 
+This folder contains synchronized recordings for **35 of 400** validation episodes. Choose a seed and traffic density below. A dash marks a pending recording.
 
 | Seed | 0.00 | 0.05 | 0.10 | 0.20 |
 | --- | --- | --- | --- | --- |

@@ -14,13 +14,13 @@ python scripts/make_eval_videos.py --seed 808 --density 0.20 --replay-missing
 
 Open `videos/validation/d0.20/mppi_s808.mp4` after the pilot succeeds. The replay checks the reset fingerprint, ego position, heading, speed, route completion, collision flags and terminal outcome against the saved record. The compositor checks the frame count, size, rate and timestamps for both source views and the output. A mismatch raises an error before a new episode video is published to the output directory. Keep the original evaluation records and tolerances if the platform produces a different replay.
 
-To complete missing episodes after the pilot, use:
+After checking the pilot, run the following command to render the remaining episodes.
 
 ```bash
 python scripts/make_eval_videos.py --replay-missing
 ```
 
-This serial command skips existing valid combined videos, uses available source pairs, and replays saved actions only when a pair is missing. It writes one MP4 at `videos/validation/d<density>/mppi_s<seed>.mp4` and refreshes `videos/README.md`. To split the work between teammates, use separate checkouts and assign different densities with `--density 0.05`, for example. Return the new MP4s to Grishma with their density folders intact. After gathering files, run `python scripts/make_eval_videos.py --index-only` in the receiving checkout. These commands run locally on the compute node and require no GitHub publishing credentials.
+The script processes one episode at a time. It checks existing combined videos, joins any available source views and replays the saved actions when source views are missing. It writes one MP4 at `videos/validation/d<density>/mppi_s<seed>.mp4` and refreshes `videos/README.md`. To split the work between teammates, use separate checkouts and assign different densities with `--density 0.05`, for example. Return the new MP4s to Grishma with their density folders intact. After gathering files, run `python scripts/make_eval_videos.py --index-only` in the receiving checkout. These commands run locally on the compute node and require no GitHub publishing credentials.
 
 ## Other commands
 

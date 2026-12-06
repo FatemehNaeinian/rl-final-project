@@ -1,4 +1,4 @@
-"""Export team-layout lookup tables from MPPI's saved validation and development records."""
+"""Build map, timing, model-error and parameter-sweep tables from saved MPPI records."""
 import csv
 import json
 from itertools import groupby

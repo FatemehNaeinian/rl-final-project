@@ -1,37 +1,23 @@
-# Frozen MPPI for the PPO–MPC–MPPI comparison
+# Model Predictive Path Integral control in MetaDrive
 
-Grishma Balgi’s controller uses a simple kinematic bicycle predictor, an 8 m/s straight-road target, a 20-step prediction horizon (2 s), and 128 candidate control sequences. It replans at 10 Hz with temperature 5 and normalized steering and throttle noise standard deviations of 0.12 and 0.35. The controller applies curvature slowing, vehicle avoidance and braking online.
+Grishma Balgi’s frozen MPPI controller uses an **8.0 m/s straight-road speed target**, a **20-step prediction horizon** and **128 sampled control sequences**. Every 0.1 s it predicts two seconds of motion with a kinematic bicycle model and selects a steering and throttle/brake command. It slows for curves and nearby traffic. [Frozen parameters](results/val/end/frozen.json) · [Dynamics and cost function](MPPI_CONFIGURATION.md)
 
 ## Repository guide
 
-| Folder | Contents |
+| Location | Contents |
 | --- | --- |
-| [drive_compare/controllers](drive_compare/controllers/mppi.py) | Frozen MPPI optimizer and bicycle predictor |
-| [drive_compare](drive_compare/) | Shared map, traffic observer, policy adapter and episode measurement |
-| [results/val/end](results/val/end/) | All 400 evaluation records, trajectories, aggregate metrics and frozen settings |
-| [figures](figures/) | Collision-free arrivals by traffic density |
-| [videos](videos/README.md) | [CSV index](videos/validation/index.csv) and synchronized two-view MP4s organized by density and seed |
-| [scripts](scripts/README.md) | Validation, report generation and resumable HPC video commands |
-| [tests](tests/) | Checks for frozen source identity and all 400 episode paths |
-| [Report](Grishma_MPPI_Report.docx) | Grishma’s MPPI report |
-| [results](results/README.md) | Map list, timing archive, development and validation sweeps, city practice and reproduction checks |
+| [drive_compare/](drive_compare/) | The MPPI optimizer, bicycle dynamics, traffic observer, policy adapter and episode evaluator. The [shared map configuration](drive_compare/shared_benchmark.json) defines the three-block benchmark. |
+| [results/](results/README.md) | Validation outcomes, maps, development sweeps, longer-road experiments and reproducibility checks. The [primary episode table](results/val/end/mppi.csv) has one row per seed and traffic density. |
+| [figures/](figures/) | A chart of collision-free arrivals at each traffic density. |
+| [videos/](videos/README.md) | Available episode recordings by seed and density. Each MP4 plays the ego and bird’s-eye views together. |
+| [scripts/](scripts/README.md) | Commands for validating records, rendering videos on a compute node, exporting tables and rebuilding the report. |
+| [tests/](tests/) | Checks for the frozen source fingerprint and the records and trace files for all 400 validation episodes. |
 
-**Presentation example** · Seed 800, density 0.10, collision-free arrival in 42.7 s. [Play the synchronized ego and bird’s-eye views](videos/validation/d0.10/mppi_s800.mp4).
-
-## Frozen controller and shared map
-
-| Component | Implementation used for validation |
-| --- | --- |
-| Frozen settings | [8 m/s, 20 steps, 128 samples](results/val/end/frozen.json) |
-| Controller | [Frozen controller entry point](frozen_policy.py), [MPPI adapter](drive_compare/project9_policy.py) and [optimizer](drive_compare/controllers/mppi.py) |
-| Primary map | [Three procedural blocks, three 3.5 m lanes](drive_compare/shared_benchmark.json). The seed selects the road layout, starting state and route. The evaluation uses `team_env` in the policy adapter. |
-| Vehicle model and costs | [Equations, parameters and simulator comparison](MPPI_CONFIGURATION.md) |
-| Observations and reset | Active traffic within 50 m, current route and road boundaries, fresh environment and controller per episode |
-| Team comparison | [One row per seed and density](results/val/end/mppi.csv) and [validation report](Grishma_MPPI_Report.docx) |
+[MPPI report](Grishma_MPPI_Report.docx) · [Project checklist and evidence](REPORT_NOTES.md) · [Watch seed 800 at density 0.10](videos/validation/d0.10/mppi_s800.mp4)
 
 ## Three-block validation
 
-The frozen controller reached the destination collision-free in **367/400** validation episodes. The 40 selection cases contributed 40/40 and the additional cases contributed 327/360.
+The frozen controller reached the destination without a collision in **367 of 400 episodes (91.75%)**. Each density was evaluated on the same 100 seeds.
 
 | Density | Episodes | Collision-free goals | Vehicle collisions | Road departures | Timeouts |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -42,17 +28,13 @@ The frozen controller reached the destination collision-free in **367/400** vali
 
 [Per-episode comparison table](results/val/end/mppi.csv) · [Metrics by density](results/val/end/by_density.csv) · [Individual run records and traces](results/val/end/records) · [Checklist and evidence](REPORT_NOTES.md)
 
-Join methods on `seed` and `density`. Each seed from 800 through 899 has one primary episode at each density (0, 0.05, 0.10 and 0.20). The simulation uses three procedural blocks, three 3.5 m lanes, native trigger traffic and a 1,000-decision (100 s) cap. The action is normalized steering and throttle/brake. The CSV records collision-free arrival, vehicle collisions, road departure, stall, timeout, route progress, speed, travel time and controller timing. The JSON includes resolved controller parameters and the initial scenario fingerprint. Each NPZ contains the per-step trajectory, actions, flags and timings.
+Use `seed` and `density` to pair these results with another controller’s episodes. Seeds 800–899 each run on a three-block map with three 3.5 m lanes, trigger traffic and a 100 s limit. The 40 episodes marked `used_for_selection=True` come from the ten seeds used for parameter selection. The controller achieved 40 collision-free goals in those episodes and 327 in the 360 additional episodes.
 
-[All 97 checklist items and evidence](REPORT_NOTES.md) are organized by requirement.
+The JSON record for each episode contains the controller parameters, initial scenario fingerprint and outcome. The accompanying NPZ stores the trajectory, actions, simulator flags and decision times. Timing covers state preparation, prediction and action selection during the two-worker evaluation. [Episode records and traces](results/val/end/records/)
 
-The 40 rows marked `used_for_selection=True` are the previously evaluated episodes from the ten selection seeds. The remaining 360 rows extend validation after freezing. The 400 rows form the common validation set. The two-worker timing values include state preparation, prediction and action selection and exclude the simulator step and logging.
+## Controller inputs and actions
 
-## Using the frozen implementation
-
-- [Frozen settings and candidate list](results/val/end/frozen.json). The frozen entry point loads the selected configuration from this file. The generic candidate defaults in the adapter represent the original tuning baseline.
-- [Policy adapter](drive_compare/project9_policy.py), [optimizer and bicycle dynamics](drive_compare/controllers/mppi.py), [traffic observer and route geometry](drive_compare/run.py), [model and costs](MPPI_CONFIGURATION.md). The frozen policy uses privileged current states for every active vehicle within 50 m. Trigger-pending traffic is excluded. The 60 m observer is used only in historical replications.
-- [Validation entry point](scripts/validate_frozen.py) and [episode measurement](drive_compare/project9_episode.py). Each new episode constructs its own environment, resets its scenario seed, initializes a new controller with sampler seed zero and closes the environment in a finally block.
+The frozen policy reads the ego state, route geometry and current state of active vehicles within 50 m. It predicts traffic motion from those observations and returns normalized steering and throttle/brake commands. Each episode starts with a fresh environment and controller and uses sampler seed zero. [Policy entry point](frozen_policy.py) · [Traffic observer](drive_compare/run.py) · [Optimizer](drive_compare/controllers/mppi.py)
 
 ## Reproduce or verify in PowerShell
 
@@ -65,7 +47,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe scripts/validate_frozen.py --workers 2
 ```
 
-The runner verifies the files already present and simulates only missing validation pairs. To regenerate all 400 independently, use a separate checkout and an empty `results/val/end/records` directory while retaining `results/val/end/frozen.json`. For a team harness, create the controller after the environment reset:
+The runner verifies the files already present and simulates only missing validation pairs. To regenerate all 400 independently, use a separate checkout and an empty `results/val/end/records` directory while retaining `results/val/end/frozen.json`. To use the controller in another evaluation script, create it after resetting the environment.
 
 ```python
 from frozen_policy import make_controller
@@ -83,14 +65,10 @@ finally:
     env.close()
 ```
 
-## Development history and supporting checks
+## Development and verification
 
-- [Source fingerprint and per-file SHA-256 digests](results/reproduction/source_identity.json). The original seven-file fingerprint is `c9e2023e75ef8579257fa03cee72e7b787b7d96eec84f48fb3bc50062312417e`. The historical study driver is preserved as source text to verify its bytes. The runnable entry point on this branch is restricted to validation seeds.
-- Final tuning used **200, 225, 250, 275, 299** at all four densities. Selection used **800, 811, 822, 833, 844, 855, 866, 877, 888, 899**. [Development episodes](results/sweeps/dev/end/dev_selection_episodes.csv) · [Selection episodes](results/sweeps/val/end/validation_selection_episodes.csv) · [Earlier development scenarios](results/city_practice/historical_scenarios.csv).
-- [Reset repeatability](results/reproduction/reset_check.json), [MPC environment comparison](results/reproduction/environment_parity.json), and [PPO reset comparison](results/reproduction/ppo_environment_parity.json). The cross-method reset check covers seed 200 at four densities.
-- Secondary longer-road tests used five validation seeds. [100 s summary](results/val/long_roads/long_roads.json) · [200 s replays](results/val/long_roads/long_roads_200s.json).
+Development used seeds 200, 225, 250, 275 and 299 at all four densities. The selection stage used seeds 800, 811, 822, 833, 844, 855, 866, 877, 888 and 899. **6.5 m/s was a development candidate. All 400 primary validation episodes used the selected 8.0 m/s target.** [Development results](results/sweeps/dev/end/) · [Selection results](results/sweeps/val/end/)
 
-The combined PPO, MPC and MPPI comparison is scheduled separately by the team.
+The reproduction folder contains source hashes, the reset repeatability check and the comparison of initial scenarios across controllers on seed 200 at four densities. [Reproduction records](results/reproduction/)
 
-
-[Earlier SCXO demonstration map](results/city_practice/early_scxo_map.json)
+The longer-road study used five validation seeds on five- and seven-block routes at both 100 s and 200 s. Earlier native-road and city experiments have separate scenario lists. [Longer-road results](results/val/long_roads/) · [Earlier scenarios](results/city_practice/historical_scenarios.csv) · [SCXO demonstration map](results/city_practice/early_scxo_map.json)
