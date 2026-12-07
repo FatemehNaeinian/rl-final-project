@@ -1,0 +1,17 @@
+{
+ "chosen": {
+  "collision/ttc": 1.0,
+  "collision/gap": 1.0,
+  "road_departure/t_road": 0.5,
+  "road_departure/clear": 0.5
+ },
+ "latency": {
+  "mean_ms": 1.9755844133070326,
+  "p95_ms": 12.793058000011113,
+  "max_ms": 53.599554000015814,
+  "frac_over_100ms": 0.0
+ },
+ "episodes": 450,
+ "cal_episodes": 200,
+ "eval_episodes": 250
+}
