@@ -1,0 +1,175 @@
+{
+  "action_sha256": "e6753dc0da00a5b872d371578fa1f3c9f2f05de5d5fc3dbab6bd8cc2b3e12d43",
+  "action_shape": [
+    585,
+    2
+  ],
+  "capture": {
+    "capture_every_simulation_step": true,
+    "min_pixel_std": 56.45111466372928,
+    "motion_frames": 584,
+    "simulation_duration_s": 58.5,
+    "simulation_frame_count": 585,
+    "simulation_step_s": 0.1,
+    "terminal_hold_frames": 20,
+    "terminal_hold_s": 2.0
+  },
+  "controller": "frozen_mppi_saved_actions",
+  "controller_label": "Frozen MPPI",
+  "expected": {
+    "outcome": "success",
+    "steps": 585,
+    "terminal": {
+      "crash": false,
+      "goal": true,
+      "road_departure": false,
+      "terminated": true,
+      "truncated": false,
+      "vehicle_collision": false
+    }
+  },
+  "graphics": {
+    "driver_version": "4.6.0 NVIDIA 580.196.07",
+    "graphics_pipe": "eglGraphicsPipe",
+    "render_mode": "offscreen",
+    "renderer": "Quadro RTX 5000/PCIe/SSE2",
+    "vendor": "NVIDIA Corporation"
+  },
+  "layout": {
+    "caption_bar_px": 24,
+    "frame_px": [
+      904,
+      384
+    ],
+    "gap_px": 4,
+    "main_camera_panel_px": [
+      540,
+      360
+    ],
+    "topdown_film_px": 2400,
+    "topdown_panel_px": [
+      360,
+      360
+    ],
+    "topdown_scaling_px_per_m": 4.5,
+    "topdown_screen_px": 600
+  },
+  "media": {
+    "bytes": 946307,
+    "codec": "h264",
+    "duration_s": 60.5,
+    "fps": 10,
+    "frame_count": 605,
+    "height": 384,
+    "pix_fmt": "yuv420p",
+    "sha256": "2df516406db7ddae8cf427f1be29d97caf60e25f40ec732833120aaf6938eeb3",
+    "width": 904
+  },
+  "observed": {
+    "outcome": "success",
+    "steps": 585,
+    "terminal": {
+      "crash": false,
+      "goal": true,
+      "road_departure": false,
+      "terminated": true,
+      "truncated": false,
+      "vehicle_collision": false
+    }
+  },
+  "record": "results/val/end/records/d0.20/s802.json",
+  "record_sha256": "a4bb67a9b328f132d96efdf5582b54fbd855144fd92f065e8bb4560d0fb2a8f7",
+  "scenario": {
+    "density": 0.2,
+    "reset_signature": {
+      "ego_state": [
+        5.0,
+        3.5,
+        0.0,
+        0.0
+      ],
+      "initial_spawned_vehicles": 16,
+      "initial_traffic_sha256": "0dc005fcf0ded55c7ed1a424fa9192f16955102cc8bc29ce8de212681a7b6b45",
+      "route_checkpoints": [
+        ">",
+        ">>",
+        ">>>",
+        "1C0_0_",
+        "1C0_1_",
+        "2X2_0_",
+        "2X2_1_",
+        "3X1_0_",
+        "3X1_1_"
+      ],
+      "sampled_lane_geometry_sha256": "1afed9211b51121b61c625485b90367bc22da57826f23eb259293b2fbff7dcde"
+    },
+    "seed": 802
+  },
+  "scenario_equivalence": "not_established_cross_controller; reset signature is recorded for later comparison",
+  "status": "verified",
+  "strict_numerical_replay": {
+    "contract": "historical_rtol_0_atol_1e-4",
+    "first_outside_tolerance": {
+      "absolute_error": [
+        3.814697265625e-05,
+        0.0001068115234375,
+        6.278021962735636e-06,
+        3.5952674717343314e-06,
+        5.8203879604867836e-08
+      ],
+      "actual": [
+        34.38785934448242,
+        121.9551773071289,
+        3.0260096800698935,
+        2.8862220035040407,
+        0.772838850785147
+      ],
+      "expected": [
+        34.38789749145508,
+        121.95528411865234,
+        3.0260034020479307,
+        2.886218408236569,
+        0.7728387925812674
+      ],
+      "step": 454
+    },
+    "status": "failed"
+  },
+  "trace_sha256": "f4a9471a10915889a27ac97e5e1944d51743d8d153a33d22ef6d7987dcfb97d3",
+  "visual_reference": {
+    "commit": "32d40cb0093fb71bdcaca03eee1ebdadb5cebb0f",
+    "path": "scripts/make_eval_videos.py"
+  },
+  "visualization_replay": {
+    "hard_checks": {
+      "episode_step_count_match": true,
+      "one_source_frame_per_environment_step": true,
+      "per_step_collision_and_road_departure_flags_match": true,
+      "saved_actions_used": true,
+      "scenario_exact_match": true,
+      "terminal_event_match": true
+    },
+    "metrics": {
+      "maximum_heading_error_deg": 0.00028228759765776837,
+      "maximum_position_error_m": 0.00014666754476138646,
+      "maximum_route_completion_error": 1.6073963460261353e-07,
+      "maximum_speed_error_m_s": 7.229619816445654e-06
+    },
+    "protocol": {
+      "fps": 10,
+      "heading_error_deg": 0.1,
+      "name": "linux_visualization_replay",
+      "position_error_m": 0.02,
+      "route_completion_error": 0.001,
+      "speed_error_m_s": 0.05,
+      "version": "v1"
+    },
+    "status": "passed",
+    "threshold_checks": {
+      "heading": true,
+      "position": true,
+      "route_completion": true,
+      "speed": true
+    }
+  }
+}

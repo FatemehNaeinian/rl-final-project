@@ -1,0 +1,202 @@
+{
+  "scenario_equivalence": {
+    "checked_fields": [
+      "sampled_lane_geometry_sha256",
+      "initial_traffic_sha256",
+      "ego_state",
+      "route_checkpoints"
+    ],
+    "note": "All three reset fingerprints match.",
+    "status": "established"
+  },
+  "task": "seed-802 density-0.20 four-controller presentation chase-camera comparison",
+  "videos": [
+    {
+      "controller": "IDM",
+      "expected": {
+        "any_collision": "True",
+        "destination_success": "False",
+        "out_of_road": "False",
+        "outcome": "crash_vehicle",
+        "route_completion": "0.5545260660885382",
+        "steps": "209",
+        "timeout": "False"
+      },
+      "media": {
+        "bytes": 330108,
+        "codec": "h264",
+        "duration_s": 22.9,
+        "fps": 10,
+        "frame_count": 229,
+        "height": 384,
+        "pix_fmt": "yuv420p",
+        "sha256": "52478070ac61f676172282bcf0def50793dadf7ab37e0860b118d7a9cc484623",
+        "width": 904
+      },
+      "observed": {
+        "any_collision": true,
+        "destination_success": false,
+        "out_of_road": false,
+        "outcome": "crash_vehicle",
+        "route_completion": 0.5545260708383469,
+        "steps": 209,
+        "timeout": false
+      },
+      "scenario": {
+        "density": 0.2,
+        "reset_signature": {
+          "ego_state": [
+            5.0,
+            3.5,
+            0.0,
+            0.0
+          ],
+          "initial_spawned_vehicles": 16,
+          "initial_traffic_sha256": "0dc005fcf0ded55c7ed1a424fa9192f16955102cc8bc29ce8de212681a7b6b45",
+          "route_checkpoints": [
+            ">",
+            ">>",
+            ">>>",
+            "1C0_0_",
+            "1C0_1_",
+            "2X2_0_",
+            "2X2_1_",
+            "3X1_0_",
+            "3X1_1_"
+          ],
+          "sampled_lane_geometry_sha256": "1afed9211b51121b61c625485b90367bc22da57826f23eb259293b2fbff7dcde"
+        },
+        "seed": 802
+      },
+      "source_manifest": "idm/density_0.20_seed_802.manifest.json"
+    },
+    {
+      "controller": "Official pretrained PPO expert",
+      "expected": {
+        "any_collision": "True",
+        "destination_success": "False",
+        "out_of_road": "False",
+        "outcome": "crash_vehicle",
+        "route_completion": "0.5594275628530992",
+        "steps": "236",
+        "timeout": "False"
+      },
+      "media": {
+        "bytes": 413959,
+        "codec": "h264",
+        "duration_s": 25.6,
+        "fps": 10,
+        "frame_count": 256,
+        "height": 384,
+        "pix_fmt": "yuv420p",
+        "sha256": "09fe0b3058ae8fe015621142232ef5c1ed975de198f3bcf855d78974e0250d12",
+        "width": 904
+      },
+      "observed": {
+        "any_collision": true,
+        "destination_success": false,
+        "out_of_road": false,
+        "outcome": "crash_vehicle",
+        "route_completion": 0.5594275628530992,
+        "steps": 236,
+        "timeout": false
+      },
+      "scenario": {
+        "density": 0.2,
+        "reset_signature": {
+          "ego_state": [
+            5.0,
+            3.5,
+            0.0,
+            0.0
+          ],
+          "initial_spawned_vehicles": 16,
+          "initial_traffic_sha256": "0dc005fcf0ded55c7ed1a424fa9192f16955102cc8bc29ce8de212681a7b6b45",
+          "route_checkpoints": [
+            ">",
+            ">>",
+            ">>>",
+            "1C0_0_",
+            "1C0_1_",
+            "2X2_0_",
+            "2X2_1_",
+            "3X1_0_",
+            "3X1_1_"
+          ],
+          "sampled_lane_geometry_sha256": "1afed9211b51121b61c625485b90367bc22da57826f23eb259293b2fbff7dcde"
+        },
+        "seed": 802
+      },
+      "source_manifest": "pretrained_expert/density_0.20_seed_802.manifest.json"
+    },
+    {
+      "controller": "Frozen MPPI",
+      "expected": {
+        "outcome": "success",
+        "steps": 585,
+        "terminal": {
+          "crash": false,
+          "goal": true,
+          "road_departure": false,
+          "terminated": true,
+          "truncated": false,
+          "vehicle_collision": false
+        }
+      },
+      "media": {
+        "bytes": 946307,
+        "codec": "h264",
+        "duration_s": 60.5,
+        "fps": 10,
+        "frame_count": 605,
+        "height": 384,
+        "pix_fmt": "yuv420p",
+        "sha256": "2df516406db7ddae8cf427f1be29d97caf60e25f40ec732833120aaf6938eeb3",
+        "width": 904
+      },
+      "observed": {
+        "outcome": "success",
+        "steps": 585,
+        "terminal": {
+          "crash": false,
+          "goal": true,
+          "road_departure": false,
+          "terminated": true,
+          "truncated": false,
+          "vehicle_collision": false
+        }
+      },
+      "scenario": {
+        "density": 0.2,
+        "reset_signature": {
+          "ego_state": [
+            5.0,
+            3.5,
+            0.0,
+            0.0
+          ],
+          "initial_spawned_vehicles": 16,
+          "initial_traffic_sha256": "0dc005fcf0ded55c7ed1a424fa9192f16955102cc8bc29ce8de212681a7b6b45",
+          "route_checkpoints": [
+            ">",
+            ">>",
+            ">>>",
+            "1C0_0_",
+            "1C0_1_",
+            "2X2_0_",
+            "2X2_1_",
+            "3X1_0_",
+            "3X1_1_"
+          ],
+          "sampled_lane_geometry_sha256": "1afed9211b51121b61c625485b90367bc22da57826f23eb259293b2fbff7dcde"
+        },
+        "seed": 802
+      },
+      "source_manifest": "frozen_mppi/density_0.20_seed_802.manifest.json"
+    }
+  ],
+  "visual_reference": {
+    "commit": "32d40cb0093fb71bdcaca03eee1ebdadb5cebb0f",
+    "path": "scripts/make_eval_videos.py"
+  }
+}

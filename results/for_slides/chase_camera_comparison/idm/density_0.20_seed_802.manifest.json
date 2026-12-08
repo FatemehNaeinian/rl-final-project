@@ -1,0 +1,110 @@
+{
+  "capture": {
+    "capture_every_simulation_step": true,
+    "min_pixel_std": 57.05544386252389,
+    "motion_frames": 208,
+    "simulation_duration_s": 20.900000000000002,
+    "simulation_frame_count": 209,
+    "simulation_step_s": 0.1,
+    "terminal_hold_frames": 20,
+    "terminal_hold_s": 2.0
+  },
+  "controller": "IDM",
+  "controller_identity": "metadrive.policy.idm_policy.IDMPolicy",
+  "controller_slug": "idm",
+  "expected": {
+    "any_collision": "True",
+    "destination_success": "False",
+    "out_of_road": "False",
+    "outcome": "crash_vehicle",
+    "route_completion": "0.5545260660885382",
+    "steps": "209",
+    "timeout": "False"
+  },
+  "graphics": {
+    "driver_version": "4.6.0 NVIDIA 580.196.07",
+    "graphics_pipe": "eglGraphicsPipe",
+    "render_mode": "offscreen",
+    "renderer": "Quadro RTX 5000/PCIe/SSE2",
+    "vendor": "NVIDIA Corporation"
+  },
+  "layout": {
+    "caption_bar_px": 24,
+    "frame_px": [
+      904,
+      384
+    ],
+    "gap_px": 4,
+    "main_camera_panel_px": [
+      540,
+      360
+    ],
+    "topdown_film_px": 2400,
+    "topdown_panel_px": [
+      360,
+      360
+    ],
+    "topdown_scaling_px_per_m": 4.5,
+    "topdown_screen_px": 600
+  },
+  "media": {
+    "bytes": 330108,
+    "codec": "h264",
+    "duration_s": 22.9,
+    "fps": 10,
+    "frame_count": 229,
+    "height": 384,
+    "pix_fmt": "yuv420p",
+    "sha256": "52478070ac61f676172282bcf0def50793dadf7ab37e0860b118d7a9cc484623",
+    "width": 904
+  },
+  "observed": {
+    "any_collision": true,
+    "destination_success": false,
+    "out_of_road": false,
+    "outcome": "crash_vehicle",
+    "route_completion": 0.5545260708383469,
+    "steps": 209,
+    "timeout": false
+  },
+  "result_match_checks": {
+    "any_collision": true,
+    "destination_success": true,
+    "out_of_road": true,
+    "outcome": true,
+    "route_completion": true,
+    "steps": true,
+    "timeout": true
+  },
+  "scenario": {
+    "density": 0.2,
+    "reset_signature": {
+      "ego_state": [
+        5.0,
+        3.5,
+        0.0,
+        0.0
+      ],
+      "initial_spawned_vehicles": 16,
+      "initial_traffic_sha256": "0dc005fcf0ded55c7ed1a424fa9192f16955102cc8bc29ce8de212681a7b6b45",
+      "route_checkpoints": [
+        ">",
+        ">>",
+        ">>>",
+        "1C0_0_",
+        "1C0_1_",
+        "2X2_0_",
+        "2X2_1_",
+        "3X1_0_",
+        "3X1_1_"
+      ],
+      "sampled_lane_geometry_sha256": "1afed9211b51121b61c625485b90367bc22da57826f23eb259293b2fbff7dcde"
+    },
+    "seed": 802
+  },
+  "status": "verified",
+  "visual_reference": {
+    "commit": "32d40cb0093fb71bdcaca03eee1ebdadb5cebb0f",
+    "path": "scripts/make_eval_videos.py"
+  }
+}
