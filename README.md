@@ -107,8 +107,9 @@ over successes. `results/test/end/{mpc,idm}.csv`.
 - **MPC vs IDM**, exact McNemar on the same seeds: collision-free success p < 0.001 at every density.
 - **Secondary protocol** (collisions continue; `results/test/continue/`): collision-free success and collision
   rates are identical; goal success MPC 1.00 / 1.00 / 0.99 / 0.85 vs IDM 0.85 / 0.87 / 0.86 / 0.68 (p ≤ 0.003).
-- **Validation** (seeds 800–899, frozen configuration): MPC 1.00 / 0.99 / 0.98 / 0.88, IDM 0.87 / 0.72 / 0.52 /
-  0.28 collision-free success.
+- **Validation** (seeds 800–899, frozen configuration, `results/sweeps/val/end/mpc_v8.0_h20/`): MPC
+  1.00 / 0.99 / 0.98 / 0.89, IDM 0.87 / 0.72 / 0.52 / 0.28 collision-free success. (The Dec 2 run in
+  `results/val/end/`, before the active-vehicles-only change, gave 0.88 at density 0.20.)
 - **Preliminary evaluation** (seeds 0–99, collisions continue, before the team protocol; `results/test_prev/`):
   MPC 1.00 / 0.99 / 0.95 / 0.86, IDM 0.89 / 0.77 / 0.54 / 0.36.
 - **Safety margin.** Median minimum clearance MPC 10.9 / 5.8 / 4.2 m at 0.05 / 0.10 / 0.20, IDM 8.9 / 2.1 /
