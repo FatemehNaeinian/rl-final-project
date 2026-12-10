@@ -21,7 +21,10 @@ def wrap(a):
 
 
 class RiskMonitor:
-    def __init__(self, dt=0.1, collision_horizon=3.0, road_horizon=2.0, margin=0.3):
+    def __init__(self, dt=0.1, collision_horizon=None, road_horizon=2.0, margin=0.3):
+        import os
+        if collision_horizon is None:
+            collision_horizon = float(os.environ.get("RISK_TTC_HORIZON", "3.0"))
         self.dt, self.ch, self.rh, self.margin = dt, collision_horizon, road_horizon, margin
         self.prev_yaw = None
 

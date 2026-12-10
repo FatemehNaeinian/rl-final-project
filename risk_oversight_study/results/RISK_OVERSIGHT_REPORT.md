@@ -45,3 +45,27 @@ Monitor computation: mean 2.0 ms, 95th percentile 12.8 ms, maximum 53.6 ms per d
 Privileged exact simulator state; constant-velocity forecasts of other cars; no measured human responses; false
 alarms include near misses that a human might find reasonable; MetaDrive traffic does not yield like human drivers;
 small incident counts for road departures (18) and MPC (7); thresholds are research assumptions.
+
+## Extension: warning thresholds up to 5 s
+
+Requested by the team: what happens if the monitor warns up to 5 s ahead instead of 1 s? The default 3 s prediction
+horizon cannot report times to collision above 3 s, so the monitor was re-run on the same development seeds with a
+5.5 s horizon (`RISK_TTC_HORIZON=5.5`; nothing else changed). Thresholds of 1–3 s reproduce the original results
+(within one false-alarm event). Evaluation seeds 250–299, 250 runs, 68 collisions, 194.6 driving minutes:
+
+| Threshold | Caught | Median lead | Lead ≥ 2 s | False alarms / min |
+|---|---|---|---|---|
+| 1.0 s | 68/68 | 1.1 s | 8/68 | 0.92 |
+| 1.5 s | 68/68 | 1.4 s | 14/68 | 1.32 |
+| 2.0 s | 68/68 | 1.75 s | 28/68 | 1.73 |
+| 2.5 s | 68/68 | 2.2 s | 43/68 | 2.21 |
+| 3.0 s | 68/68 | 2.5 s | 46/68 | 2.70 |
+| 3.5 s | 68/68 | 2.75 s | 48/68 | 3.11 |
+| 4.0 s | 68/68 | 3.2 s | 50/68 | 3.48 |
+| 4.5 s | 68/68 | 3.5 s | 51/68 | 3.77 |
+| 5.0 s | 68/68 | 3.6 s | 51/68 | 4.08 |
+
+Warning 5 s ahead gives a median of only 3.6 s of actual warning at about 4 false alarms per minute (1 every 15 s),
+roughly 4.4× the 1 s rate. Even at 5 s, 17 of 68 collisions get less than 2 s of warning: under constant-velocity
+prediction of other cars, these conflicts only become predictable late. This strengthens the main conclusion that
+warnings alone cannot carry safety; an automatic fallback is needed. The chosen 1 s threshold is unchanged.
